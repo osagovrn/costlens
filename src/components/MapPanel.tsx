@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { useI18n } from '../i18n';
 import { CATEGORIES, CITIES, getCity } from '../lib/catalog';
-import { TILE_URL } from '../lib/mapTiles';
+import { addMapBase, type MapBaseHandle } from '../lib/mapTiles';
 import type { CategoryId, RecordItem } from '../types';
 
 const PIN_SVG: Record<CategoryId, string> = {
@@ -60,7 +60,7 @@ export function MapPanel({
   const { t, formatUnitPrice, locale } = useI18n();
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
-  const tileRef = useRef<L.TileLayer | null>(null);
+  const baseRef = useRef<MapBaseHandle | null>(null);
   const markersRef = useRef<L.LayerGroup | null>(null);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
@@ -95,11 +95,7 @@ export function MapPanel({
       animate: false,
     });
     narrowRef.current = map.getSize().x < 700;
-    tileRef.current = L.tileLayer(TILE_URL, {
-      maxZoom: 19,
-      updateWhenIdle: true,
-      attribution: '© OpenStreetMap contributors',
-    }).addTo(map);
+    baseRef.current = addMapBase(map, city.id);
     markersRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
 
@@ -125,7 +121,7 @@ export function MapPanel({
       map.remove();
       mapRef.current = null;
       markersRef.current = null;
-      tileRef.current = null;
+      baseRef.current = null;
     };
     // Карта создаётся один раз; смена города обрабатывается отдельным эффектом.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -134,6 +130,7 @@ export function MapPanel({
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
+    baseRef.current?.setCity(city.id);
     const view = preferredView(map, city);
     map.setView(view.center, view.zoom, { animate: false });
   }, [city.id, city.center.lat, city.center.lng, city.zoom]);

@@ -3,7 +3,7 @@ import L from 'leaflet';
 import { MapPin, X } from 'lucide-react';
 import { useI18n } from '../i18n';
 import { CITIES, getCity } from '../lib/catalog';
-import { TILE_URL } from '../lib/mapTiles';
+import { addMapBase, type MapBaseHandle } from '../lib/mapTiles';
 import { Modal } from './Modal';
 
 interface LocationPickerProps {
@@ -21,6 +21,7 @@ function PickerInner({ cityId, initial, onPick, onClose }: Omit<LocationPickerPr
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const markerRef = useRef<L.Marker | null>(null);
+  const baseRef = useRef<MapBaseHandle | null>(null);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -34,10 +35,7 @@ function PickerInner({ cityId, initial, onPick, onClose }: Omit<LocationPickerPr
       .zoom({ zoomInTitle: t('map.zoomIn'), zoomOutTitle: t('map.zoomOut') })
       .addTo(map);
     map.attributionControl.setPrefix(false);
-    L.tileLayer(TILE_URL, {
-      maxZoom: 19,
-      attribution: '© OpenStreetMap contributors',
-    }).addTo(map);
+    baseRef.current = addMapBase(map, selectedCity);
     map.on('click', (event: L.LeafletMouseEvent) => {
       setPoint({ lat: Number(event.latlng.lat.toFixed(6)), lng: Number(event.latlng.lng.toFixed(6)) });
     });
@@ -48,6 +46,7 @@ function PickerInner({ cityId, initial, onPick, onClose }: Omit<LocationPickerPr
       map.remove();
       mapRef.current = null;
       markerRef.current = null;
+      baseRef.current = null;
     };
     // Карта создаётся один раз, город меняется отдельным эффектом.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -56,6 +55,7 @@ function PickerInner({ cityId, initial, onPick, onClose }: Omit<LocationPickerPr
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
+    baseRef.current?.setCity(selectedCity);
     const city = getCity(selectedCity);
     map.setView([city.center.lat, city.center.lng], Math.max(10, city.zoom), { animate: false });
     setPoint(null);

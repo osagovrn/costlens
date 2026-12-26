@@ -491,6 +491,10 @@ summary:focus-visible {
   filter: invert(1) hue-rotate(176deg) brightness(0.64) contrast(1.16) saturate(0.6);
 }
 
+.demo-map-image {
+  filter: invert(1) hue-rotate(176deg) brightness(0.64) contrast(1.16) saturate(0.6);
+}
+
 .map-shade {
   position: absolute;
   inset: 0;
