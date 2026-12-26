@@ -176,10 +176,6 @@ body {
 }
 
 .leaflet-tile-pane {
-  filter: none;
-}
-
-.leaflet-tile.osm-fallback-tile {
   filter: saturate(0.72) contrast(1.02) brightness(1.03);
 }
 

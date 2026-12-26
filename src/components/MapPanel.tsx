@@ -400,15 +400,6 @@ export function MapPanel({
           >
             {t('map.attribution')}
           </a>
-          <span aria-hidden="true"> · </span>
-          <a
-            href="https://carto.com/attributions"
-            target="_blank"
-            rel="noreferrer noopener"
-            className="map-attribution"
-          >
-            © CARTO
-          </a>
         </div>
       </div>
     </section>

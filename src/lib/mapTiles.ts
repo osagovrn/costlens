@@ -2,16 +2,16 @@ import { API_BASE } from './api';
 import L from 'leaflet';
 
 /**
- * Основная подложка — CARTO Positron (light_all): светлый стиль под тему,
- * отдаётся с быстрого CDN, хорошо кэшируется браузером и прокси.
- * Резерв — стандартные тайлы OSM: включаются, только если CARTO не загрузил
+ * Карта — стандартные растровые тайлы OpenStreetMap. Проверенный CARTO
+ * Positron без API-ключа отдаёт в браузере водяные знаки, поэтому не используется.
+ * Резерв — тайлы OSM Germany: включаются, только если основной сервер не отдал
  * ни одного тайла в статическом превью.
  */
-export const CARTO_TILE_URL = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png';
 export const OSM_TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+export const OSM_FALLBACK_TILE_URL = 'https://tile.openstreetmap.de/{z}/{x}/{y}.png';
 
-export const TILE_URL = API_BASE ? `${API_BASE}/tiles/{z}/{x}/{y}.png` : CARTO_TILE_URL;
-const ATTRIBUTION = '© OpenStreetMap contributors © CARTO';
+export const TILE_URL = API_BASE ? `${API_BASE}/tiles/{z}/{x}/{y}.png` : OSM_TILE_URL;
+const ATTRIBUTION = '© OpenStreetMap contributors';
 
 export interface MapBaseHandle {
   setCity: (cityId: string) => void;
@@ -39,12 +39,12 @@ export function addMapBase(map: L.Map, _cityId: string): MapBaseHandle {
   let fallbackUsed = false;
 
   if (API_BASE) {
-    // Полный режим: тайлы идут через наш /api/tiles (CARTO → при сбое OSM).
+    // Полный режим: тайлы идут через наш /api/tiles (OSM → при сбое OSM Germany).
     layer = L.tileLayer(TILE_URL, tileOptions()).addTo(map);
   } else {
     let loaded = 0;
     let errors = 0;
-    layer = L.tileLayer(CARTO_TILE_URL, tileOptions()).addTo(map);
+    layer = L.tileLayer(OSM_TILE_URL, tileOptions()).addTo(map);
     layer.on('tileload', () => {
       loaded += 1;
     });
@@ -53,10 +53,7 @@ export function addMapBase(map: L.Map, _cityId: string): MapBaseHandle {
       if (fallbackUsed || loaded > 0 || errors < 3) return;
       fallbackUsed = true;
       map.removeLayer(layer);
-      layer = L.tileLayer(
-        OSM_TILE_URL,
-        tileOptions({ subdomains: 'abc', className: 'osm-fallback-tile' }),
-      ).addTo(map);
+      layer = L.tileLayer(OSM_FALLBACK_TILE_URL, tileOptions()).addTo(map);
     });
   }
 

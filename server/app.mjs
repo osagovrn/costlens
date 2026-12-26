@@ -207,12 +207,11 @@ export function createApp(deps) {
     }
     if (tileInflight.has(key)) return tileInflight.get(key);
     const pending = (async () => {
-      // Основной источник — светлые тайлы CARTO с CDN; при ошибке — OSM.
+      // Основной источник — OSM; при ошибке — OSM Germany.
       // Один и тот же слот кэша, поэтому клиент не видит разницы.
-      const sub = 'abcd'[(x + y) % 4];
       const sources = [
-        `https://${sub}.basemaps.cartocdn.com/light_all/${z}/${x}/${y}.png`,
         `https://tile.openstreetmap.org/${z}/${x}/${y}.png`,
+        `https://tile.openstreetmap.de/${z}/${x}/${y}.png`,
       ];
       for (const source of sources) {
         try {

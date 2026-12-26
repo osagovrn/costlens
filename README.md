@@ -87,7 +87,7 @@ npm run test:e2e
 
 - `VITE_BASE` — базовый путь (`/costlens/` для GitHub Pages, `/` для своего домена);
 - `VITE_API_URL` — например `https://costlens.ru/api` или `/api`; пусто + GitHub Pages = демо-режим;
-- `VITE_DEMO_ONLY=1` — принудительно статическое превью без запросов к `/api` (используется в workflow Pages, пока не задан `VITE_API_URL`; карта загружает светлые тайлы CARTO Positron напрямую, при сбое — OSM);
+- `VITE_DEMO_ONLY=1` — принудительно статическое превью без запросов к `/api` (используется в workflow Pages, пока не задан `VITE_API_URL`; карта загружает тайлы OSM напрямую, резерв — OSM Germany);
 - `VITE_REPO_URL` — ссылка на репозиторий для политики и исходников.
 
 ## API
@@ -103,7 +103,7 @@ npm run test:e2e
 | GET | `/api/geocode?q=&city=` | подсказки адресов через Nominatim (с кэшем) |
 | GET | `/api/locate?lat=&lng=` | автоопределение поддерживаемого города/страны по координатам (ближайший город и Nominatim reverse) |
 | POST | `/api/reports` | жалоба на запись; заголовок `X-Contributor-Id` |
-| GET | `/api/tiles/{z}/{x}/{y}.png` | кэшируемый прокси светлых тайлов CARTO на данных OSM; резерв — OSM (без прямого запроса из браузера в полном режиме) |
+| GET | `/api/tiles/{z}/{x}/{y}.png` | кэшируемый прокси тайлов OSM; резерв — OSM Germany (без прямого запроса из браузера в полном режиме) |
 | GET / POST | `/api/admin/reports`, `/api/admin/groups/{id}/hide|restore` | модерация, `Authorization: Bearer <ADMIN_TOKEN>` |
 
 Сырые поля `image`, `file`, `rawText`, `fullName`, `phone`, `email`, `apartment` и любые неизвестные ключи отклоняются. В БД хранятся только `cityId`, адрес здания/АЗС, координаты, категория, subtype, сумма, количество, единица, дата, HMAC автора и время создания.
@@ -132,4 +132,4 @@ deploy/Caddyfile     HTTPS-прокси для Beget VPS
 
 ## Лицензия
 
-MIT — см. [LICENSE](LICENSE). Сторонние компоненты: Tesseract.js и модели `tessdata` (Apache-2.0), Leaflet (BSD-2-Clause), OpenStreetMap (ODbL), тайлы CARTO (требуют атрибуции; для высоконагруженного/коммерческого проекта проверьте условия CARTO), шрифт Manrope (OFL-1.1). Перед коммерческим запуском проверьте условия использования тайлов OSM/CARTO и публичного Nominatim.
+MIT — см. [LICENSE](LICENSE). Сторонние компоненты: Tesseract.js и модели `tessdata` (Apache-2.0), Leaflet (BSD-2-Clause), OpenStreetMap (ODbL; тайлы OSM и OSM Germany — со своей политикой использования), шрифт Manrope (OFL-1.1). Перед коммерческим запуском проверьте условия использования тайлов OSM и публичного Nominatim.

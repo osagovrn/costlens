@@ -99,7 +99,7 @@
 
 ### `GET /api/tiles/{z}/{x}/{y}.png`
 
-Прокси светлых тайлов CARTO `light_all` (данные OpenStreetMap) с резервом на `tile.openstreetmap.org` при ошибке CARTO. LRU-кэш в памяти (до 1500 тайлов), User-Agent `CostLens/1.0`, `Cache-Control: public, max-age=604800, stale-while-revalidate=86400`. Доступно только для `3 ≤ z ≤ 19` и корректных x/y. В статическом превью без API браузер запрашивает CARTO напрямую с CDN (атрибуция «© OpenStreetMap contributors · © CARTO»). 
+Прокси тайлов OSM с резервом на `tile.openstreetmap.de` при ошибке основного сервера. LRU-кэш в памяти (до 1500 тайлов), User-Agent `CostLens/1.0`, `Cache-Control: public, max-age=604800, stale-while-revalidate=86400`. Доступно только для `3 ≤ z ≤ 19` и корректных x/y. В статическом превью без API браузер запрашивает `tile.openstreetmap.org` напрямую (при сбое — `tile.openstreetmap.de`); атрибуция «© OpenStreetMap contributors». 
 
 ## Админ-маршруты
 

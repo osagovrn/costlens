@@ -307,7 +307,7 @@
   "privacy.goes5": "Number of independent confirmations and record type",
   "privacy.note": "No sign-up. IP is kept in memory only for spam limiting. Anti-manipulation uses an irreversible HMAC of a random identifier, not linked to a name or phone.",
   "privacy.policy": "Data processing policy",
-  "privacy.mapNote": "The map uses CARTO tiles based on OpenStreetMap data. In full mode they are loaded through our server; in the static version directly from the CARTO CDN, with OSM as a fallback. Receipt images are never sent there.",
+  "privacy.mapNote": "The map uses OpenStreetMap tiles. In full mode they are loaded through our server; in the static version directly from tile.openstreetmap.org, with tile.openstreetmap.de as a fallback. Receipt images are never sent there.",
   "trust.kicker": "Honest accuracy",
   "trust.title": "We do not promise zero errors. We design against them.",
   "trust.intro": "Here is where people usually cheat or make mistakes — and what CostLens does differently.",

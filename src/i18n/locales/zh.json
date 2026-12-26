@@ -307,7 +307,7 @@
   "privacy.goes5": "独立确认数和记录类型",
   "privacy.note": "无需注册。IP 只保存在内存中用于限制垃圾提交。防刷量使用随机标识符的不可逆 HMAC，不与姓名或电话关联。",
   "privacy.policy": "数据处理政策",
-  "privacy.mapNote": "地图使用基于 OpenStreetMap 数据的 CARTO 瓦片。完整模式下通过我们的服务器加载，静态版本直接从 CARTO CDN 加载，失败时回退到 OSM。小票图片绝不会发送到那里。",
+  "privacy.mapNote": "地图使用 OpenStreetMap 瓦片。完整模式下通过我们的服务器加载，静态版本直接从 tile.openstreetmap.org 加载，失败时回退到 tile.openstreetmap.de。小票图片绝不会发送到那里。",
   "trust.kicker": "诚实的准确性",
   "trust.title": "我们不承诺零错误，而是针对错误做设计。",
   "trust.intro": "以下是常见的欺骗和出错之处，以及 CostLens 的不同做法。",

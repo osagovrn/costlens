@@ -307,7 +307,7 @@
   "privacy.goes5": "Número de confirmaciones independientes y tipo de registro",
   "privacy.note": "Sin registro. La IP solo se guarda en memoria para limitar el spam. Contra la manipulación se usa un HMAC irreversible de un identificador aleatorio, no vinculado a nombre ni teléfono.",
   "privacy.policy": "Política de tratamiento de datos",
-  "privacy.mapNote": "El mapa usa teselas de CARTO basadas en datos de OpenStreetMap. En modo completo se cargan a través de nuestro servidor; en la versión estática, directamente desde la CDN de CARTO, con OSM como alternativa. Las imágenes de recibos nunca se envían allí.",
+  "privacy.mapNote": "El mapa usa teselas de OpenStreetMap. En modo completo se cargan a través de nuestro servidor; en la versión estática, directamente desde tile.openstreetmap.org, con tile.openstreetmap.de como alternativa. Las imágenes de recibos nunca se envían allí.",
   "trust.kicker": "Precisión honesta",
   "trust.title": "No prometemos cero errores. Diseñamos contra ellos.",
   "trust.intro": "Aquí es donde suele haber engaños y errores, y esto hace CostLens de otra manera.",
