@@ -20,7 +20,7 @@
     {
       "id": "g_0123456789abcdef01234567",
       "cityId": "moscow",
-      "address": "Средняя цена по городу",
+      "address": "АЗС «Роснефть» №MC011 Кунцево, г. Москва, ш. Рублёвское, 4",
       "category": "fuel",
       "subtype": "ai95",
       "unit": "l",
@@ -29,20 +29,20 @@
       "demo": true,
       "kind": "market",
       "source": {
-        "name": "Росстат",
-        "url": "https://rosstat.gov.ru/storage/mediabank/193_23-12-2026.pdf",
-        "date": "2026-12-21",
-        "scope": "city"
+        "name": "MultiGO",
+        "url": "https://multigo.ru/autoTravel/poi/509e9ad5907850664d1ce715",
+        "date": "2026-12-26",
+        "scope": "station"
       },
       "confirmations": 1,
       "threshold": 1,
       "restricted": false,
       "needed": 0,
-      "latestDate": "2026-12-21",
-      "earliestDate": "2026-12-21",
-      "price": 78.32,
-      "range": [78.32, 78.32],
-      "amount": 78.32,
+      "latestDate": "2026-12-26",
+      "earliestDate": "2026-12-26",
+      "price": 75.8,
+      "range": [75.8, 75.8],
+      "amount": 75.8,
       "quantity": 1
     }
   ],
@@ -52,7 +52,7 @@
 
 `price` — медиана цены за единицу в RUB; у пользовательских ЖКХ-записей при `confirmations < 3` поля цены `null`, `restricted: true`. У записей с `source` порог не применяется (`threshold: 1`) — это открытый городской ориентир, а не подтверждение чека.
 
-`kind` бывает `receipts` (пользовательские чеки), `listing` (аренда), `market` (открытые рыночные данные из `shared/market-prices.json`) и `demo` (примеры ЖКХ/аренды «Карта дорабатывается»). У `market`-записей заполнен `source {name,url,date,scope}`, `scope` ∈ `city | region | country | cityCentre`; `confirmations` у них 1, а не число чеков. Для изоляции от пользовательских подтверждений и жалоб такие записи, как и примеры, имеют `demo: true`, поэтому `meta.hasDemo` может быть `true` и при отсутствии вымышленных цен. Продукты временно не показываются интерфейсом, но серверная категория `products` сохранена.
+`kind` бывает `receipts` (пользовательские чеки), `listing` (аренда), `market` (открытые данные из `shared/market-prices.json`) и `demo` (старые примеры). У `market`-записей заполнен `source {name,url,date,scope}`, `scope` ∈ `city | region | country | cityCentre | station`; `confirmations` у них 1, а не число чеков, а порог ЖКХ не скрывает цену (`threshold: 1`). Для изоляции от пользовательских подтверждений и жалоб такие записи имеют `demo: true`, поэтому `meta.hasDemo` может быть `true` и при отсутствии вымышленных цен. Сейчас сид содержит только `market`-записи: 10 ЖКХ на реальных домах и 8 АЗС с АИ-95. Аренда, квартиры за м² и продукты временно скрыты интерфейсом, серверные категории сохранены.
 
 ### `POST /api/records`
 
