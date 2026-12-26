@@ -18,9 +18,10 @@ function normalizeBase(value: string): string {
 const envBase = normalizeBase(import.meta.env.VITE_API_URL ?? '');
 const onGithubPages =
   typeof window !== 'undefined' && window.location.hostname.toLowerCase().endsWith('.github.io');
+const demoOnly = import.meta.env.VITE_DEMO_ONLY === '1' || (onGithubPages && !envBase);
 
 /** Пустая строка означает заведомо демо-режим без запросов к API. */
-export const API_BASE = envBase || (onGithubPages ? '' : '/api');
+export const API_BASE = envBase || (demoOnly ? '' : '/api');
 
 export const FALLBACK_RATES = fallbackRates as unknown as RatesPayload;
 

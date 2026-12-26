@@ -11,7 +11,7 @@
 **Доступные адреса**
 
 - Репозиторий: <https://github.com/osagovrn/costlens>
-- Демо-превью: <https://osagovrn.github.io/costlens/> — статический режим без API: OCR работает в браузере, публикация в общую базу отключена и явно подписана.
+- Демо-превью: <https://yvwvy.ru/costlens/> (`osagovrn.github.io/costlens/` перенаправляет сюда) — статический режим без API: OCR работает в браузере, публикация в общую базу отключена и явно подписана.
 - Полный режим с API и доменом: нужно подключить Beget VPS и домен — см. [docs/DEPLOY.md](docs/DEPLOY.md). Без доступа к кабинету Beget эти шаги не выполнялись.
 
 ## Что уже работает
@@ -86,6 +86,7 @@ npm run test:e2e
 
 - `VITE_BASE` — базовый путь (`/costlens/` для GitHub Pages, `/` для своего домена);
 - `VITE_API_URL` — например `https://costlens.ru/api` или `/api`; пусто + GitHub Pages = демо-режим;
+- `VITE_DEMO_ONLY=1` — принудительно статическое демо без запросов к `/api` (используется в workflow Pages, пока не задан `VITE_API_URL`; карта тогда берёт офлайн-подложку из `public/demo-map-*.webp`);
 - `VITE_REPO_URL` — ссылка на репозиторий для политики и исходников.
 
 ## API

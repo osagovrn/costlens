@@ -168,11 +168,13 @@ curl -X POST -H "Authorization: Bearer $ADMIN_TOKEN" https://ВАШ_ДОМЕН/a
 
 2. В GitHub: **Settings → Secrets and variables → Actions → Variables** создайте:
 
-   - `VITE_API_URL=https://api.costlens.ru/api`
+   - `VITE_API_URL=https://api.costlens.ru/api` (workflow сам выставит `VITE_DEMO_ONLY=0`)
    - `VITE_BASE=/costlens/` (или `/`, если добавлен custom domain)
    - `VITE_REPO_URL=https://github.com/osagovrn/costlens`
 
 3. Перезапустите сборку Pages обычным push в `main` (не `workflow_dispatch`). В интерфейсе исчезнет плашка демо-режима, публикация заработает.
+
+Пока `VITE_API_URL` не задан, workflow собирает статическое демо (`VITE_DEMO_ONLY=1`): карта использует заранее собранные изображения `public/demo-map-*.webp` (сделаны из тайлов OSM скриптом `scripts/prepare_demo_maps.py`), поэтому подложка работает даже без API. Текущее превью: <https://yvwvy.ru/costlens/>; `osagovrn.github.io/costlens/` перенаправляет на него, потому что у аккаунта настроен общий custom domain.
 
 Для собственного домена на GitHub Pages:
 
