@@ -398,5 +398,18 @@
   "review.rooms": "Zimmer (optional)",
   "review.roomsPlaceholder": "z. B. 2",
   "review.roomsHint": "0 – Studio",
-  "review.error.areaRooms": "Prüfen Sie Fläche (5–500 m²) und Zimmerzahl (0–20)."
+  "review.error.areaRooms": "Prüfen Sie Fläche (5–500 m²) und Zimmerzahl (0–20).",
+  "sub.utility_gas": "Gas",
+  "sub.garbage": "Müllabfuhr",
+  "sub.common": "Hausgemeinschaftskosten",
+  "sub.wastewater": "Abwasser",
+  "sub.internet": "Internet",
+  "sub.capital_repair": "Kapitalreparaturen",
+  "sub.other": "Sonstiges",
+  "analysis.totalSum": "Summe der hochgeladenen Belege",
+  "analysis.receiptCountShort": "{n} Belege",
+  "analysis.totalSumNote": "Das ist die Summe aller hochgeladenen Belegsummen für das Haus, kein Richtwert und kein Durchschnitt: verschiedene Wohnungen und Monate sind enthalten.",
+  "analysis.missingTitle": "Für ein vollständiges Bild fehlt noch",
+  "analysis.addPrompt": "Wenn Ihre Abrechnung diese Leistungen enthält, fügen Sie sie als separate Zeilen hinzu:",
+  "review.notes.combined": "Im Beleg wurden mehrere Leistungen erkannt – „Gesamt pro Monat“ wurde gewählt. Sie können die Aufschlüsselung als separate Zeilen (Strom, Wasser, Gas…) hinzufügen oder einzelne Belege hochladen."
 }

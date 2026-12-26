@@ -13,6 +13,13 @@ export type SubtypeId =
   | 'hot_water'
   | 'cold_water'
   | 'electricity'
+  | 'utility_gas'
+  | 'garbage'
+  | 'common'
+  | 'wastewater'
+  | 'internet'
+  | 'capital_repair'
+  | 'other'
   | 'ai92'
   | 'ai95'
   | 'ai98'
@@ -64,6 +71,7 @@ export interface RecordItem {
   areaM2?: number | null;
   rooms?: number | null;
   receiptCount?: number;
+  receiptSum?: number;
 }
 
 export interface RecordFilter {

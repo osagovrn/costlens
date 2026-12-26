@@ -208,6 +208,7 @@ function createRepository(db, options) {
         latestDate: dates[dates.length - 1],
         earliestDate: dates[0],
         receiptCount: bucket.count,
+        receiptSum: round(bucket.amounts.reduce((sum, amount) => sum + amount, 0), 2),
         areaM2: bucket.areas.length ? round(median(bucket.areas), 1) : null,
         rooms: bucket.rooms.length ? Math.round(median(bucket.rooms)) : null,
       };

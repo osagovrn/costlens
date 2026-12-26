@@ -398,5 +398,18 @@
   "review.rooms": "Habitaciones (opcional)",
   "review.roomsPlaceholder": "p. ej. 2",
   "review.roomsHint": "0 — estudio",
-  "review.error.areaRooms": "Revisa la superficie (5–500 m²) y el número de habitaciones (0–20)."
+  "review.error.areaRooms": "Revisa la superficie (5–500 m²) y el número de habitaciones (0–20).",
+  "sub.utility_gas": "Gas",
+  "sub.garbage": "Recogida de basura",
+  "sub.common": "Gastos comunes del edificio",
+  "sub.wastewater": "Alcantarillado",
+  "sub.internet": "Internet",
+  "sub.capital_repair": "Reparación de capital",
+  "sub.other": "Otros",
+  "analysis.totalSum": "Suma de los recibos subidos",
+  "analysis.receiptCountShort": "{n} recibos",
+  "analysis.totalSumNote": "Es la suma de todos los totales de recibos subidos para la casa, no un estándar ni una media: incluye pisos y meses distintos.",
+  "analysis.missingTitle": "Falta para un análisis completo",
+  "analysis.addPrompt": "Si tu recibo incluye estos servicios, añádelos como líneas separadas:",
+  "review.notes.combined": "Se encontraron varios servicios en el recibo: se seleccionó «total del mes». Puedes añadir el desglose como líneas separadas (luz, agua, gas…) o subir recibos individuales."
 }

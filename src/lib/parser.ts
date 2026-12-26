@@ -7,6 +7,7 @@ export type ParserNote =
   | 'estimatedQuantity'
   | 'estimatedTotal'
   | 'noQuantity'
+  | 'combined'
   | 'manual';
 
 export interface ParsedReceipt {
@@ -122,6 +123,12 @@ const FUEL_SUBTYPE_PATTERNS: Array<[SubtypeId, RegExp]> = [
 ];
 
 const UTILITY_SUBTYPE_PATTERNS: Array<[SubtypeId, RegExp]> = [
+  ['utility_gas', /ГАЗОСНАБЖ|ПРИРОДНЫЙ\s+ГАЗ|СЕТЕВОЙ\s+ГАЗ|ERDGAS|GASNATURALE|GAS\s+NATURAL|天然气|都市ガス|도시가스/iu],
+  ['garbage', /ТКО(?![А-Яа-яЁёA-Za-z])|ТВ[ЕЁ]РДЫЕ\s+КОММУНАЛЬНЫЕ|МУСОР|ВЫВОЗ\s+ОТХОДОВ|M[ÜU]LL|BASURA|ORDURES|垃圾|ゴミ|쓰레기/iu],
+  ['common', /ОБЩЕДОМОВ|СОДЕРЖАНИЕ\s+ОБЩЕГО\s+ИМУЩЕСТВА|(?<![А-Яа-яЁёA-Za-z])ОДН(?![А-Яа-яЁёA-Za-z])|Hausverwaltung|GASTOS\s+COMUNES|CHARGES\s+COMMUNES|公摊|共益費|공용관리비/iu],
+  ['wastewater', /ВОДООТВЕДЕН|КАНАЛИЗАЦ|WASSERABWASSER|ALCANTARILLADO|ASSAINISSEMENT|SEWER|污水|下水道|하수도/iu],
+  ['internet', /ИНТЕРНЕТ|INTERNET|宽带|インターネット|인터넷/iu],
+  ['capital_repair', /КАПИТАЛЬНЫЙ\s+РЕМОНТ|КАПРЕМОНТ|CAPITAL\s+REPAIR|R[ÜU]CKSTELLUNG|CAPITAL\s+REPARACION|R[ÉE]NOVATION|维修基金|大修積立|장기수선/iu],
   ['heating', /ОТОПЛЕН|ТЕПЛОСНАБЖ|HEIZUNG|HEIZKOSTEN|CALEFACCI|CHAUFFAGE|供暖|暖房|난방|تدفئة|हीटिंग|ISITMA|DOĞALGAZ|PEMANASAN|AQUECIMENTO|RISCALDAMENTO|CALDAIA/iu],
   ['hot_water', /ГОРЯЧАЯ\s+ВОДА|(?<![А-Яа-яЁёA-Za-z])ГВС(?![А-Яа-яЁёA-Za-z])|WARMWASSER|AGUA\s+CALIENTE|EAU\s+CHAUDE?|热水|給湯|温水|온수|ماء\s+ساخن|गरम\s+पानी|SICAK\s+SU|AIR\s+PANAS|ÁGUA\s+QUENTE|ACQUA\s+CALDA/iu],
   ['cold_water', /ХОЛОДНАЯ\s+ВОДА|(?<![А-Яа-яЁёA-Za-z])ХВС(?![А-Яа-яЁёA-Za-z])|KALTWASSER|AGUA\s+FRIA|EAU\s+FROIDE|冷水|水道|上水|수도|ماء\s+بارد|ठंडा\s+पानी|SOĞUK\s+SU|AIR\s+DINGIN|ÁGUA\s+FRIA|ACQUA\s+FREDDA/iu],
@@ -382,6 +389,10 @@ export function parseReceipt(input: string, today: string): ParsedReceipt {
     category = 'utilities';
     subtype = pickUtilitySubtype(text);
     unit = SUBTYPES[subtype].unit;
+  }
+
+  if (category === 'utilities' && UTILITY_SUBTYPE_PATTERNS.filter(([, pattern]) => pattern.test(text)).length > 1) {
+    notes.push('combined');
   }
 
   let amount: number | null = findTotal(lines);

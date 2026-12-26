@@ -12,6 +12,7 @@ import {
   Search,
 } from 'lucide-react';
 import { useI18n } from '../i18n';
+import { buildHouseAnalysis, houseKey } from '../lib/houseAnalysis';
 import {
   VISIBLE_CATEGORIES,
   COUNTRIES,
@@ -74,7 +75,7 @@ export function MapPanel({
   loading,
   activeId,
 }: MapPanelProps) {
-  const { t, formatUnitPrice, formatDate, locale } = useI18n();
+  const { t, formatUnitPrice, formatMoney, formatDate, locale } = useI18n();
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const baseRef = useRef<MapBaseHandle | null>(null);
@@ -173,7 +174,20 @@ export function MapPanel({
       records.map((record) => {
         const priceLine = record.restricted
           ? t('map.hiddenUtilities')
-          : formatUnitPrice(record.price ?? 0, record.unit);
+          : record.category === 'utilities' && record.amount != null
+            ? formatMoney(record.amount, 0)
+            : formatUnitPrice(record.price ?? 0, record.unit);
+        const house =
+          record.category === 'utilities' && !record.source
+            ? buildHouseAnalysis(records, record.cityId, houseKey(record))
+            : null;
+        const breakdown =
+          house?.lines
+            .filter(({ record: line }) => !line.restricted && line.amount != null)
+            .map(({ subtype, record: line }) => ({
+              label: t(`sub.${subtype}`),
+              value: formatMoney(line.amount ?? 0, 0),
+            })) ?? [];
         const stationParts =
           record.source?.scope === 'station' ? record.address.split(', г. ') : null;
         const stationName = stationParts && stationParts.length > 1 ? stationParts[0] : null;
@@ -184,6 +198,7 @@ export function MapPanel({
           priceLine,
           stationName,
           streetAddress,
+          breakdown,
           subtypeLine: t(`sub.${record.subtype}`),
           categoryLine: t(`cat.${record.category}`),
           aria: `${stationName ? `${stationName}. ` : ''}${priceLine}. ${t(`sub.${record.subtype}`)}, ${streetAddress}${
@@ -193,14 +208,14 @@ export function MapPanel({
           }`,
         };
       }),
-    [records, t, formatUnitPrice, formatDate],
+    [records, t, formatUnitPrice, formatMoney, formatDate],
   );
 
   useEffect(() => {
     const group = markersRef.current;
     if (!group) return;
     group.clearLayers();
-    for (const { record, priceLine, stationName, streetAddress, subtypeLine, categoryLine, aria } of markerData) {
+    for (const { record, priceLine, stationName, streetAddress, breakdown, subtypeLine, categoryLine, aria } of markerData) {
       // Маркер — только иконка. Подробности появляются в hover/focus-подсказке.
       const button = document.createElement('button');
       button.type = 'button';
@@ -235,7 +250,14 @@ export function MapPanel({
       tipAddress.textContent = streetAddress;
       tip.append(tipTop);
       if (stationName) tip.append(tipName);
-      tip.append(tipPrice, tipSub, tipAddress);
+      tip.append(tipPrice, tipSub);
+      for (const line of breakdown) {
+        const row = document.createElement('span');
+        row.className = 'tip-breakdown-line';
+        row.textContent = `${line.label}: ${line.value}`;
+        tip.append(row);
+      }
+      tip.append(tipAddress);
       if (record.source) {
         if (stationName && record.source.date) {
           const receiptLine = document.createElement('span');

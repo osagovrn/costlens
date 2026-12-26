@@ -1,7 +1,19 @@
 import type { RecordItem, SubtypeId } from '../types';
 
 /** Строки квитанции, которые показываем отдельно в анализе дома. */
-export const UTILITY_LINE_SUBTYPES = ['heating', 'hot_water', 'cold_water', 'electricity'] as const;
+export const UTILITY_LINE_SUBTYPES = [
+  'heating',
+  'hot_water',
+  'cold_water',
+  'electricity',
+  'utility_gas',
+  'garbage',
+  'common',
+  'wastewater',
+  'internet',
+  'capital_repair',
+  'other',
+] as const;
 export type UtilityLineSubtype = (typeof UTILITY_LINE_SUBTYPES)[number];
 
 /** Номер квартиры не участвует в ключе: только город и адрес дома. */
@@ -40,6 +52,7 @@ export interface HouseAnalysis {
   receipts: number;
   authors: number;
   latestDate: string | null;
+  totalReceiptSum: number | null;
 }
 
 function median(values: number[]): number | null {
@@ -123,5 +136,9 @@ export function buildHouseAnalysis(
       (latest, record) => (!latest || record.latestDate > latest ? record.latestDate : latest),
       null,
     ),
+    totalReceiptSum:
+      total && typeof total.receiptSum === 'number'
+        ? Math.round(total.receiptSum * 100) / 100
+        : null,
   };
 }

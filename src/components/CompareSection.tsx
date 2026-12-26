@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useI18n } from '../i18n';
-import { buildHouseAnalysis, utilityHouses } from '../lib/houseAnalysis';
+import { buildHouseAnalysis, UTILITY_LINE_SUBTYPES, utilityHouses } from '../lib/houseAnalysis';
 import type { RecordItem } from '../types';
 
 interface CompareSectionProps {
@@ -35,6 +35,11 @@ export function CompareSection({
     record.restricted || record.amount == null
       ? t('analysis.needMore', { n: record.needed || 1 })
       : formatMoney(record.amount);
+  const missingServices = analysis
+    ? UTILITY_LINE_SUBTYPES.filter(
+        (subtype) => !analysis.lines.some((line) => line.subtype === subtype),
+      )
+    : [];
 
   return (
     <section className="section analysis-section" id="compare">
@@ -134,6 +139,24 @@ export function CompareSection({
                   </div>
                 </dl>
 
+                {analysis.total && analysis.totalReceiptSum != null && (
+                  <div className="analysis-sum">
+                    <span>
+                      {t('analysis.totalSum')}
+                      {analysis.total.receiptCount != null && (
+                        <small>
+                          {' '}
+                          · {t('analysis.receiptCountShort', { n: analysis.total.receiptCount })}
+                        </small>
+                      )}
+                    </span>
+                    <strong>{formatMoney(analysis.totalReceiptSum)}</strong>
+                  </div>
+                )}
+                {analysis.total && analysis.totalReceiptSum != null && (
+                  <p className="analysis-note">{t('analysis.totalSumNote')}</p>
+                )}
+
                 <div className="analysis-charges">
                   <h3>{t('analysis.charges')}</h3>
                   {analysis.lines.length === 0 && (
@@ -159,6 +182,16 @@ export function CompareSection({
                     )}
                   </div>
                 </div>
+
+                {missingServices.length > 0 && (
+                  <div className="analysis-missing">
+                    <strong>{t('analysis.missingTitle')}</strong>
+                    <p>
+                      {t('analysis.addPrompt')}{' '}
+                      {missingServices.map((subtype) => t(`sub.${subtype}`)).join(' · ')}
+                    </p>
+                  </div>
+                )}
 
                 {!analysis.total && <p className="analysis-note">{t('analysis.noTotal')}</p>}
                 <div className="analysis-notes">

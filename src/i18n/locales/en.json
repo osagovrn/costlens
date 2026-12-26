@@ -398,5 +398,18 @@
   "review.rooms": "Rooms (optional)",
   "review.roomsPlaceholder": "e.g. 2",
   "review.roomsHint": "0 — studio",
-  "review.error.areaRooms": "Check the area (5–500 m²) and number of rooms (0–20)."
+  "review.error.areaRooms": "Check the area (5–500 m²) and number of rooms (0–20).",
+  "sub.utility_gas": "Gas",
+  "sub.garbage": "Waste collection",
+  "sub.common": "Common building services",
+  "sub.wastewater": "Wastewater",
+  "sub.internet": "Internet",
+  "sub.capital_repair": "Capital repairs",
+  "sub.other": "Other",
+  "analysis.totalSum": "Sum of uploaded receipts",
+  "analysis.receiptCountShort": "{n} receipts",
+  "analysis.totalSumNote": "This is the sum of all uploaded receipt totals for the house, not a standard or an average: it includes different flats and months.",
+  "analysis.missingTitle": "Missing for a complete picture",
+  "analysis.addPrompt": "If your bill includes these services, add them as separate lines:",
+  "review.notes.combined": "Several services were found in the receipt — “monthly total” was selected. You can add the breakdown as separate lines (electricity, water, gas…) or upload individual receipts."
 }

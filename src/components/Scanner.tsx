@@ -81,6 +81,7 @@ const SCAN_ERROR_KEYS: Record<string, string> = {
 
 const NOTE_KEYS: Record<string, string> = {
   discount: 'review.notes.discount',
+  combined: 'review.notes.combined',
   estimatedQuantity: 'review.notes.estimatedQuantity',
   estimatedTotal: 'review.notes.estimatedTotal',
   noQuantity: 'review.notes.noQuantity',

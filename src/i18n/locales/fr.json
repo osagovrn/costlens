@@ -398,5 +398,18 @@
   "review.rooms": "Pièces (facultatif)",
   "review.roomsPlaceholder": "ex. 2",
   "review.roomsHint": "0 — studio",
-  "review.error.areaRooms": "Vérifiez la surface (5–500 m²) et le nombre de pièces (0–20)."
+  "review.error.areaRooms": "Vérifiez la surface (5–500 m²) et le nombre de pièces (0–20).",
+  "sub.utility_gas": "Gaz",
+  "sub.garbage": "Collecte des déchets",
+  "sub.common": "Charges communes de l’immeuble",
+  "sub.wastewater": "Assainissement",
+  "sub.internet": "Internet",
+  "sub.capital_repair": "Gros travaux / réparations",
+  "sub.other": "Autre",
+  "analysis.totalSum": "Somme des reçus envoyés",
+  "analysis.receiptCountShort": "{n} reçus",
+  "analysis.totalSumNote": "Il s’agit de la somme de tous les totaux de reçus envoyés pour l’immeuble, pas d’une norme ni d’une moyenne : elle comprend différents logements et mois.",
+  "analysis.missingTitle": "À compléter pour une analyse complète",
+  "analysis.addPrompt": "Si votre facture comprend ces services, ajoutez-les en lignes séparées :",
+  "review.notes.combined": "Plusieurs services ont été trouvés dans le reçu — « total du mois » a été choisi. Vous pouvez ajouter le détail en lignes séparées (électricité, eau, gaz…) ou envoyer des reçus individuels."
 }
