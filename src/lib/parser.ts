@@ -96,7 +96,7 @@ function splitLines(text: string): string[] {
 }
 
 const FUEL_RE =
-  /АЗС|А[ИI]\s*[- ]?\s*(?:92|95|98)(?!\d)|БЕНЗИН|ДИЗЕЛ|(?<![А-Яа-яЁёA-Za-z])ДТ(?![А-Яа-яЁёA-Za-z])|ТОПЛИВ|ПРОПАН|(?<![А-Яа-яЁёA-Za-z])МЕТАН(?![А-Яа-яЁёA-Za-z])|\bLPG\b|\bCNG\b|PETROL|GASOLINE|DIESEL|BENZIN|GASOLINA|GASOIL|GASOLIO|BENZINA|BENCINA|BENSIN|BENZİN|MOTORIN|MAZOT|CARBURANT|CARBURANTE|YAKIT|AKARYAKIT|PERTAMAX|PERTALITE|\bBBM\b|ガソリン|軽油|給油|휘발유|경유|주유|بنزين|ديزل|وقود|पेट्रोल|डीज़ल|डीजल|ईंधन|汽油|柴油|燃油/iu;
+  /АЗС|А[ИI]\s*[- ]?\s*(?:92|95|98)(?!\d)|БЕНЗИН|ДИЗЕЛ|(?<![А-Яа-яЁёA-Za-z])ДТ(?![А-Яа-яЁёA-Za-z])|ТОПЛИВ|ПРОПАН|(?<![А-Яа-яЁёA-Za-z])МЕТАН(?![А-Яа-яЁёA-Za-z])|\bLPG\b|\bCNG\b|PETROL|GASOLINE|DIESEL|BENZIN|GASOLINA|GASOIL|GASOLIO|BENZINA|BENCINA|BENSIN|BENZİN|MOTORIN|MAZOT|CARBURANT|CARBURANTE|YAKIT|AKARYAKIT|PERTAMAX|PERTALITE|\bBBM\b|ガソリン|軽油|給油|휘발유|경유|주유|بنزين|ديزل|وقود|पेट्रोल|डीज़ल|डीजल|ईंधन|汽油|柴油|燃油|UNLEADED|\bUNLD\b|\bGALLONS?\b|FUEL\s+TOTAL/iu;
 const UTILITY_RE =
   /ЖКХ|КВИТАНЦ|ЕПД|ПЛАТЕЖН\w*\s+ДОКУМЕНТ|СОДЕРЖАНИЕ\s+ЖИЛ|ОТОПЛЕН|ГОРЯЧАЯ\s+ВОДА|ХОЛОДНАЯ\s+ВОДА|(?<![А-Яа-яЁёA-Za-z])ГВС(?![А-Яа-яЁёA-Za-z])|(?<![А-Яа-яЁёA-Za-z])ХВС(?![А-Яа-яЁёA-Za-z])|ЭЛЕКТРОЭНЕРГ|ЭЛЕКТРОСНАБЖ|ВОДООТВЕД|КАПИТАЛЬН\w*\s+РЕМОНТ|NEBENKOSTEN|HEIZUNG|WARMWASSER|KALTWASSER|STROMRECHNUNG|CALEFACCI|AGUA\s+CALIENTE|AGUA\s+FRIA|ELECTRICIDAD|CHAUFFAGE|EAU\s+CHAUDE?|EAU\s+FROIDE|ÉLECTRICITÉ|ELECTRICITE|水电|物业费|供暖|电费|燃气费|電気|ガス|水道|公共料金|전기|가스|수도|공과금|كهرباء|ماء|غاز|فاتورة|बिजली|पानी|बिल|ELEKTRİK|DOĞALGAZ|SU\s+FATURASI|LISTRIK|TAGIHAN|ENERGIA|CONTA|FATURA|BOLLETTA|UTENZE|ENEL|ACQUEDOTTO|LUCE|GAS\s+METANO|RISCALDAMENTO|ÁGUA|LUZ|CONTA\s+DE|ENERGIA\s+ELÉTRICA/iu;
 const PRODUCT_RE =
@@ -116,7 +116,7 @@ function fuelGradePattern(grade: 92 | 95 | 98, extra = ''): RegExp {
 
 const FUEL_SUBTYPE_PATTERNS: Array<[SubtypeId, RegExp]> = [
   ['ai98', fuelGradePattern(98, 'ハイオク|高級ガソリン|고급\\s*휘발유|PERTAMAX\\s*TURBO|SHELL\\s*V-?POWER')],
-  ['ai95', fuelGradePattern(95, '휘발유')],
+  ['ai95', fuelGradePattern(95, '휘발유|UNLEADED|\\bUNLD\\b|\\bREGULAR\\b')],
   ['ai92', fuelGradePattern(92, 'レギュラー|일반\\s*휘발유|PERTALITE|PERTAMAX(?!\\s*TURBO)')],
   ['diesel', /(?<![А-Яа-яЁёA-Za-z])ДТ(?![А-Яа-яЁёA-Za-z])|ДИЗЕЛ|DIESEL|DISEL|GASOIL|GASOLIO|DÍZEL|DIZEL|MOTORIN|MAZOT|軽油|경유|डीज़ल|डीजल|ديزل|(?<![A-Za-z])SOLAR(?![A-Za-z])/iu],
   ['gas', /(?<![А-Яа-яЁёA-Za-z])ГАЗ(?![А-Яа-яЁёA-Za-z])|ПРОПАН|(?<![А-Яа-яЁёA-Za-z])МЕТАН(?![А-Яа-яЁёA-Za-z])|\bLPG\b|\bCNG\b|PROPANE|BUTANE|PROPANO|BUTANO|\bGPL\b|液化气|天然气|プロパン|天然ガス|프로판|غاز\s+البترول|غاز\s+طبيعي|एलपीजी/iu],
@@ -151,15 +151,21 @@ function findTotal(lines: string[]): number | null {
     { re: /СУММА|SUMME|IMPORTE|MONTANT|金额|VALOR\s+TOTAL|QUANTIA|AMOUNT|BEDRAG/iu, score: 1 },
   ];
   let best: { score: number; value: number } | null = null;
-  for (const line of lines) {
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
     for (const { re, score } of labels) {
       const match = re.exec(line);
       if (!match) continue;
       const tail = line.slice(match.index + match[0].length);
       const inTail = extractNumbers(tail);
-      const candidates = (inTail.length ? inTail : extractNumbers(line)).filter(
+      let candidates = (inTail.length ? inTail : extractNumbers(line)).filter(
         (value) => value > 0 && value >= AMOUNT_RANGE[0] && value <= AMOUNT_RANGE[1],
       );
+      if (!candidates.length && !inTail.length && i + 1 < lines.length) {
+        candidates = extractNumbers(lines[i + 1]).filter(
+          (value) => value > 0 && value >= AMOUNT_RANGE[0] && value <= AMOUNT_RANGE[1],
+        );
+      }
       if (!candidates.length) continue;
       const value = candidates[candidates.length - 1];
       if (!best || score > best.score) {
@@ -180,7 +186,16 @@ function findLitres(lines: string[]): number | null {
       if (value !== null && value >= 0.5 && value <= 500) result = value;
     }
   }
-  return result === null ? null : round(result, 3);
+  if (result !== null) return round(result, 3);
+  // США и часть других стран печатают объём в галлонах. Внутри храним литры.
+  const gallonMatch = lines.join(' ').match(/GALLONS?[^\d]{0,40}(\d+(?:[.,]\d+)?)/iu);
+  if (gallonMatch) {
+    const gallons = parseNumberToken(gallonMatch[1]);
+    if (gallons !== null && gallons >= 0.1 && gallons <= 150) {
+      return round(gallons * 3.785411784, 3);
+    }
+  }
+  return null;
 }
 
 function findFuelTriplet(
@@ -211,12 +226,25 @@ function findFuelTriplet(
 
 function findFuelUnitPrice(lines: string[], subtype: SubtypeId): number | null {
   const keyword = FUEL_SUBTYPE_PATTERNS.find(([id]) => id === subtype)?.[1];
+  const perGallon = /GALLONS?|\$\/\s*G(?:AL)?|PER\s+GALLON/i.test(lines.join(' '));
+  if (perGallon) {
+    for (const line of lines) {
+      const dollar = line.match(/\$\s*(\d+(?:[.,]\d+)?)/);
+      if (!dollar) continue;
+      const value = parseNumberToken(dollar[1]);
+      if (value !== null && value >= 0.2 && value <= 20) {
+        return round(value / 3.785411784, 4);
+      }
+    }
+  }
   if (keyword) {
     for (const line of lines) {
       if (!keyword.test(line)) continue;
       const numbers = extractNumbers(line.replace(keyword, ' '));
-      const candidate = numbers.find((value) => value >= 10 && value <= 500);
-      if (candidate !== undefined) return round(candidate, 2);
+      const candidate = numbers.find((value) => value >= 0.2 && value <= 500);
+      if (candidate !== undefined) {
+        return round(perGallon ? candidate / 3.785411784 : candidate, perGallon ? 4 : 2);
+      }
     }
   }
   for (const line of lines) {
@@ -258,6 +286,7 @@ function pickFuelSubtype(lines: string[], text: string): SubtypeId | null {
       if (numbers.some((n) => n >= 10 && n <= 500)) score += 2;
       if (/\d+\s*(?:л(?![А-Яа-яЁёA-Za-z])|L\b|литр|リットル|리터|升|لتر|लीटर)/iu.test(line)) score += 2;
       if (/цена|price|preis|prix|precio|preço|prezzo|fiyat|harga|单价|単価|단가|السعر|कीमत|PRIX/iu.test(line)) score += 1;
+      if (subtype === 'ai95' && /\b(?:UNLD|UNLEADED|REGULAR)\b/i.test(line)) score += 3;
       if (!best || score > best.score) best = { subtype, score };
     }
   }

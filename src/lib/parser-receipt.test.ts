@@ -26,3 +26,28 @@ describe('объединённая квитанция из публичного 
     expect(p.notes).toContain('combined');
   });
 });
+
+describe('зарубежная топливная квитанция Shell (США)', () => {
+  it('понимает UNLD, галлоны и цену за галлон', () => {
+    const text = [
+      'SHELL V-POWER',
+      'SALES RECEIPT',
+      'SHELL',
+      '2029 S SAGINAW',
+      'MIDLAND MI 48640',
+      'DATE06/21/06 4:01PM',
+      'MASTERCARD',
+      'PUMP PRODUCT $/G',
+      '04 UNLD $2.969',
+      'GALLONS FUEL TOTAL',
+      '6.736 $ 20.00',
+    ].join('\n');
+    const p = parseReceipt(text, '2026-12-26');
+    expect(p.category).toBe('fuel');
+    expect(p.subtype).toBe('ai95');
+    expect(p.amount).toBe(20);
+    expect(p.quantity).toBeCloseTo(25.495, 2);
+    expect(p.notes).not.toContain('noQuantity');
+    expect(p.notes).not.toContain('discount');
+  });
+});
