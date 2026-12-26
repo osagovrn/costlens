@@ -1,0 +1,19 @@
+{
+  "name": "CostLens — реальные цены ЖКХ и бензина",
+  "short_name": "CostLens",
+  "description": "Карта цен ЖКХ и бензина: средние счета по 35 городам 19 стран и цены АИ-95 на конкретных АЗС. Квитанция распознаётся в браузере, фото и личные данные остаются анонимными.",
+  "lang": "ru",
+  "start_url": "/costlens/",
+  "scope": "/costlens/",
+  "display": "standalone",
+  "background_color": "#f5f2eb",
+  "theme_color": "#f5f2eb",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
