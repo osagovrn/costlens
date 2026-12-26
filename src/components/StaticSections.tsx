@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { useI18n } from '../i18n';
 import type { DataMode } from '../types';
-import { POLICY_URL, SOURCE_URL } from '../lib/links';
+import { POLICY_URL } from '../lib/links';
 import { LogoMark } from './Logo';
 
 export function HowSection({ onUpload }: { onUpload: () => void }) {
@@ -230,9 +230,6 @@ export function Footer({ mode }: { mode: DataMode }) {
           <h3>{t('privacy.policy')}</h3>
           <a href={POLICY_URL} target="_blank" rel="noreferrer noopener">
             {t('footer.privacy')}
-          </a>
-          <a href={SOURCE_URL} target="_blank" rel="noreferrer noopener">
-            {t('footer.source')}
           </a>
           <p className="footer-rate">
             {t('footer.rates', { source: rates.source, date: formatDate(rates.date) })}

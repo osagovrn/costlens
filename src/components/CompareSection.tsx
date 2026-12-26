@@ -115,10 +115,9 @@ export function CompareSection({ records, cityId, query, category, onShowRecord 
           </div>
           {rows.length === 0 && <div className="compare-empty">{t('compare.empty')}</div>}
           {rows.map((record) => {
-            const badge = record.source
-              ? t('record.kind.market')
-              : record.demo
-                ? t('compare.demo')
+            const badge =
+              record.source || record.demo
+                ? null
                 : record.kind === 'listing'
                   ? t('compare.badgeListing')
                   : t('compare.badgeReceipts');
@@ -138,7 +137,7 @@ export function CompareSection({ records, cityId, query, category, onShowRecord 
                   <strong>{record.address}</strong>
                   <small>
                     {t(`sub.${record.subtype}`)}
-                    <i className={`row-badge row-badge--${record.kind}`}>{badge}</i>
+                    {badge && <i className={`row-badge row-badge--${record.kind}`}>{badge}</i>}
                   </small>
                 </span>
                 <span className="cmp-price">

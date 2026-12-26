@@ -170,7 +170,6 @@ curl -X POST -H "Authorization: Bearer $ADMIN_TOKEN" https://ВАШ_ДОМЕН/a
 
    - `VITE_API_URL=https://api.costlens.ru/api` (workflow сам выставит `VITE_DEMO_ONLY=0`)
    - `VITE_BASE=/costlens/` (или `/`, если добавлен custom domain)
-   - `VITE_REPO_URL=https://github.com/osagovrn/costlens`
 
 3. Перезапустите сборку Pages обычным push в `main` (не `workflow_dispatch`). В интерфейсе исчезнет плашка демо-режима, публикация заработает.
 

@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import {
   Globe2,
   LoaderCircle,
   LocateFixed,
   MapPin,
+  Maximize2,
+  Minimize2,
   Minus,
   Plus,
   Search,
@@ -51,7 +53,6 @@ interface MapPanelProps {
   onSelect: (id: string) => void;
   onAddRent: () => void;
   loading: boolean;
-  hasDemo: boolean;
   activeId?: string | null;
 }
 
@@ -71,7 +72,6 @@ export function MapPanel({
   onResetFilters,
   onSelect,
   loading,
-  hasDemo,
   activeId,
 }: MapPanelProps) {
   const { t, formatUnitPrice, formatDate, locale } = useI18n();
@@ -81,6 +81,7 @@ export function MapPanel({
   const markersRef = useRef<L.LayerGroup | null>(null);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
+  const [fullscreen, setFullscreen] = useState(false);
 
   const city = getCity(cityId);
   const cityRef = useRef(city);
@@ -105,7 +106,7 @@ export function MapPanel({
       attributionControl: false,
       minZoom: 4,
       maxZoom: 19,
-      scrollWheelZoom: false,
+      scrollWheelZoom: true,
       worldCopyJump: true,
     });
     const initialView = preferredView(map, city);
@@ -149,23 +150,46 @@ export function MapPanel({
     map.setView(view.center, view.zoom, { animate: false });
   }, [city.id, city.center.lat, city.center.lng, city.zoom]);
 
+  useEffect(() => {
+    if (!fullscreen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setFullscreen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    const timer = window.setTimeout(() => {
+      mapRef.current?.invalidateSize({ animate: false });
+    }, 80);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+      window.clearTimeout(timer);
+    };
+  }, [fullscreen]);
+
   const markerData = useMemo(
     () =>
       records.map((record) => {
         const priceLine = record.restricted
           ? t('map.hiddenUtilities')
           : formatUnitPrice(record.price ?? 0, record.unit);
+        const stationParts =
+          record.source?.scope === 'station' ? record.address.split(', г. ') : null;
+        const stationName = stationParts && stationParts.length > 1 ? stationParts[0] : null;
+        const streetAddress =
+          stationParts && stationParts.length > 1 ? `г. ${stationParts[1]}` : record.address;
         return {
           record,
           priceLine,
+          stationName,
+          streetAddress,
           subtypeLine: t(`sub.${record.subtype}`),
           categoryLine: t(`cat.${record.category}`),
-          aria: `${priceLine}. ${t(`sub.${record.subtype}`)}, ${record.address}${
+          aria: `${stationName ? `${stationName}. ` : ''}${priceLine}. ${t(`sub.${record.subtype}`)}, ${streetAddress}${
             record.source
-              ? `. ${t('record.kind.market')}. ${t('record.source')}: ${record.source.name}${record.source.date ? `, ${formatDate(record.source.date)}` : ''}`
-              : record.demo
-                ? `. ${t('action.demo')}`
-                : ''
+              ? `. ${t('record.source')}: ${record.source.name}${record.source.date ? `, ${formatDate(record.source.date)}` : ''}`
+              : ''
           }`,
         };
       }),
@@ -176,7 +200,7 @@ export function MapPanel({
     const group = markersRef.current;
     if (!group) return;
     group.clearLayers();
-    for (const { record, priceLine, subtypeLine, categoryLine, aria } of markerData) {
+    for (const { record, priceLine, stationName, streetAddress, subtypeLine, categoryLine, aria } of markerData) {
       // Маркер — только иконка. Подробности появляются в hover/focus-подсказке.
       const button = document.createElement('button');
       button.type = 'button';
@@ -197,17 +221,9 @@ export function MapPanel({
       tipCat.className = 'tip-cat';
       tipCat.textContent = categoryLine;
       tipTop.append(tipCat);
-      if (record.source) {
-        const sourceBadge = document.createElement('span');
-        sourceBadge.className = 'tip-source';
-        sourceBadge.textContent = t('record.kind.market');
-        tipTop.append(sourceBadge);
-      } else if (record.demo) {
-        const demo = document.createElement('span');
-        demo.className = 'tip-demo';
-        demo.textContent = t('action.demo');
-        tipTop.append(demo);
-      }
+      const tipName = document.createElement('strong');
+      tipName.className = 'tip-name';
+      tipName.textContent = stationName ?? '';
       const tipPrice = document.createElement('strong');
       tipPrice.className = 'tip-price';
       tipPrice.textContent = priceLine;
@@ -216,13 +232,21 @@ export function MapPanel({
       tipSub.textContent = subtypeLine;
       const tipAddress = document.createElement('span');
       tipAddress.className = 'tip-address';
-      tipAddress.textContent = record.address;
-      tip.append(tipTop, tipPrice, tipSub, tipAddress);
+      tipAddress.textContent = streetAddress;
+      tip.append(tipTop);
+      if (stationName) tip.append(tipName);
+      tip.append(tipPrice, tipSub, tipAddress);
       if (record.source) {
+        if (stationName && record.source.date) {
+          const receiptLine = document.createElement('span');
+          receiptLine.className = 'tip-receipt';
+          receiptLine.textContent = `${t('record.lastReceiptDate')}: ${formatDate(record.source.date)}`;
+          tip.append(receiptLine);
+        }
         const sourceLine = document.createElement('span');
         sourceLine.className = 'tip-source-line';
         sourceLine.textContent = `${t('record.source')}: ${record.source.name}${
-          record.source.date ? ` · ${formatDate(record.source.date)}` : ''
+          !stationName && record.source.date ? ` · ${formatDate(record.source.date)}` : ''
         }`;
         tip.append(sourceLine);
       }
@@ -261,8 +285,6 @@ export function MapPanel({
     }
   }, [markerData, activeId, t, formatDate]);
 
-  const hasMarket = records.some((record) => Boolean(record.source));
-
   const zoomIn = () => mapRef.current?.zoomIn();
   const zoomOut = () => mapRef.current?.zoomOut();
   const resetView = () => {
@@ -273,7 +295,11 @@ export function MapPanel({
   };
 
   return (
-    <section className="map-card" aria-label={t('map.aria')} aria-busy={loading}>
+    <section
+      className={`map-card${fullscreen ? ' is-fullscreen' : ''}`}
+      aria-label={t('map.aria')}
+      aria-busy={loading}
+    >
       <div ref={containerRef} className="leaflet-host" aria-label={t('map.aria')} />
       <div className="map-shade" aria-hidden="true" />
 
@@ -367,6 +393,16 @@ export function MapPanel({
         <button type="button" onClick={resetView} aria-label={t('map.resetView')} title={t('map.resetView')}>
           <LocateFixed size={17} aria-hidden="true" />
         </button>
+        <button
+          type="button"
+          className="map-fullscreen-btn"
+          onClick={() => setFullscreen((value) => !value)}
+          aria-label={t(fullscreen ? 'map.exitFullscreen' : 'map.fullscreen')}
+          aria-pressed={fullscreen}
+          title={t(fullscreen ? 'map.exitFullscreen' : 'map.fullscreen')}
+        >
+          {fullscreen ? <Minimize2 size={18} aria-hidden="true" /> : <Maximize2 size={18} aria-hidden="true" />}
+        </button>
       </div>
 
       {!loading && records.length === 0 && (
@@ -382,12 +418,9 @@ export function MapPanel({
       <div className="map-caption">
         <div className="map-caption-line">
           <span>{t('map.results', { count: records.length })}</span>
-          {hasDemo && <span className="tiny-flag">{t('action.demo')}</span>}
-          {hasMarket && <span className="tiny-flag tiny-flag--source">{t('map.marketNote')}</span>}
           <span className="map-hint">{t('map.tapHint')}</span>
         </div>
         <div className="map-caption-line map-caption-bottom">
-          {hasDemo && <span>{t('map.demoNotice')}</span>}
           <a
             href="https://www.openstreetmap.org/copyright"
             target="_blank"

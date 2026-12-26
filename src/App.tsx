@@ -175,7 +175,6 @@ export default function App() {
   const activeRecord = activeRecordId
     ? records.find((record) => record.id === activeRecordId) ?? null
     : null;
-  const hasPlaceholder = mapRecords.some((record) => record.demo && !record.source);
 
   const handleRecordAdded = useCallback(
     (record: RecordItem | null, recordId: string | null) => {
@@ -288,7 +287,6 @@ export default function App() {
               onSelect={setActiveRecordId}
               onAddRent={() => setRentOpen(true)}
               loading={loading}
-              hasDemo={hasPlaceholder}
               activeId={activeRecordId}
             />
             <div className="side-stack">

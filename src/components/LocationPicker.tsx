@@ -28,7 +28,7 @@ function PickerInner({ cityId, initial, onPick, onClose }: Omit<LocationPickerPr
     const city = getCity(selectedCity);
     const map = L.map(containerRef.current, {
       zoomControl: false,
-      scrollWheelZoom: false,
+      scrollWheelZoom: true,
       attributionControl: true,
     }).setView([city.center.lat, city.center.lng], Math.max(10, city.zoom));
     L.control

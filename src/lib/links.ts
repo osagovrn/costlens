@@ -1,3 +1,2 @@
-export const REPO_URL = (import.meta.env.VITE_REPO_URL || 'https://github.com/osagovrn/costlens').replace(/\/$/, '');
-export const POLICY_URL = `${REPO_URL}/blob/main/docs/PRIVACY.md`;
-export const SOURCE_URL = REPO_URL;
+// Политика — локальная страница сайта, без ссылок на репозиторий и исходники.
+export const POLICY_URL = `${import.meta.env.BASE_URL}privacy.html`;

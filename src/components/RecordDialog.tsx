@@ -11,8 +11,12 @@ interface RecordDialogProps {
 
 export function RecordDialog({ record, onClose, onReport }: RecordDialogProps) {
   const { t, locale, formatMoney, formatUnitPrice, formatDate } = useI18n();
-  const kindLabel = t(`record.kind.${record.kind}`);
   const basisNumber = new Intl.NumberFormat(locale, { maximumFractionDigits: 3 }).format(record.quantity ?? 0);
+  const stationParts =
+    record.source?.scope === 'station' ? record.address.split(', г. ') : null;
+  const stationName = stationParts && stationParts.length > 1 ? stationParts[0] : null;
+  const streetAddress =
+    stationParts && stationParts.length > 1 ? `г. ${stationParts[1]}` : record.address;
 
   return (
     <Modal onClose={onClose} labelledBy="record-title" className="modal--record">
@@ -22,7 +26,7 @@ export function RecordDialog({ record, onClose, onReport }: RecordDialogProps) {
             <span className="eyebrow-dot" />
             {t('record.eyebrow')}
           </div>
-          <h2 id="record-title">{t(`sub.${record.subtype}`)}</h2>
+          <h2 id="record-title">{stationName ?? t(`sub.${record.subtype}`)}</h2>
         </div>
         <button type="button" className="icon-btn" onClick={onClose} aria-label={t('action.close')} data-autofocus>
           <X size={19} aria-hidden="true" />
@@ -31,13 +35,13 @@ export function RecordDialog({ record, onClose, onReport }: RecordDialogProps) {
 
       <div className="record-badges">
         <span className={`badge badge--${record.category}`}>{t(`cat.${record.category}`)}</span>
-        <span className={`badge badge--kind badge--${record.kind}`}>{kindLabel}</span>
-        {record.demo && !record.source && <span className="badge badge--demo">{t('action.demo')}</span>}
+        {stationName && <span className="badge badge--subtype">{t(`sub.${record.subtype}`)}</span>}
+        {!record.source && <span className={`badge badge--kind badge--${record.kind}`}>{t(`record.kind.${record.kind}`)}</span>}
       </div>
 
       <p className="record-address">
         <MapPin size={17} aria-hidden="true" />
-        <span>{record.address}</span>
+        <span>{streetAddress}</span>
         <span className="record-city">{t(`city.${record.cityId}`)}</span>
       </p>
 
@@ -55,7 +59,7 @@ export function RecordDialog({ record, onClose, onReport }: RecordDialogProps) {
       ) : (
         <>
           <div className="record-price-block">
-            <span>{t('record.price')}</span>
+            <span>{stationName ? t('record.pricePerLitre') : t('record.price')}</span>
             <strong>{formatUnitPrice(record.price ?? 0, record.unit)}</strong>
             {record.range && record.range[0] !== record.range[1] && (
               <small>
@@ -75,7 +79,13 @@ export function RecordDialog({ record, onClose, onReport }: RecordDialogProps) {
               </dd>
             </div>
             <div>
-              <dt>{record.source ? t('record.source') : t('record.basedOn', { n: record.confirmations })}</dt>
+              <dt>
+                {stationName
+                  ? t('record.lastReceiptDate')
+                  : record.source
+                    ? t('record.source')
+                    : t('record.basedOn', { n: record.confirmations })}
+              </dt>
               <dd>{record.source ? formatDate(record.source.date ?? record.latestDate) : formatDate(record.latestDate)}</dd>
             </div>
           </dl>
@@ -98,7 +108,6 @@ export function RecordDialog({ record, onClose, onReport }: RecordDialogProps) {
       )}
 
       <div className="record-notes">
-        {record.demo && !record.source && <p>{t('record.demoNote')}</p>}
         {record.source && <p>{t('record.sourceNote')}</p>}
         {record.source && record.category === 'utilities' && (
           <p>{t('record.utilitiesAverageNote')}</p>
