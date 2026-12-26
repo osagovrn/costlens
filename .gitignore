@@ -8,7 +8,7 @@ public/ocr/
 coverage/
 test-results/
 qa-output/
-data/
+/data/
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal
