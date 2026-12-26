@@ -1,0 +1,15 @@
+{
+  "base": "RUB",
+  "date": "2026-12-26",
+  "source": "ЦБ РФ",
+  "sourceUrl": "https://www.cbr.ru/scripts/XML_daily.asp",
+  "fetchedAt": "2026-12-26T14:00:13.770Z",
+  "rates": {
+    "RUB": 1,
+    "USD": 81.904,
+    "EUR": 87.5963,
+    "CNY": 12.2364,
+    "GBP": 104.3211,
+    "TRY": 1.59158
+  }
+}

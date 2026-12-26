@@ -1,0 +1,14 @@
+node_modules
+dist
+.git
+.github
+.env
+.env.*
+!.env.example
+data
+qa-output
+public/ocr
+.npm-cache*
+.plans
+*.log
+*.sqlite*

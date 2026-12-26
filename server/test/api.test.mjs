@@ -1,0 +1,274 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createApp } from '../app.mjs';
+import { openDatabase, createRepository } from '../repo.mjs';
+import { DEMO_GROUPS } from '../demo-data.mjs';
+import { validateObservation } from '../validation.mjs';
+
+const TODAY = '2026-12-26';
+
+function makeHarness(overrides = {}) {
+  const db = openDatabase(':memory:');
+  const repo = createRepository(db, { hmacSecret: 'test-secret-that-is-long-enough' });
+  repo.seedDemo(DEMO_GROUPS, TODAY);
+  const config = {
+    staticDir: null,
+    allowedOrigins: ['https://allowed.example'],
+    trustProxy: false,
+    adminToken: 'test-admin-token',
+    hmacSecret: 'test-secret-that-is-long-enough',
+    seedDemo: true,
+    rateReadPerMin: 1000,
+    rateSubmitPerHour: 1000,
+    rateReportPerHour: 1000,
+    rateGeocodePerMin: 1000,
+    today: () => TODAY,
+    ...overrides,
+  };
+  const rates = {
+    async get() {
+      return {
+        base: 'RUB',
+        date: TODAY,
+        source: 'ЦБ РФ',
+        sourceUrl: 'https://www.cbr.ru/scripts/XML_daily.asp',
+        fetchedAt: '2026-12-26T12:00:00.000Z',
+        stale: false,
+        live: true,
+        rates: { RUB: 1, USD: 81.904, EUR: 87.5963, CNY: 12.2364, GBP: 104.3211, TRY: 1.59158 },
+      };
+    },
+  };
+  const geocoder = {
+    async search(query) {
+      if (query.includes('@')) return { ok: false, code: 'PII_IN_QUERY' };
+      return {
+        ok: true,
+        suggestions: [
+          { label: 'улица Плехановская, 42', fullLabel: 'Воронеж, улица Плехановская, 42', lat: 51.6625, lng: 39.1975, kind: 'house' },
+        ],
+      };
+    },
+  };
+  const { server } = createApp({ config, repo, rates, geocoder, logger: () => {} });
+  return { db, repo, config, server };
+}
+
+async function start(t, overrides = {}) {
+  const h = makeHarness(overrides);
+  await new Promise((resolve) => h.server.listen(0, '127.0.0.1', resolve));
+  const port = h.server.address().port;
+  t.after(async () => {
+    await new Promise((resolve) => h.server.close(resolve));
+    h.db.close();
+  });
+  const baseUrl = `http://127.0.0.1:${port}`;
+  const getJson = async (p, init = {}) => {
+    const response = await fetch(baseUrl + p, init);
+    let body = null;
+    try {
+      body = await response.json();
+    } catch {
+      // no body
+    }
+    return { response, body };
+  };
+  const postJson = (p, body, contributor = 'contributor-0001', extra = {}) =>
+    getJson(p, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Contributor-Id': contributor,
+        ...(extra.headers ?? {}),
+      },
+      body: JSON.stringify(body),
+      ...extra,
+    });
+  return { ...h, baseUrl, getJson, postJson, port };
+}
+
+const validFuel = {
+  category: 'fuel',
+  subtype: 'ai95',
+  cityId: 'voronezh',
+  address: 'улица Тестовая, 1',
+  lat: 51.6608,
+  lng: 39.2003,
+  amount: 2300,
+  quantity: 40,
+  date: '2026-12-20',
+  consent: true,
+};
+
+const validUtilities = {
+  category: 'utilities',
+  subtype: 'utilities_total',
+  cityId: 'voronezh',
+  address: 'улица Тестовая, 2',
+  lat: 51.661,
+  lng: 39.201,
+  amount: 6000,
+  quantity: 50,
+  date: '2026-12-20',
+  consent: true,
+};
+
+test('health, демо-записи, фильтры и курсы', async (t) => {
+  const h = await start(t);
+  let r = await h.getJson('/api/health');
+  assert.equal(r.response.status, 200);
+  assert.equal(r.body.ok, true);
+  assert.ok(r.body.counts.observations > 0);
+
+  r = await h.getJson('/api/records?city=moscow&category=fuel');
+  assert.equal(r.response.status, 200);
+  assert.ok(r.body.records.length >= 4);
+  assert.ok(r.body.records.every((record) => record.cityId === 'moscow' && record.category === 'fuel'));
+  assert.ok(r.body.records.every((record) => record.demo === true));
+  assert.equal(r.body.meta.hasDemo, true);
+
+  r = await h.getJson('/api/records?city=nope');
+  assert.equal(r.response.status, 400);
+  assert.equal(r.body.error.code, 'INVALID_CITY');
+
+  r = await h.getJson('/api/rates');
+  assert.equal(r.response.status, 200);
+  assert.equal(r.body.base, 'RUB');
+  assert.equal(r.body.rates.USD, 81.904);
+});
+
+test('публикация: PII отклоняется, валидная запись появляется, дубль — 409', async (t) => {
+  const h = await start(t);
+  let r = await h.postJson('/api/records', { ...validFuel, rawText: 'ФИО: Иванов Иван' });
+  assert.equal(r.response.status, 400);
+  assert.equal(r.body.error.code, 'PII_FIELD');
+
+  r = await h.postJson('/api/records', { ...validFuel, address: 'улица Тестовая, 1, кв. 5' });
+  assert.equal(r.response.status, 422);
+  assert.equal(r.body.error.code, 'PII_IN_ADDRESS');
+
+  r = await h.postJson('/api/records', validFuel);
+  assert.equal(r.response.status, 201);
+  assert.equal(r.body.record.demo, false);
+  assert.equal(r.body.record.category, 'fuel');
+  assert.equal(r.body.record.confirmations, 1);
+  assert.equal(r.body.record.price, 57.5);
+  const id = r.body.recordId;
+
+  r = await h.postJson('/api/records', validFuel, 'contributor-0001');
+  assert.equal(r.response.status, 409);
+  assert.equal(r.body.error.code, 'DUPLICATE');
+
+  r = await h.getJson('/api/records/' + id);
+  assert.equal(r.response.status, 200);
+  assert.equal(r.body.record.address, 'улица Тестовая, 1');
+  assert.equal('contributorHash' in r.body.record, false);
+
+  r = await h.getJson('/api/records?q=' + encodeURIComponent('Тестовая'));
+  assert.equal(r.body.records.length, 1);
+  assert.equal(r.body.records[0].demo, false);
+});
+
+test('k-анонимность ЖКХ: цена скрыта до трёх независимых авторов', async (t) => {
+  const h = await start(t);
+  let r = await h.postJson('/api/records', validUtilities, 'contributor-a001');
+  assert.equal(r.response.status, 201);
+  const id = r.body.recordId;
+  assert.equal(r.body.record.restricted, true);
+  assert.equal(r.body.record.price, null);
+  assert.equal(r.body.record.confirmations, 1);
+  assert.equal(r.body.record.needed, 2);
+
+  // Тот же человек присылает другой чек — это не независимое подтверждение.
+  r = await h.postJson('/api/records', { ...validUtilities, amount: 6100 }, 'contributor-a001');
+  assert.equal(r.response.status, 201);
+  assert.equal(r.body.record.confirmations, 1);
+  assert.equal(r.body.record.restricted, true);
+
+  r = await h.postJson('/api/records', { ...validUtilities, amount: 6200 }, 'contributor-a002');
+  assert.equal(r.body.record.confirmations, 2);
+  assert.equal(r.body.record.restricted, true);
+
+  r = await h.postJson('/api/records', { ...validUtilities, amount: 6300 }, 'contributor-a003');
+  assert.equal(r.body.record.confirmations, 3);
+  assert.equal(r.body.record.restricted, false);
+  assert.ok(r.body.record.price > 0);
+  assert.equal(r.body.record.id, id);
+  assert.deepEqual(r.body.record.range.length, 2);
+});
+
+test('жалобы: три автора скрывают запись, личные данные — сразу; админ возвращает', async (t) => {
+  const h = await start(t);
+  let r = await h.postJson('/api/records', validFuel, 'contributor-b001');
+  const id = r.body.recordId;
+
+  r = await h.postJson('/api/reports', { recordId: id, reason: 'wrong_price', comment: 'Не совпадает с чеком' }, 'reporter-0001');
+  assert.equal(r.response.status, 201);
+  assert.equal(r.body.hidden, false);
+  r = await h.postJson('/api/reports', { recordId: id, reason: 'wrong_price' }, 'reporter-0002');
+  assert.equal(r.body.hidden, false);
+  r = await h.postJson('/api/reports', { recordId: id, reason: 'wrong_price' }, 'reporter-0003');
+  assert.equal(r.body.hidden, true);
+
+  r = await h.getJson('/api/records/' + id);
+  assert.equal(r.response.status, 404);
+
+  r = await h.getJson('/api/admin/reports');
+  assert.equal(r.response.status, 401);
+  r = await h.getJson('/api/admin/reports', { headers: { Authorization: 'Bearer test-admin-token' } });
+  assert.equal(r.response.status, 200);
+  assert.equal(r.body.reports.length, 3);
+  assert.equal('reporterHash' in r.body.reports[0], false);
+
+  r = await h.postJson('/api/admin/groups/' + id + '/restore', {}, 'contributor-0001', {
+    headers: { Authorization: 'Bearer test-admin-token' },
+  });
+  assert.equal(r.response.status, 200);
+  r = await h.getJson('/api/records/' + id);
+  assert.equal(r.response.status, 200);
+
+  // Жалоба на персональные данные скрывает запись с первого раза.
+  r = await h.postJson('/api/records', { ...validFuel, address: 'улица Тестовая, 3' }, 'contributor-b002');
+  const id2 = r.body.recordId;
+  r = await h.postJson('/api/reports', { recordId: id2, reason: 'personal_data' }, 'reporter-0009');
+  assert.equal(r.body.hidden, true);
+});
+
+test('CORS, размер тела, content-type, геокодер и лимиты', async (t) => {
+  // Две отклонённые попытки (415 и 413) тоже учитываются лимитером,
+  // поэтому для двух валидных публикаций нужен запас 4.
+  const h = await start(t, { rateSubmitPerHour: 4 });
+  let r = await h.getJson('/api/health', { headers: { Origin: 'https://allowed.example' } });
+  assert.equal(r.response.headers.get('access-control-allow-origin'), 'https://allowed.example');
+  r = await h.getJson('/api/health', { headers: { Origin: 'https://evil.example' } });
+  assert.equal(r.response.headers.get('access-control-allow-origin'), null);
+
+  r = await h.getJson('/api/geocode?city=voronezh&q=' + encodeURIComponent('Плехановская 42'));
+  assert.equal(r.response.status, 200);
+  assert.equal(r.body.suggestions[0].label, 'улица Плехановская, 42');
+  r = await h.getJson('/api/geocode?city=voronezh&q=' + encodeURIComponent('test@example.com'));
+  assert.equal(r.response.status, 400);
+
+  r = await h.getJson('/api/records', {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain', 'X-Contributor-Id': 'contributor-c001' },
+    body: JSON.stringify(validFuel),
+  });
+  assert.equal(r.response.status, 415);
+
+  r = await h.getJson('/api/records', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Contributor-Id': 'contributor-c001' },
+    body: JSON.stringify({ ...validFuel, padding: 'x'.repeat(20000) }),
+  });
+  assert.equal(r.response.status, 413);
+
+  r = await h.postJson('/api/records', { ...validFuel, address: 'улица Лимитная, 1' }, 'contributor-c001');
+  assert.equal(r.response.status, 201);
+  r = await h.postJson('/api/records', { ...validFuel, address: 'улица Лимитная, 2' }, 'contributor-c002');
+  assert.equal(r.response.status, 201);
+  r = await h.postJson('/api/records', { ...validFuel, address: 'улица Лимитная, 3' }, 'contributor-c003');
+  assert.equal(r.response.status, 429);
+  assert.equal(r.body.error.code, 'RATE_LIMITED');
+  assert.ok(r.response.headers.get('retry-after'));
+});

@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "currency": "RUB",
+  "currencies": ["RUB", "USD", "EUR", "CNY", "GBP", "TRY"],
+  "currencyByLanguage": {
+    "ru": "RUB",
+    "en": "USD",
+    "de": "EUR",
+    "es": "EUR",
+    "fr": "EUR",
+    "zh": "CNY"
+  },
+  "locales": {
+    "ru": "ru-RU",
+    "en": "en-US",
+    "de": "de-DE",
+    "es": "es-ES",
+    "fr": "fr-FR",
+    "zh": "zh-CN"
+  },
+  "cities": [
+    {
+      "id": "moscow",
+      "name": "Москва",
+      "center": { "lat": 55.75, "lng": 37.66 },
+      "zoom": 12,
+      "radiusKm": 120
+    },
+    {
+      "id": "voronezh",
+      "name": "Воронеж",
+      "center": { "lat": 51.66, "lng": 39.2 },
+      "zoom": 12,
+      "radiusKm": 80
+    }
+  ],
+  "categories": [
+    { "id": "utilities", "threshold": 3, "icon": "building" },
+    { "id": "fuel", "threshold": 1, "icon": "fuel" },
+    { "id": "rent", "threshold": 1, "icon": "key" },
+    { "id": "products", "threshold": 1, "icon": "shopping" }
+  ],
+  "subtypes": {
+    "utilities_total": { "category": "utilities", "unit": "m2", "range": [3, 5000] },
+    "heating": { "category": "utilities", "unit": "gcal", "range": [500, 20000] },
+    "hot_water": { "category": "utilities", "unit": "m3", "range": [5, 2000] },
+    "cold_water": { "category": "utilities", "unit": "m3", "range": [5, 2000] },
+    "electricity": { "category": "utilities", "unit": "kwh", "range": [0.5, 100] },
+    "ai92": { "category": "fuel", "unit": "l", "range": [10, 500] },
+    "ai95": { "category": "fuel", "unit": "l", "range": [10, 500] },
+    "ai98": { "category": "fuel", "unit": "l", "range": [10, 500] },
+    "diesel": { "category": "fuel", "unit": "l", "range": [10, 500] },
+    "gas": { "category": "fuel", "unit": "l", "range": [5, 300] },
+    "rent_room": { "category": "rent", "unit": "month", "range": [1000, 2000000] },
+    "rent_1": { "category": "rent", "unit": "month", "range": [1000, 2000000] },
+    "rent_2": { "category": "rent", "unit": "month", "range": [1000, 2000000] },
+    "rent_3": { "category": "rent", "unit": "month", "range": [1000, 2000000] },
+    "rent_house": { "category": "rent", "unit": "month", "range": [1000, 2000000] },
+    "groceries": { "category": "products", "unit": "receipt", "range": [1, 1000000] },
+    "pharmacy": { "category": "products", "unit": "receipt", "range": [1, 1000000] },
+    "products_other": { "category": "products", "unit": "receipt", "range": [1, 1000000] }
+  },
+  "quantityRanges": {
+    "l": [0.5, 500],
+    "m3": [0.01, 5000],
+    "kwh": [0.1, 100000],
+    "gcal": [0.001, 1000],
+    "m2": [5, 500],
+    "month": [1, 1],
+    "receipt": [1, 1]
+  },
+  "amountRange": [1, 50000000],
+  "reasons": ["wrong_price", "wrong_address", "personal_data", "spam", "other"]
+}

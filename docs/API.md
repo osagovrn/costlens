@@ -1,0 +1,100 @@
+# API CostLens
+
+Базовый URL в продакшене: `https://<домен>/api`. Все ответы — JSON, кроме тайлов. Ошибки: `{ "error": { "code": "CODE", "field": "..." } }`.
+
+## Публичные маршруты
+
+### `GET /api/health`
+
+Возвращает `{ok, name, version, time, counts}`. `counts` содержит только числа.
+
+### `GET /api/records`
+
+Параметры (все необязательны): `city`, `category`, `subtype`, `q`.
+
+Пример ответа:
+
+```json
+{
+  "records": [
+    {
+      "id": "g_0123456789abcdef01234567",
+      "cityId": "moscow",
+      "address": "проспект Мира, 42",
+      "category": "fuel",
+      "subtype": "ai95",
+      "unit": "l",
+      "lat": 55.808,
+      "lng": 37.6703,
+      "demo": true,
+      "kind": "demo",
+      "confirmations": 6,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-24",
+      "earliestDate": "2026-11-24",
+      "price": 58.4,
+      "range": [57.7, 59.1],
+      "amount": 2336,
+      "quantity": 40
+    }
+  ],
+  "meta": { "count": 1, "hasDemo": true, "generatedAt": "..." }
+}
+```
+
+`price` — медиана цены за единицу в RUB; у ЖКХ при `confirmations < 3` поля цены `null`, `restricted: true`.
+
+### `POST /api/records`
+
+Заголовки: `Content-Type: application/json`, `X-Contributor-Id: <24–128 символов [A-Za-z0-9_-]>`.
+
+Тело — строго эти поля:
+
+```json
+{
+  "category": "fuel",
+  "subtype": "ai95",
+  "cityId": "voronezh",
+  "address": "улица Плехановская, 42",
+  "lat": 51.6898,
+  "lng": 39.1039,
+  "amount": 2336,
+  "quantity": 40,
+  "date": "2026-12-20",
+  "consent": true
+}
+```
+
+Ответ `201`: `{ok: true, recordId, record}`. Ошибки: `400` — поля/дата/координаты, `422 PII_IN_ADDRESS`, `409 DUPLICATE`, `429 RATE_LIMITED`.
+
+Сервер сам выводит `category`/`unit` из `subtype`, проверяет город и радиус, диапазоны суммы/количества/цены за единицу, дату (не в будущем, не старше 540 дней), отсутствие PII. Фото/PDF/сырой текст в API не предусмотрены.
+
+### `GET /api/rates`
+
+`{base:"RUB", date:"2026-12-26", source:"ЦБ РФ", sourceUrl, fetchedAt, stale, live, rates:{RUB:1, USD:81.904, ...}}`. При недоступности ЦБ отдаётся `shared/rates-fallback.json` с `stale: true` (если снимку больше 48 часов).
+
+### `GET /api/geocode?q=...&city=...`
+
+До 5 подсказок: `{label, fullLabel, lat, lng, kind}`. Запрос к Nominatim идёт с сервера; `PII_IN_QUERY` при телефоне/email/квартире; кэш 24 часа; глобальный интервал между запросами ~1.1 с; `502 GEOCODER_UNAVAILABLE` при сбое.
+
+### `POST /api/reports`
+
+Заголовок `X-Contributor-Id`; тело `{recordId, reason, comment?}`; `reason` ∈ `wrong_price | wrong_address | personal_data | spam | other`. Ответ `201`: `{ok:true, hidden, reports}`. Три разных автора скрывают запись; `personal_data` — с первой жалобы. Повторная жалоба того же автора не увеличивает счётчик.
+
+### `GET /api/tiles/{z}/{x}/{y}.png`
+
+Прокси тайлов OSM с кэшем в памяти (до 1500 тайлов), User-Agent `CostLens/1.0`, `Cache-Control: public, max-age=86400`. Доступно только для `3 ≤ z ≤ 19` и корректных x/y.
+
+## Админ-маршруты
+
+Требуют `Authorization: Bearer <ADMIN_TOKEN>`; без `ADMIN_TOKEN` возвращают `503 ADMIN_DISABLED`.
+
+- `GET /api/admin/reports` — последние 500 жалоб (без `reporter_hash`).
+- `POST /api/admin/groups/{recordId}/hide` — скрыть вручную.
+- `POST /api/admin/groups/{recordId}/restore` — вернуть и очистить жалобы группы.
+
+## Лимиты по умолчанию (на IP)
+
+`GET` — 240/мин, публикация — 12/час, жалобы — 20/час, геокодер — 30/мин, тайлы — 1200/мин. Лимиты в памяти; при нескольких инстансах нужен общий Redis/лимитер. IP не пишется в БД; в памяти хранится только SHA-256 хеш с солью.
