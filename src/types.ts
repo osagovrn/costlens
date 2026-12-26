@@ -4,7 +4,7 @@ export type Language = (typeof LANGUAGES)[number];
 export const CURRENCIES = ['RUB', 'USD', 'EUR', 'GBP', 'CAD', 'AUD', 'CHF', 'CNY', 'JPY', 'KRW', 'INR', 'IDR', 'BRL', 'TRY', 'AED', 'SAR'] as const;
 export type Currency = (typeof CURRENCIES)[number];
 
-export const CATEGORY_IDS = ['utilities', 'fuel', 'rent', 'products'] as const;
+export const CATEGORY_IDS = ['utilities', 'fuel', 'rent', 'apartments', 'products'] as const;
 export type CategoryId = (typeof CATEGORY_IDS)[number];
 
 export type SubtypeId =
@@ -23,13 +23,21 @@ export type SubtypeId =
   | 'rent_2'
   | 'rent_3'
   | 'rent_house'
+  | 'apartment_m2'
   | 'groceries'
   | 'pharmacy'
   | 'products_other';
 
-export type Unit = 'l' | 'm3' | 'kwh' | 'gcal' | 'm2' | 'month' | 'receipt';
+export type Unit = 'l' | 'm3' | 'kwh' | 'gcal' | 'm2' | 'm2_price' | 'month' | 'receipt';
 
-export type RecordKind = 'demo' | 'receipts' | 'listing';
+export type RecordKind = 'demo' | 'receipts' | 'listing' | 'market';
+
+export interface RecordSource {
+  name: string;
+  url?: string | null;
+  date?: string | null;
+  scope?: string | null;
+}
 
 export interface RecordItem {
   id: string;
@@ -42,6 +50,7 @@ export interface RecordItem {
   lng: number;
   demo: boolean;
   kind: RecordKind;
+  source?: RecordSource | null;
   confirmations: number;
   threshold: number;
   restricted: boolean;

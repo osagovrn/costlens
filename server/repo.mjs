@@ -24,6 +24,10 @@ const MIGRATION = `
     contributor_hash TEXT NOT NULL,
     fingerprint TEXT NOT NULL UNIQUE,
     demo INTEGER NOT NULL DEFAULT 0,
+    source_name TEXT,
+    source_url TEXT,
+    source_date TEXT,
+    source_scope TEXT,
     created_at TEXT NOT NULL
   );
   CREATE INDEX IF NOT EXISTS idx_obs_group
@@ -55,6 +59,16 @@ export function openDatabase(dbPath) {
   }
   const db = new DatabaseSync(dbPath);
   db.exec(MIGRATION);
+  // Мягкая миграция уже существующей базы: добавляем поля источника, если их нет.
+  const columns = new Set(db.prepare('PRAGMA table_info(observations)').all().map((row) => row.name));
+  for (const [name, type] of [
+    ['source_name', 'TEXT'],
+    ['source_url', 'TEXT'],
+    ['source_date', 'TEXT'],
+    ['source_scope', 'TEXT'],
+  ]) {
+    if (!columns.has(name)) db.exec(`ALTER TABLE observations ADD COLUMN ${name} ${type}`);
+  }
   return db;
 }
 
@@ -120,6 +134,10 @@ function createRepository(db, options) {
           subtype: row.subtype,
           unit: row.unit,
           demo: Boolean(row.demo),
+          sourceName: row.source_name ?? null,
+          sourceUrl: row.source_url ?? null,
+          sourceDate: row.source_date ?? null,
+          sourceScope: row.source_scope ?? null,
           lats: [],
           lngs: [],
           amounts: [],
@@ -155,7 +173,22 @@ function createRepository(db, options) {
         lat: round(bucket.lats.reduce((a, b) => a + b, 0) / bucket.lats.length, 6),
         lng: round(bucket.lngs.reduce((a, b) => a + b, 0) / bucket.lngs.length, 6),
         demo: bucket.demo,
-        kind: bucket.category === 'rent' ? 'listing' : bucket.demo ? 'demo' : 'receipts',
+        kind:
+          bucket.category === 'rent'
+            ? 'listing'
+            : bucket.sourceName
+              ? 'market'
+              : bucket.demo
+                ? 'demo'
+                : 'receipts',
+        source: bucket.sourceName
+          ? {
+              name: bucket.sourceName,
+              url: bucket.sourceUrl,
+              date: bucket.sourceDate,
+              scope: bucket.sourceScope,
+            }
+          : null,
         confirmations,
         threshold,
         restricted,
@@ -243,34 +276,38 @@ function createRepository(db, options) {
   }
 
   function seedDemo(groups, today) {
-    const seeded = db.prepare("SELECT value FROM meta WHERE key = 'demo_seed_v3'").get();
+    const seeded = db.prepare("SELECT value FROM meta WHERE key = 'demo_seed_v4'").get();
     if (seeded) return { seeded: false, reason: 'already_seeded' };
     // Демо-набор версионируется: старые вымышленные записи заменяем, реальные не трогаем.
     db.prepare('DELETE FROM observations WHERE demo = 1').run();
     const insert = db.prepare(`
       INSERT OR IGNORE INTO observations
         (id, city_id, address, address_key, lat, lng, category, subtype,
-         amount, quantity, unit, observed_on, contributor_hash, fingerprint, demo, created_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
+         amount, quantity, unit, observed_on, contributor_hash, fingerprint, demo,
+         source_name, source_url, source_date, source_scope, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?)
     `);
     let rows = 0;
     for (const group of groups) {
       const spec = subtypes[group.subtype];
       if (!spec) throw new Error(`Unknown demo subtype: ${group.subtype}`);
       const n = group.confirmations;
+      const isMarket = Boolean(group.source);
       for (let i = 0; i < n; i += 1) {
         const quantity = group.quantities[i % group.quantities.length];
         const factor = [1, 1.012, 0.99, 1.004, 0.997][i % 5];
         const amount = round(group.price * factor * quantity, 2);
         const address = group.address;
         const key = addressKey(address);
-        const observedOn = isoDateMinusDays(today, (group.daysAgo ?? 1) + i * 6);
-        const hash = sha256(`demo-contributor:${group.subtype}:${group.cityId}:${key}:${i}`);
+        const observedOn = group.observedOn ?? isoDateMinusDays(today, (group.daysAgo ?? 1) + i * 6);
+        const hash = isMarket
+          ? sha256(`market-source:${group.source.name}:${group.source.url}`)
+          : sha256(`demo-contributor:${group.subtype}:${group.cityId}:${key}:${i}`);
         const fingerprint = sha256(
-          `demo:${group.cityId}|${key}|${group.subtype}|${amount.toFixed(2)}|${quantity.toFixed(3)}|${i}`,
+          `${isMarket ? 'market' : 'demo'}:${group.cityId}|${key}|${group.subtype}|${amount.toFixed(2)}|${quantity.toFixed(3)}|${i}`,
         );
         insert.run(
-          `demo_${sha256(`${group.cityId}|${key}|${group.subtype}|${i}`).slice(0, 24)}`,
+          `${isMarket ? 'market' : 'demo'}_${sha256(`${group.cityId}|${key}|${group.subtype}|${i}`).slice(0, 24)}`,
           group.cityId,
           address,
           key,
@@ -284,12 +321,16 @@ function createRepository(db, options) {
           observedOn,
           hash,
           fingerprint,
+          group.source?.name ?? null,
+          group.source?.url ?? null,
+          group.source?.date ?? null,
+          group.source?.scope ?? null,
           nowIso(),
         );
         rows += 1;
       }
     }
-    db.prepare("INSERT OR REPLACE INTO meta(key, value) VALUES ('demo_seed_v3', ?)").run(nowIso());
+    db.prepare("INSERT OR REPLACE INTO meta(key, value) VALUES ('demo_seed_v4', ?)").run(nowIso());
     return { seeded: true, rows };
   }
 

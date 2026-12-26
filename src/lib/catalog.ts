@@ -55,6 +55,8 @@ export const COUNTRIES = catalog.countries;
 export const COUNTRIES_BY_ID = new Map(COUNTRIES.map((country) => [country.id, country]));
 export const CITIES_BY_ID = new Map(CITIES.map((city) => [city.id, city]));
 export const CATEGORIES = catalog.categories;
+/** Продукты временно скрыты из интерфейса; данные и API-поддержку не удаляем. */
+export const VISIBLE_CATEGORIES = CATEGORIES.filter((item) => item.id !== 'products');
 export const SUBTYPES = catalog.subtypes;
 export const SUBTYPE_IDS = Object.keys(catalog.subtypes) as SubtypeId[];
 export const DEFAULT_CURRENCY = catalog.currencyByLanguage;

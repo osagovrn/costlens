@@ -32,7 +32,7 @@ export function RecordDialog({ record, onClose, onReport }: RecordDialogProps) {
       <div className="record-badges">
         <span className={`badge badge--${record.category}`}>{t(`cat.${record.category}`)}</span>
         <span className={`badge badge--kind badge--${record.kind}`}>{kindLabel}</span>
-        {record.demo && <span className="badge badge--demo">{t('action.demo')}</span>}
+        {record.demo && !record.source && <span className="badge badge--demo">{t('action.demo')}</span>}
       </div>
 
       <p className="record-address">
@@ -75,15 +75,31 @@ export function RecordDialog({ record, onClose, onReport }: RecordDialogProps) {
               </dd>
             </div>
             <div>
-              <dt>{t('record.basedOn', { n: record.confirmations })}</dt>
-              <dd>{formatDate(record.latestDate)}</dd>
+              <dt>{record.source ? t('record.source') : t('record.basedOn', { n: record.confirmations })}</dt>
+              <dd>{record.source ? formatDate(record.source.date ?? record.latestDate) : formatDate(record.latestDate)}</dd>
             </div>
           </dl>
         </>
       )}
 
+      {record.source && (
+        <p className="record-source">
+          {t('record.source')}:{' '}
+          {record.source.url ? (
+            <a href={record.source.url} target="_blank" rel="noreferrer noopener">
+              {record.source.name}
+            </a>
+          ) : (
+            record.source.name
+          )}
+          {record.source.date && <> · {formatDate(record.source.date)}</>}
+          {record.source.scope && <> · {t(`source.scope.${record.source.scope}`)}</>}
+        </p>
+      )}
+
       <div className="record-notes">
-        {record.demo && <p>{t('record.demoNote')}</p>}
+        {record.demo && !record.source && <p>{t('record.demoNote')}</p>}
+        {record.source && <p>{t('record.sourceNote')}</p>}
         {record.kind === 'listing' && <p>{t('record.listingNote')}</p>}
         {record.category === 'utilities' && <p>{t('record.utilitiesNote')}</p>}
         {record.category === 'products' && <p>{t('record.productsNote')}</p>}

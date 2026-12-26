@@ -122,16 +122,35 @@ test('health, демо-записи, фильтры и курсы', async (t) =>
 
   r = await h.getJson('/api/records?city=moscow&category=fuel');
   assert.equal(r.response.status, 200);
-  assert.equal(r.body.records.length, 2);
-  assert.deepEqual(r.body.records.map((record) => record.subtype).sort(), ['ai92', 'ai95']);
+  assert.equal(r.body.records.length, 4);
+  assert.deepEqual(r.body.records.map((record) => record.subtype).sort(), ['ai92', 'ai95', 'ai98', 'diesel']);
   assert.ok(r.body.records.every((record) => record.cityId === 'moscow' && record.category === 'fuel'));
   assert.ok(r.body.records.every((record) => record.demo === true));
+  const moscowAi95 = r.body.records.find((record) => record.subtype === 'ai95');
+  assert.equal(moscowAi95.price, 78.32);
+  assert.equal(moscowAi95.kind, 'market');
+  assert.equal(moscowAi95.source.name, 'Росстат');
+  assert.equal(moscowAi95.source.date, '2026-12-21');
+  assert.equal(moscowAi95.source.scope, 'city');
   assert.equal(r.body.meta.hasDemo, true);
 
   r = await h.getJson('/api/records?city=berlin&category=fuel');
   assert.equal(r.response.status, 200);
-  assert.equal(r.body.records.length, 2);
+  assert.equal(r.body.records.length, 1);
   assert.ok(r.body.records.every((record) => record.cityId === 'berlin'));
+  assert.equal(r.body.records[0].source.name, 'GlobalPetrolPrices');
+
+  r = await h.getJson('/api/records?city=berlin&category=apartments');
+  assert.equal(r.response.status, 200);
+  assert.equal(r.body.records.length, 1);
+  assert.equal(r.body.records[0].subtype, 'apartment_m2');
+  assert.equal(r.body.records[0].unit, 'm2_price');
+  assert.equal(r.body.records[0].kind, 'market');
+  assert.equal(r.body.records[0].source.name, 'Numbeo');
+
+  r = await h.getJson('/api/records?city=berlin&category=products');
+  assert.equal(r.response.status, 200);
+  assert.equal(r.body.records.length, 0);
 
   r = await h.getJson('/api/locate?lat=52.52&lng=13.405');
   assert.equal(r.response.status, 200);

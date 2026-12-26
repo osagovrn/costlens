@@ -1,144 +1,176 @@
+import { readFileSync } from 'node:fs';
 import { catalog, fallbackRates } from './catalog.mjs';
 
+const market = JSON.parse(readFileSync(new URL('../shared/market-prices.json', import.meta.url), 'utf8'));
+
 /**
- * Демонстрационные записи. Это вымышленные примеры для показа интерфейса:
- * адреса, координаты и цены не являются реальными чеками или котировками.
- * Все записи помечаются demo=true и никогда не смешиваются с реальными.
+ * Цены топлива и квартир за м² — снимок открытых источников из shared/market-prices.json.
+ * Это НЕ пользовательские чеки: записи помечаются demo=1 (изоляция от пользовательских
+ * групп и жалоб), но в API отдают source {name,url,date,scope} и kind='market'.
  *
- * Локальные ориентиры цен заданы в валюте страны и переводятся в рубли по
- * резервному снимку курсов ЦБ. У каждой города — 5 меток разных категорий.
+ * Цены ЖКХ и аренды пока остаются примерами для показа интерфейса и подписаны
+ * «Карта дорабатывается». Продукты скрыты из интерфейса и из этого набора.
  */
 const PROFILES = {
-  ru: { fuel95: 58.5, fuel92: 52.1, utilities: 118.5, rent: 48000, groceries: 1900 },
-  us: { fuel95: 0.95, fuel92: 0.86, utilities: 1.9, rent: 2300, groceries: 75 },
-  gb: { fuel95: 1.45, fuel92: 1.34, utilities: 2.3, rent: 1900, groceries: 55 },
-  ca: { fuel95: 1.55, fuel92: 1.43, utilities: 1.8, rent: 2200, groceries: 70 },
-  de: { fuel95: 1.75, fuel92: 1.63, utilities: 2.9, rent: 1400, groceries: 65 },
-  fr: { fuel95: 1.8, fuel92: 1.68, utilities: 2.7, rent: 1300, groceries: 60 },
-  es: { fuel95: 1.55, fuel92: 1.43, utilities: 2.0, rent: 1100, groceries: 50 },
-  it: { fuel95: 1.8, fuel92: 1.67, utilities: 2.4, rent: 1200, groceries: 55 },
-  ch: { fuel95: 1.85, fuel92: 1.73, utilities: 3.5, rent: 2100, groceries: 85 },
-  br: { fuel95: 5.8, fuel92: 5.2, utilities: 12, rent: 3200, groceries: 280 },
-  cn: { fuel95: 7.8, fuel92: 7.3, utilities: 6.5, rent: 5500, groceries: 180 },
-  jp: { fuel95: 172, fuel92: 162, utilities: 260, rent: 120000, groceries: 4500 },
-  kr: { fuel95: 1650, fuel92: 1550, utilities: 2200, rent: 900000, groceries: 45000 },
-  in: { fuel95: 105, fuel92: 95, utilities: 95, rent: 35000, groceries: 1400 },
-  tr: { fuel95: 52, fuel92: 47, utilities: 65, rent: 22000, groceries: 950 },
-  id: { fuel95: 12000, fuel92: 11000, utilities: 18000, rent: 6000000, groceries: 220000 },
-  ae: { fuel95: 3.0, fuel92: 2.8, utilities: 14, rent: 6500, groceries: 180 },
-  sa: { fuel95: 2.3, fuel92: 2.1, utilities: 10, rent: 4800, groceries: 160 },
-  au: { fuel95: 1.75, fuel92: 1.62, utilities: 2.8, rent: 2500, groceries: 70 },
+  ru: { utilities: 118.5, rent: 48000 },
+  us: { utilities: 1.9, rent: 2300 },
+  gb: { utilities: 2.3, rent: 1900 },
+  ca: { utilities: 1.8, rent: 2200 },
+  de: { utilities: 2.9, rent: 1400 },
+  fr: { utilities: 2.7, rent: 1300 },
+  es: { utilities: 2.0, rent: 1100 },
+  it: { utilities: 2.4, rent: 1200 },
+  ch: { utilities: 3.5, rent: 2100 },
+  br: { utilities: 12, rent: 3200 },
+  cn: { utilities: 6.5, rent: 5500 },
+  jp: { utilities: 260, rent: 120000 },
+  kr: { utilities: 2200, rent: 900000 },
+  in: { utilities: 95, rent: 35000 },
+  tr: { utilities: 65, rent: 22000 },
+  id: { utilities: 18000, rent: 6000000 },
+  ae: { utilities: 14, rent: 6500 },
+  sa: { utilities: 10, rent: 4800 },
+  au: { utilities: 2.8, rent: 2500 },
 };
 
 const ADDRESSES = {
-  moscow: ['проспект Мира, 42', 'улица Тверская, 12', 'улица Садовая-Кудринская, 14', 'Кутузовский проспект, 12', 'Ленинградское шоссе, 63'],
-  voronezh: ['улица Плехановская, 42', 'Московский проспект, 88', 'улица Кольцовская, 36', 'улица Фридриха Энгельса, 25', 'улица Пушкинская, 12'],
-  saint_petersburg: ['Невский проспект, 48', 'Лиговский проспект, 30', 'Московский проспект, 73', 'Большой проспект П.С., 44', 'улица Рубинштейна, 15'],
-  new_york: ['Broadway, 120', 'Fifth Avenue, 350', 'Hudson Street, 80', 'Lexington Avenue, 210', 'Atlantic Avenue, 64'],
-  los_angeles: ['Sunset Boulevard, 800', 'Wilshire Boulevard, 520', 'Hollywood Boulevard, 680', 'Abbot Kinney Boulevard, 110', 'Ventura Boulevard, 320'],
-  chicago: ['North Michigan Avenue, 200', 'West Madison Street, 110', 'North Clark Street, 330', 'South Halsted Street, 90', 'West Belmont Avenue, 150'],
-  london: ['High Street, 45', 'Oxford Street, 120', 'King\'s Road, 88', 'Baker Street, 64', 'Brick Lane, 25'],
-  toronto: ['Queen Street West, 220', 'Yonge Street, 180', 'Bloor Street West, 95', 'King Street East, 140', 'Danforth Avenue, 310'],
-  vancouver: ['Granville Street, 310', 'Robson Street, 65', 'Davie Street, 120', 'Main Street, 190', 'Broadway, 240'],
-  berlin: ['Hauptstraße, 42', 'Friedrichstraße, 120', 'Schönhauser Allee, 80', 'Kantstraße, 35', 'Invalidenstraße, 55'],
-  munich: ['Sendlinger Straße, 18', 'Leopoldstraße, 70', 'Marienplatz, 8', 'Rosenheimer Straße, 40', 'Lindwurmstraße, 95'],
-  paris: ['Rue de la Paix, 12', 'Rue de Rivoli, 98', 'Boulevard Saint-Germain, 140', 'Rue Oberkampf, 55', 'Avenue des Champs-Élysées, 74'],
-  madrid: ['Calle Mayor, 25', 'Gran Vía, 48', 'Calle de Alcalá, 130', 'Paseo de la Castellana, 92', 'Calle de Bravo Murillo, 66'],
-  rome: ['Via Nazionale, 40', 'Via del Corso, 182', 'Viale Trastevere, 75', 'Via Appia Nuova, 110', 'Via Cola di Rienzo, 60'],
-  zurich: ['Bahnhofstrasse, 30', 'Langstrasse, 55', 'Limmatquai, 18', 'Badenerstrasse, 120', 'Universitätstrasse, 44'],
-  sao_paulo: ['Avenida Paulista, 1500', 'Rua Oscar Freire, 220', 'Avenida Brigadeiro Faria Lima, 800', 'Rua Augusta, 640', 'Avenida Ibirapuera, 1100'],
-  rio_de_janeiro: ['Avenida Atlântica, 800', 'Rua Visconde de Pirajá, 330', 'Avenida Rio Branco, 150', 'Rua das Laranjeiras, 90', 'Avenida Nossa Senhora de Copacabana, 420'],
-  beijing: ['朝阳路 88号', '建国门外大街 6号', '王府井大街 12号', '西单北大街 30号', '平安大街 18号'],
-  shanghai: ['南京西路 200号', '淮海中路 18号', '南京东路 150号', '世纪大道 88号', '徐家汇路 55号'],
-  tokyo: ['中央通り 12', '銀座四丁目 5', '新宿三丁目 18', '渋谷道玄坂 2', '六本木通り 10'],
-  seoul: ['세종대로 110', '테헤란로 152', '을지로 66', '강남대로 396', '종로 51'],
-  delhi: ['Connaught Place, 24', 'Karol Bagh, 18', 'Saket District Centre, 12', 'Nehru Place, 40', 'Rajouri Garden, 27'],
-  mumbai: ['Marine Drive, 18', 'Linking Road, 40', 'Colaba Causeway, 12', 'Andheri East, 75', 'Bandra West, 22'],
-  istanbul: ['İstiklal Caddesi, 45', 'Bağdat Caddesi, 120', 'Cumhuriyet Caddesi, 30', 'İnönü Caddesi, 55', 'Barbaros Bulvarı, 18'],
-  jakarta: ['Jalan Sudirman, 52', 'Jalan Thamrin, 18', 'Jalan Gatot Subroto, 40', 'Jalan Kemang Raya, 12', 'Jalan Ahmad Yani, 25'],
-  dubai: ['Sheikh Zayed Road, 100', 'Al Wasl Road, 45', 'Jumeirah Beach Road, 22', 'Business Bay, 18', 'Deira, 30'],
-  riyadh: ['King Fahd Road, 80', 'Olaya Street, 45', 'Tahlia Street, 21', 'King Abdullah Road, 33', 'Al Malaz, 15'],
-  sydney: ['George Street, 200', 'Pitt Street, 110', 'Oxford Street, 65', 'Bourke Street, 45', 'Military Road, 130'],
+  moscow: ['улица Садовая-Кудринская, 14', 'Кутузовский проспект, 12'],
+  voronezh: ['улица Кольцовская, 36', 'улица Фридриха Энгельса, 25'],
+  saint_petersburg: ['Московский проспект, 73', 'Большой проспект П.С., 44'],
+  new_york: ['Hudson Street, 80', 'Lexington Avenue, 210'],
+  los_angeles: ['Wilshire Boulevard, 520', 'Abbot Kinney Boulevard, 110'],
+  chicago: ['West Madison Street, 110', 'South Halsted Street, 90'],
+  london: ['Oxford Street, 120', 'Baker Street, 64'],
+  toronto: ['Yonge Street, 180', 'King Street East, 140'],
+  vancouver: ['Robson Street, 65', 'Main Street, 190'],
+  berlin: ['Schönhauser Allee, 80', 'Kantstraße, 35'],
+  munich: ['Leopoldstraße, 70', 'Rosenheimer Straße, 40'],
+  paris: ['Rue de Rivoli, 98', 'Rue Oberkampf, 55'],
+  madrid: ['Gran Vía, 48', 'Paseo de la Castellana, 92'],
+  rome: ['Via del Corso, 182', 'Viale Trastevere, 75'],
+  zurich: ['Langstrasse, 55', 'Badenerstrasse, 120'],
+  sao_paulo: ['Rua Oscar Freire, 220', 'Rua Augusta, 640'],
+  rio_de_janeiro: ['Rua Visconde de Pirajá, 330', 'Rua das Laranjeiras, 90'],
+  beijing: ['建国门外大街 6号', '西单北大街 30号'],
+  shanghai: ['淮海中路 18号', '世纪大道 88号'],
+  tokyo: ['新宿三丁目 18', '渋谷道玄坂 2'],
+  seoul: ['테헤란로 152', '강남대로 396'],
+  delhi: ['Karol Bagh, 18', 'Nehru Place, 40'],
+  mumbai: ['Linking Road, 40', 'Andheri East, 75'],
+  istanbul: ['Bağdat Caddesi, 120', 'Cumhuriyet Caddesi, 30'],
+  jakarta: ['Jalan Thamrin, 18', 'Jalan Kemang Raya, 12'],
+  dubai: ['Al Wasl Road, 45', 'Business Bay, 18'],
+  riyadh: ['Olaya Street, 45', 'Tahlia Street, 21'],
+  sydney: ['Pitt Street, 110', 'Bourke Street, 45'],
 };
 
-const OFFSETS = [
-  [-0.018, -0.022],
-  [0.012, 0.02],
-  [0.014, -0.018],
-  [-0.012, 0.022],
-  [-0.02, 0.002],
-];
+// Кругом от центра города: значки не перекрываются, постоянных подписей нет.
+const OFFSETS = {
+  utilities_total: [0, 0],
+  ai95: [-0.026, 0.034],
+  ai92: [0.026, 0.034],
+  ai98: [0.0, -0.05],
+  diesel: [0.0, 0.05],
+  rent_1: [-0.026, -0.034],
+  apartment_m2: [0.026, -0.034],
+};
 
 function round(value, digits) {
   const factor = 10 ** digits;
   return Math.round(value * factor) / factor;
 }
 
-export function buildDemoGroups() {
+function toRub(record) {
+  const rate = fallbackRates.rates[record.currency];
+  if (!Number.isFinite(rate) || rate <= 0) {
+    throw new Error(`No RUB rate for ${record.currency}`);
+  }
+  return round(record.value * rate, 2);
+}
+
+function sourceOf(record) {
+  const source = market.sources[record.sourceId];
+  if (!source) throw new Error(`Unknown market source: ${record.sourceId}`);
+  return { name: source.name, url: source.url, date: source.date, scope: record.scope };
+}
+
+function buildPlaceholders() {
   const groups = [];
   for (const city of catalog.cities) {
     const country = catalog.countries.find((item) => item.id === city.countryId);
     const profile = PROFILES[country.id];
     const addresses = ADDRESSES[city.id];
     if (!country || !profile || !addresses) {
-      throw new Error(`Demo profile is missing for ${city.id}`);
+      throw new Error(`Placeholder profile is missing for ${city.id}`);
     }
     const rate = fallbackRates.rates[country.currency];
     if (!Number.isFinite(rate) || rate <= 0) {
       throw new Error(`No RUB rate for ${country.currency}`);
     }
-    const rows = [
-      {
-        subtype: 'ai95',
-        price: profile.fuel95 * rate,
-        quantities: [40, 38, 42, 35, 45],
-        confirmations: 5,
-        daysAgo: 2,
-      },
-      {
-        subtype: 'ai92',
-        price: profile.fuel92 * rate,
-        quantities: [35, 40, 36],
-        confirmations: 3,
-        daysAgo: 5,
-      },
-      {
-        subtype: 'utilities_total',
-        price: profile.utilities * rate,
-        quantities: [54, 54, 56, 50],
-        confirmations: 4,
-        daysAgo: 6,
-      },
-      {
-        subtype: 'rent_1',
-        price: profile.rent * rate,
-        quantities: [1],
-        confirmations: 1,
-        daysAgo: 1,
-      },
-      {
-        subtype: 'groceries',
-        price: profile.groceries * rate,
-        quantities: [1, 1, 1, 1],
-        confirmations: 4,
-        daysAgo: 3,
-      },
-    ];
-    rows.forEach((row, index) => {
+    for (const row of [
+      { subtype: 'utilities_total', localPrice: profile.utilities, confirmations: 4, daysAgo: 6 },
+      { subtype: 'rent_1', localPrice: profile.rent, confirmations: 1, daysAgo: 1 },
+    ]) {
+      const offset = OFFSETS[row.subtype];
       groups.push({
         cityId: city.id,
         subtype: row.subtype,
-        address: addresses[index],
-        lat: round(city.center.lat + OFFSETS[index][0], 6),
-        lng: round(city.center.lng + OFFSETS[index][1], 6),
-        price: round(row.price, 2),
-        quantities: row.quantities,
+        address: addresses[row.subtype === 'utilities_total' ? 0 : 1],
+        lat: round(city.center.lat + offset[0], 6),
+        lng: round(city.center.lng + offset[1], 6),
+        price: round(row.localPrice * rate, 2),
+        quantities: row.subtype === 'utilities_total' ? [54, 54, 56, 50] : [1],
         confirmations: row.confirmations,
         daysAgo: row.daysAgo,
       });
+    }
+  }
+  return groups;
+}
+
+function buildMarket() {
+  const groups = [];
+  for (const city of catalog.cities) {
+    const center = city.center;
+    const fuel = market.fuel[city.id] ?? {};
+    for (const [subtype, record] of Object.entries(fuel)) {
+      const offset = OFFSETS[subtype];
+      if (!offset) throw new Error(`No marker offset for market subtype ${subtype}`);
+      groups.push({
+        cityId: city.id,
+        subtype,
+        address: 'Средняя цена по городу',
+        lat: round(center.lat + offset[0], 6),
+        lng: round(center.lng + offset[1], 6),
+        price: toRub(record),
+        quantities: [1],
+        confirmations: 1,
+        observedOn: market.sources[record.sourceId].date,
+        source: sourceOf(record),
+      });
+    }
+    const apartment = market.apartments[city.id];
+    if (!apartment) throw new Error(`Apartment market price is missing for ${city.id}`);
+    const offset = OFFSETS.apartment_m2;
+    groups.push({
+      cityId: city.id,
+      subtype: 'apartment_m2',
+      address: 'Средняя цена по городу, центр',
+      lat: round(center.lat + offset[0], 6),
+      lng: round(center.lng + offset[1], 6),
+      price: toRub(apartment),
+      quantities: [1],
+      confirmations: 1,
+      observedOn: market.sources[apartment.sourceId].date,
+      source: sourceOf(apartment),
     });
   }
   return groups;
 }
 
+export function buildDemoGroups() {
+  return [...buildPlaceholders(), ...buildMarket()];
+}
+
 export const DEMO_GROUPS = buildDemoGroups();
+export const MARKET_PRICES = market;

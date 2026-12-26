@@ -1,4 +1,4 @@
-"""Рисует вымышленный демо-чек для проверки OCR. Все персональные данные — тестовые."""
+"""Рисует вымышленный пример чека для проверки OCR. Все персональные данные — тестовые."""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -25,7 +25,7 @@ def centered(text: str, y: int, f: ImageFont.FreeTypeFont, fill: str = "#141414"
 
 
 draw.rectangle((34, 30, W - 34, H - 30), outline="#c9c5bc", width=2)
-centered("ДЕМО-ЧЕК", 62, font(46, True))
+centered("ПРИМЕР ЧЕКА", 62, font(46, True))
 centered("НЕ РЕАЛЬНЫЙ ДОКУМЕНТ · ТОЛЬКО ДЛЯ ПРОВЕРКИ OCR", 126, font(23, True), "#4e4e4e")
 draw.line((86, 176, W - 86, 176), fill="#555555", width=2)
 

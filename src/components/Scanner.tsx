@@ -500,7 +500,7 @@ export function Scanner({ inputRef, countryId, cityId, onRecordAdded, onViewOnMa
           >
             <div className="receipt-art" aria-hidden="true">
               <div className="receipt-paper">
-                <div className="receipt-brand">COSTLENS · DEMO</div>
+                <div className="receipt-brand">COSTLENS · ПРИМЕР</div>
                 <div className="receipt-line receipt-line--wide" />
                 <div className="receipt-line" />
                 <div className="receipt-line receipt-line--short" />

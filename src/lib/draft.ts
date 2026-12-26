@@ -3,9 +3,9 @@ import { SUBTYPES, subtypesForCategory } from './catalog';
 import type { ParsedReceipt, ParserNote } from './parser';
 import type { PiiKind } from './privacy';
 
-export type ReceiptCategory = Exclude<CategoryId, 'rent'>;
+export type ReceiptCategory = 'utilities' | 'fuel';
 
-export const RECEIPT_CATEGORIES: ReceiptCategory[] = ['utilities', 'fuel', 'products'];
+export const RECEIPT_CATEGORIES: ReceiptCategory[] = ['utilities', 'fuel'];
 
 export type SuggestionState = 'idle' | 'loading' | 'done' | 'empty' | 'unavailable';
 
@@ -37,11 +37,11 @@ export interface ReceiptDraft {
 export function defaultQuantityForSubtype(subtype: SubtypeId | ''): string {
   if (!subtype) return '';
   const unit = SUBTYPES[subtype].unit;
-  return unit === 'month' || unit === 'receipt' ? '1' : '';
+  return unit === 'month' || unit === 'receipt' || unit === 'm2_price' ? '1' : '';
 }
 
 export function normalizeCategory(value: string | null | undefined): ReceiptCategory | '' {
-  return value === 'utilities' || value === 'fuel' || value === 'products' ? value : '';
+  return value === 'utilities' || value === 'fuel' ? value : '';
 }
 
 export function draftFromParsed(parsed: ParsedReceipt, cityId: string, fallbackDate: string): ReceiptDraft {

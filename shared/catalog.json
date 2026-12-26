@@ -81,6 +81,7 @@
     { "id": "utilities", "threshold": 3, "icon": "building" },
     { "id": "fuel", "threshold": 1, "icon": "fuel" },
     { "id": "rent", "threshold": 1, "icon": "key" },
+    { "id": "apartments", "threshold": 1, "icon": "house" },
     { "id": "products", "threshold": 1, "icon": "shopping" }
   ],
   "subtypes": {
@@ -99,6 +100,7 @@
     "rent_2": { "category": "rent", "unit": "month", "range": [1000, 2000000] },
     "rent_3": { "category": "rent", "unit": "month", "range": [1000, 2000000] },
     "rent_house": { "category": "rent", "unit": "month", "range": [1000, 2000000] },
+    "apartment_m2": { "category": "apartments", "unit": "m2_price", "range": [500, 20000000] },
     "groceries": { "category": "products", "unit": "receipt", "range": [1, 1000000] },
     "pharmacy": { "category": "products", "unit": "receipt", "range": [1, 1000000] },
     "products_other": { "category": "products", "unit": "receipt", "range": [1, 1000000] }
@@ -110,6 +112,7 @@
     "gcal": [0.001, 1000],
     "m2": [5, 500],
     "month": [1, 1],
+    "m2_price": [1, 1],
     "receipt": [1, 1]
   },
   "amountRange": [1, 50000000],

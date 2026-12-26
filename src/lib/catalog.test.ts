@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { CITIES, COUNTRIES, CURRENCY_CODES, defaultLocationForLanguage, getCountry, nearestCity } from './catalog';
+import {
+  CITIES,
+  COUNTRIES,
+  CURRENCY_CODES,
+  QUANTITY_RANGES,
+  SUBTYPES,
+  VISIBLE_CATEGORIES,
+  defaultLocationForLanguage,
+  getCountry,
+  nearestCity,
+} from './catalog';
 import { CURRENCIES, type Currency } from '../types';
 
 describe('каталог стран, городов и валют', () => {
@@ -30,5 +40,16 @@ describe('каталог стран, городов и валют', () => {
     expect(defaultLocationForLanguage('ru')).toEqual({ countryId: 'ru', cityId: 'moscow' });
     expect(defaultLocationForLanguage('en')).toEqual({ countryId: 'us', cityId: 'new_york' });
     expect(defaultLocationForLanguage('zh')).toEqual({ countryId: 'cn', cityId: 'beijing' });
+  });
+
+  it('квартиры за м² видны, продукты временно скрыты из интерфейса', () => {
+    const ids = VISIBLE_CATEGORIES.map((category) => category.id);
+    expect(ids).toContain('apartments');
+    expect(ids).not.toContain('products');
+    expect(ids).toEqual(['utilities', 'fuel', 'rent', 'apartments']);
+    expect(SUBTYPES.apartment_m2.category).toBe('apartments');
+    expect(SUBTYPES.apartment_m2.unit).toBe('m2_price');
+    expect(QUANTITY_RANGES.m2_price).toEqual([1, 1]);
+    expect(SUBTYPES.apartment_m2.range[0]).toBeLessThan(SUBTYPES.apartment_m2.range[1]);
   });
 });

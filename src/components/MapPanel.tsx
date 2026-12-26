@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { useI18n } from '../i18n';
 import {
-  CATEGORIES,
+  VISIBLE_CATEGORIES,
   COUNTRIES,
   citiesForCountry,
   countryName,
@@ -30,6 +30,8 @@ const PIN_SVG: Record<CategoryId, string> = {
     '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
   products:
     '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+  apartments:
+    '<path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-8h6v8"/>',
 };
 
 interface MapPanelProps {
@@ -73,7 +75,7 @@ export function MapPanel({
   hasDemo,
   activeId,
 }: MapPanelProps) {
-  const { t, formatUnitPrice, locale } = useI18n();
+  const { t, formatUnitPrice, formatDate, locale } = useI18n();
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const baseRef = useRef<MapBaseHandle | null>(null);
@@ -159,10 +161,16 @@ export function MapPanel({
           priceLine,
           subtypeLine: t(`sub.${record.subtype}`),
           categoryLine: t(`cat.${record.category}`),
-          aria: `${priceLine}. ${t(`sub.${record.subtype}`)}, ${record.address}${record.demo ? `. ${t('action.demo')}` : ''}`,
+          aria: `${priceLine}. ${t(`sub.${record.subtype}`)}, ${record.address}${
+            record.source
+              ? `. ${t('record.kind.market')}. ${t('record.source')}: ${record.source.name}${record.source.date ? `, ${formatDate(record.source.date)}` : ''}`
+              : record.demo
+                ? `. ${t('action.demo')}`
+                : ''
+          }`,
         };
       }),
-    [records, t, formatUnitPrice],
+    [records, t, formatUnitPrice, formatDate],
   );
 
   useEffect(() => {
@@ -173,7 +181,7 @@ export function MapPanel({
       // Маркер — только иконка. Подробности появляются в hover/focus-подсказке.
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = `map-pin cat-${record.category}${record.demo ? ' is-demo' : ''}${record.restricted ? ' is-restricted' : ''}${record.id === activeId ? ' is-active' : ''}`;
+      button.className = `map-pin cat-${record.category}${record.demo && !record.source ? ' is-demo' : ''}${record.source ? ' is-market' : ''}${record.restricted ? ' is-restricted' : ''}${record.id === activeId ? ' is-active' : ''}`;
       button.setAttribute('aria-label', aria);
 
       const icon = document.createElement('span');
@@ -190,7 +198,12 @@ export function MapPanel({
       tipCat.className = 'tip-cat';
       tipCat.textContent = categoryLine;
       tipTop.append(tipCat);
-      if (record.demo) {
+      if (record.source) {
+        const sourceBadge = document.createElement('span');
+        sourceBadge.className = 'tip-source';
+        sourceBadge.textContent = t('record.kind.market');
+        tipTop.append(sourceBadge);
+      } else if (record.demo) {
         const demo = document.createElement('span');
         demo.className = 'tip-demo';
         demo.textContent = t('action.demo');
@@ -206,6 +219,14 @@ export function MapPanel({
       tipAddress.className = 'tip-address';
       tipAddress.textContent = record.address;
       tip.append(tipTop, tipPrice, tipSub, tipAddress);
+      if (record.source) {
+        const sourceLine = document.createElement('span');
+        sourceLine.className = 'tip-source-line';
+        sourceLine.textContent = `${t('record.source')}: ${record.source.name}${
+          record.source.date ? ` · ${formatDate(record.source.date)}` : ''
+        }`;
+        tip.append(sourceLine);
+      }
       if (record.restricted) {
         const need = document.createElement('span');
         need.className = 'tip-need';
@@ -239,7 +260,9 @@ export function MapPanel({
         markerButton.addEventListener('blur', () => marker.closeTooltip());
       }
     }
-  }, [markerData, activeId, t]);
+  }, [markerData, activeId, t, formatDate]);
+
+  const hasMarket = records.some((record) => Boolean(record.source));
 
   const zoomIn = () => mapRef.current?.zoomIn();
   const zoomOut = () => mapRef.current?.zoomOut();
@@ -322,7 +345,7 @@ export function MapPanel({
       </div>
 
       <div className="map-filters" role="group" aria-label={t('select.category')}>
-        {(['all', ...CATEGORIES.map((item) => item.id)] as const).map((id) => (
+        {(['all', ...VISIBLE_CATEGORIES.map((item) => item.id)] as const).map((id) => (
           <button
             key={id}
             type="button"
@@ -361,6 +384,7 @@ export function MapPanel({
         <div className="map-caption-line">
           <span>{t('map.results', { count: records.length })}</span>
           {hasDemo && <span className="tiny-flag">{t('action.demo')}</span>}
+          {hasMarket && <span className="tiny-flag tiny-flag--source">{t('map.marketNote')}</span>}
           <span className="map-hint">{t('map.tapHint')}</span>
           <button type="button" className="text-btn map-rent-action" onClick={onAddRent}>
             {t('action.addRent')}

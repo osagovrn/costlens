@@ -49,17 +49,18 @@ export default function App() {
 
   const loadRecords = useCallback(async (): Promise<RecordItem[]> => {
     const result = await fetchRecords();
-    setRecords(result.records);
+    const visible = result.records.filter((record) => record.category !== 'products');
+    setRecords(visible);
     setDataMode(result.mode);
     setLoading(false);
-    return result.records;
+    return visible;
   }, []);
 
   useEffect(() => {
     let alive = true;
     fetchRecords().then((result) => {
       if (!alive) return;
-      setRecords(result.records);
+      setRecords(result.records.filter((record) => record.category !== 'products'));
       setDataMode(result.mode);
       setLoading(false);
     });
@@ -174,11 +175,12 @@ export default function App() {
   const activeRecord = activeRecordId
     ? records.find((record) => record.id === activeRecordId) ?? null
     : null;
-  const hasDemo = mapRecords.some((record) => record.demo);
+  const hasPlaceholder = mapRecords.some((record) => record.demo && !record.source);
 
   const handleRecordAdded = useCallback(
     (record: RecordItem | null, recordId: string | null) => {
       if (record) {
+        if (record.category === 'products') return;
         setRecords((prev) => {
           const exists = prev.some((item) => item.id === record.id);
           return exists ? prev.map((item) => (item.id === record.id ? record : item)) : [...prev, record];
@@ -192,6 +194,7 @@ export default function App() {
   );
 
   const revealRecord = useCallback((record: RecordItem) => {
+    if (record.category === 'products') return;
     setRecords((prev) => (prev.some((item) => item.id === record.id) ? prev : [...prev, record]));
     const city = getCity(record.cityId);
     setCountryId(city.countryId);
@@ -285,7 +288,7 @@ export default function App() {
               onSelect={setActiveRecordId}
               onAddRent={() => setRentOpen(true)}
               loading={loading}
-              hasDemo={hasDemo}
+              hasDemo={hasPlaceholder}
               activeId={activeRecordId}
             />
             <div className="side-stack">

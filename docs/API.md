@@ -20,24 +20,30 @@
     {
       "id": "g_0123456789abcdef01234567",
       "cityId": "moscow",
-      "address": "проспект Мира, 42",
+      "address": "Средняя цена по городу",
       "category": "fuel",
       "subtype": "ai95",
       "unit": "l",
       "lat": 55.808,
       "lng": 37.6703,
       "demo": true,
-      "kind": "demo",
-      "confirmations": 6,
+      "kind": "market",
+      "source": {
+        "name": "Росстат",
+        "url": "https://rosstat.gov.ru/storage/mediabank/193_23-12-2026.pdf",
+        "date": "2026-12-21",
+        "scope": "city"
+      },
+      "confirmations": 1,
       "threshold": 1,
       "restricted": false,
       "needed": 0,
-      "latestDate": "2026-12-24",
-      "earliestDate": "2026-11-24",
-      "price": 58.4,
-      "range": [57.7, 59.1],
-      "amount": 2336,
-      "quantity": 40
+      "latestDate": "2026-12-21",
+      "earliestDate": "2026-12-21",
+      "price": 78.32,
+      "range": [78.32, 78.32],
+      "amount": 78.32,
+      "quantity": 1
     }
   ],
   "meta": { "count": 1, "hasDemo": true, "generatedAt": "..." }
@@ -45,6 +51,8 @@
 ```
 
 `price` — медиана цены за единицу в RUB; у ЖКХ при `confirmations < 3` поля цены `null`, `restricted: true`.
+
+`kind` бывает `receipts` (пользовательские чеки), `listing` (аренда), `market` (открытые рыночные данные из `shared/market-prices.json`) и `demo` (примеры ЖКХ/аренды «Карта дорабатывается»). У `market`-записей заполнен `source {name,url,date,scope}`, `scope` ∈ `city | region | country | cityCentre`; `confirmations` у них 1, а не число чеков. Для изоляции от пользовательских подтверждений и жалоб такие записи, как и примеры, имеют `demo: true`, поэтому `meta.hasDemo` может быть `true` и при отсутствии вымышленных цен. Продукты временно не показываются интерфейсом, но серверная категория `products` сохранена.
 
 ### `POST /api/records`
 

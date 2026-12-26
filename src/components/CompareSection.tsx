@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useI18n } from '../i18n';
-import { CATEGORIES, CATEGORY_CODES, isCategory } from '../lib/catalog';
+import { VISIBLE_CATEGORIES, isCategory } from '../lib/catalog';
 import type { CategoryId, RecordItem } from '../types';
 
 interface CompareSectionProps {
@@ -16,14 +16,15 @@ type SortMode = 'priceAsc' | 'priceDesc' | 'fresh';
 
 export function CompareSection({ records, cityId, query, category, onShowRecord }: CompareSectionProps) {
   const { t, formatUnitPrice, formatDate, locale } = useI18n();
+  const visibleIds = useMemo(() => VISIBLE_CATEGORIES.map((item) => item.id as CategoryId), []);
   const [selected, setSelected] = useState<CategoryId>(
-    isCategory(category) ? category : 'fuel',
+    isCategory(category) && visibleIds.includes(category) ? category : 'fuel',
   );
   const [sort, setSort] = useState<SortMode>('priceAsc');
 
   useEffect(() => {
-    if (isCategory(category)) setSelected(category);
-  }, [category]);
+    if (isCategory(category) && visibleIds.includes(category)) setSelected(category);
+  }, [category, visibleIds]);
 
   const rows = useMemo(() => {
     const q = query.trim().toLocaleLowerCase(locale);
@@ -71,7 +72,7 @@ export function CompareSection({ records, cityId, query, category, onShowRecord 
                   onChange={(event) => setSelected(event.target.value as CategoryId)}
                   aria-label={t('select.category')}
                 >
-                  {CATEGORIES.map((item) => (
+                  {VISIBLE_CATEGORIES.map((item) => (
                     <option key={item.id} value={item.id}>
                       {t(`cat.${item.id}`)}
                     </option>
@@ -114,8 +115,9 @@ export function CompareSection({ records, cityId, query, category, onShowRecord 
           </div>
           {rows.length === 0 && <div className="compare-empty">{t('compare.empty')}</div>}
           {rows.map((record) => {
-            const badge =
-              record.demo
+            const badge = record.source
+              ? t('record.kind.market')
+              : record.demo
                 ? t('compare.demo')
                 : record.kind === 'listing'
                   ? t('compare.badgeListing')
@@ -156,7 +158,7 @@ export function CompareSection({ records, cityId, query, category, onShowRecord 
                 </span>
                 <span className="cmp-based">
                   <small>{t('compare.based')}</small>
-                  <strong>{record.confirmations}</strong>
+                  <strong>{record.source ? '—' : record.confirmations}</strong>
                 </span>
                 <span className="cmp-date">
                   <small>{t('compare.updated')}</small>
