@@ -22,7 +22,23 @@ const coreFiles = readdirSync(coreDir).filter((file) =>
 );
 for (const file of coreFiles) cpSync(path.join(coreDir, file), path.join(coreOut, file));
 
-const languages = { rus: 'rus', eng: 'eng', deu: 'deu', spa: 'spa', fra: 'fra', chi_sim: 'chi_sim' };
+const languages = {
+  eng: 'eng',
+  rus: 'rus',
+  chi_sim: 'chi_sim',
+  chi_tra: 'chi_tra',
+  spa: 'spa',
+  deu: 'deu',
+  fra: 'fra',
+  ita: 'ita',
+  por: 'por',
+  jpn: 'jpn',
+  kor: 'kor',
+  ara: 'ara',
+  hin: 'hin',
+  tur: 'tur',
+  ind: 'ind',
+};
 let total = 0;
 for (const [pkg, code] of Object.entries(languages)) {
   const src = path.join(nm, '@tesseract.js-data', pkg, '4.0.0_best_int', `${pkg}.traineddata.gz`);

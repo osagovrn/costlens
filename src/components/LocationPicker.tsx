@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
-import { MapPin, X } from 'lucide-react';
+import { Globe2, MapPin, X } from 'lucide-react';
 import { useI18n } from '../i18n';
-import { CITIES, getCity } from '../lib/catalog';
+import { COUNTRIES, citiesForCountry, countryName, flagEmoji, getCity } from '../lib/catalog';
 import { addMapBase, type MapBaseHandle } from '../lib/mapTiles';
 import { Modal } from './Modal';
 
@@ -10,12 +10,12 @@ interface LocationPickerProps {
   open: boolean;
   cityId: string;
   initial: { lat: number; lng: number } | null;
-  onPick: (point: { lat: number; lng: number }) => void;
+  onPick: (point: { lat: number; lng: number }, cityId: string) => void;
   onClose: () => void;
 }
 
 function PickerInner({ cityId, initial, onPick, onClose }: Omit<LocationPickerProps, 'open'>) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [selectedCity, setSelectedCity] = useState(cityId);
   const [point, setPoint] = useState<{ lat: number; lng: number } | null>(initial);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -91,21 +91,41 @@ function PickerInner({ cityId, initial, onPick, onClose }: Omit<LocationPickerPr
       </div>
 
       <div className="picker-toolbar">
-        <label className="city-select city-select--wide">
-          <MapPin size={15} aria-hidden="true" />
-          <span className="sr-only">{t('picker.city')}</span>
-          <select
-            aria-label={t('picker.city')}
-            value={selectedCity}
-            onChange={(event) => setSelectedCity(event.target.value)}
-          >
-            {CITIES.map((city) => (
-              <option key={city.id} value={city.id}>
-                {t(`city.${city.id}`)}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="picker-location">
+          <label className="city-select city-select--wide">
+            <Globe2 size={15} aria-hidden="true" />
+            <span className="sr-only">{t('location.country')}</span>
+            <select
+              aria-label={t('location.country')}
+              value={getCity(selectedCity).countryId}
+              onChange={(event) => {
+                const nextCities = citiesForCountry(event.target.value);
+                if (nextCities[0]) setSelectedCity(nextCities[0].id);
+              }}
+            >
+              {COUNTRIES.map((country) => (
+                <option key={country.id} value={country.id}>
+                  {flagEmoji(country.code)} {countryName(country, locale)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="city-select city-select--wide">
+            <MapPin size={15} aria-hidden="true" />
+            <span className="sr-only">{t('picker.city')}</span>
+            <select
+              aria-label={t('picker.city')}
+              value={selectedCity}
+              onChange={(event) => setSelectedCity(event.target.value)}
+            >
+              {citiesForCountry(getCity(selectedCity).countryId).map((city) => (
+                <option key={city.id} value={city.id}>
+                  {t(`city.${city.id}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
         <span className="picker-hint">{t('picker.hint')}</span>
       </div>
 
@@ -123,7 +143,7 @@ function PickerInner({ cityId, initial, onPick, onClose }: Omit<LocationPickerPr
             type="button"
             className="btn btn-gold"
             disabled={!point}
-            onClick={() => point && onPick(point)}
+            onClick={() => point && onPick(point, selectedCity)}
           >
             {t('picker.use')}
           </button>

@@ -243,8 +243,10 @@ function createRepository(db, options) {
   }
 
   function seedDemo(groups, today) {
-    const seeded = db.prepare("SELECT value FROM meta WHERE key = 'demo_seed_v2'").get();
+    const seeded = db.prepare("SELECT value FROM meta WHERE key = 'demo_seed_v3'").get();
     if (seeded) return { seeded: false, reason: 'already_seeded' };
+    // Демо-набор версионируется: старые вымышленные записи заменяем, реальные не трогаем.
+    db.prepare('DELETE FROM observations WHERE demo = 1').run();
     const insert = db.prepare(`
       INSERT OR IGNORE INTO observations
         (id, city_id, address, address_key, lat, lng, category, subtype,
@@ -287,7 +289,7 @@ function createRepository(db, options) {
         rows += 1;
       }
     }
-    db.prepare("INSERT OR REPLACE INTO meta(key, value) VALUES ('demo_seed_v2', ?)").run(nowIso());
+    db.prepare("INSERT OR REPLACE INTO meta(key, value) VALUES ('demo_seed_v3', ?)").run(nowIso());
     return { seeded: true, rows };
   }
 

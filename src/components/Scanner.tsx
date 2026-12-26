@@ -22,9 +22,14 @@ import { useI18n } from '../i18n';
 import { API_BASE, ApiClientError, geocodeAddress, submitRecord } from '../lib/api';
 import {
   AMOUNT_RANGE,
-  CITIES,
+  COUNTRIES,
   QUANTITY_RANGES,
   SUBTYPES,
+  citiesForCountry,
+  countryName,
+  flagEmoji,
+  getCity,
+  getCountry,
   subtypesForCategory,
 } from '../lib/catalog';
 import {
@@ -36,7 +41,7 @@ import {
   type ReceiptCategory,
   type ReceiptDraft,
 } from '../lib/draft';
-import { parseDecimal, todayMoscow } from '../lib/format';
+import { convertCurrencyAmount, parseDecimal, toRub, todayMoscow } from '../lib/format';
 import {
   MAX_FILE_BYTES,
   OcrError,
@@ -45,12 +50,14 @@ import {
   type OcrErrorCode,
   type OcrProgress,
 } from '../lib/ocr';
+import { OCR_LANGUAGES, isOcrLanguage, resolveOcrLanguages } from '../lib/ocrLanguages';
 import { redactionSummary, validateAddressClient } from '../lib/privacy';
 import type { RecordItem, SubtypeId, Unit } from '../types';
 import { LocationPicker } from './LocationPicker';
 
 interface ScannerProps {
   inputRef: RefObject<HTMLInputElement | null>;
+  countryId: string;
   cityId: string;
   onRecordAdded: (record: RecordItem | null, recordId: string | null) => void;
   onViewOnMap: (record: RecordItem | null, recordId: string | null) => void;
@@ -109,14 +116,22 @@ function submitErrorKey(code: string): string {
   return 'review.error.generic';
 }
 
-export function Scanner({ inputRef, cityId, onRecordAdded, onViewOnMap, onStartRent }: ScannerProps) {
-  const { t, lang, formatUnitPrice } = useI18n();
+export function Scanner({ inputRef, countryId, cityId, onRecordAdded, onViewOnMap, onStartRent }: ScannerProps) {
+  const { t, locale, rates, formatUnitPrice } = useI18n();
   const [phase, setPhase] = useState<Phase>({ name: 'idle' });
   const [draft, setDraft] = useState<ReceiptDraft | null>(null);
   const [formError, setFormError] = useState('');
   const [publishing, setPublishing] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [docLang, setDocLang] = useState<string>(() => {
+    try {
+      const saved = window.localStorage.getItem('costlens_ocr_lang_v1') || 'auto';
+      return saved === 'auto' || isOcrLanguage(saved) ? saved : 'auto';
+    } catch {
+      return 'auto';
+    }
+  });
   const runIdRef = useRef(0);
   const abortRef = useRef<AbortController | null>(null);
   const fileInputId = 'costlens-receipt-file';
@@ -127,6 +142,14 @@ export function Scanner({ inputRef, cityId, onRecordAdded, onViewOnMap, onStartR
       abortRef.current?.abort();
     };
   }, []);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('costlens_ocr_lang_v1', docLang);
+    } catch {
+      // ignore
+    }
+  }, [docLang]);
 
   async function scanFile(file: File) {
     if (!isAcceptedFile(file)) {
@@ -146,9 +169,10 @@ export function Scanner({ inputRef, cityId, onRecordAdded, onViewOnMap, onStartR
     setPhase({ name: 'working', fileName: file.name, progress: { stage: 'prepare' } });
     try {
       const today = todayMoscow();
+      const ocrLangs = resolveOcrLanguages(countryId, docLang);
       const result = await scanReceiptFile(
         file,
-        lang,
+        ocrLangs,
         today,
         (progress) => {
           if (runId !== runIdRef.current) return;
@@ -253,6 +277,31 @@ export function Scanner({ inputRef, cityId, onRecordAdded, onViewOnMap, onStartR
     setFormError('');
   }
 
+  function onDraftCountryChange(value: string) {
+    const country = getCountry(value);
+    setDraft((prev) => {
+      if (!prev) return prev;
+      const previousCountry = getCountry(getCity(prev.cityId).countryId);
+      let nextAmount = prev.amount;
+      const amount = parseDecimal(prev.amount);
+      if (previousCountry.id !== country.id && amount != null) {
+        const converted = convertCurrencyAmount(amount, previousCountry.currency, country.currency, rates);
+        if (Number.isFinite(converted)) nextAmount = String(Math.round(converted * 100) / 100);
+      }
+      return {
+        ...prev,
+        cityId: country.defaultCityId,
+        amount: nextAmount,
+        address: '',
+        lat: null,
+        lng: null,
+        suggestions: [],
+        suggestionState: 'idle',
+      };
+    });
+    setFormError('');
+  }
+
   async function handleFindAddress() {
     if (!draft || draft.suggestionState === 'loading') return;
     const checked = validateAddressClient(draft.address);
@@ -326,7 +375,13 @@ export function Scanner({ inputRef, cityId, onRecordAdded, onViewOnMap, onStartR
     }
     const spec = SUBTYPES[subtype];
     const [minQuantity, maxQuantity] = QUANTITY_RANGES[spec.unit];
-    const normalized = amount / quantity;
+    const draftCurrency = getCountry(getCity(draft.cityId).countryId).currency;
+    const amountRub = toRub(amount, draftCurrency, rates);
+    if (!Number.isFinite(amountRub)) {
+      setFormError(t('review.error.number'));
+      return;
+    }
+    const normalized = amountRub / quantity;
     if (
       amount < AMOUNT_RANGE[0] ||
       amount > AMOUNT_RANGE[1] ||
@@ -351,7 +406,7 @@ export function Scanner({ inputRef, cityId, onRecordAdded, onViewOnMap, onStartR
         address: checkedAddress.value,
         lat: draft.lat,
         lng: draft.lng,
-        amount,
+        amount: Math.round(amountRub * 100) / 100,
         quantity,
         date: draft.date,
         consent: true,
@@ -384,6 +439,31 @@ export function Scanner({ inputRef, cityId, onRecordAdded, onViewOnMap, onStartR
     </div>
   );
 
+  const ocrLanguageRow = (
+    <div className="ocr-lang-row">
+      <label className="ocr-lang-select">
+        <span>{t('ocr.language')}</span>
+        <select
+          aria-label={t('ocr.language')}
+          value={docLang}
+          onChange={(event) => setDocLang(event.target.value)}
+        >
+          <option value="auto">
+            {t('ocr.auto', { country: countryName(getCountry(countryId), locale) })}
+          </option>
+          {OCR_LANGUAGES.map((language) => (
+            <option key={language.id} value={language.id}>
+              {language.label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <span className="ocr-lang-hint">{t('ocr.hint')}</span>
+    </div>
+  );
+  const draftCountryId = draft ? getCity(draft.cityId).countryId : countryId;
+  const draftCurrency = draft ? getCountry(draftCountryId).currency : getCountry(countryId).currency;
+
   return (
     <section className="scanner-card" id="scanner" aria-label={t('scan.title')}>
       <input
@@ -400,6 +480,7 @@ export function Scanner({ inputRef, cityId, onRecordAdded, onViewOnMap, onStartR
         }}
       />
       {heading}
+      {(phase.name === 'idle' || phase.name === 'error') && ocrLanguageRow}
 
       {phase.name === 'idle' && (
         <>
@@ -700,19 +781,36 @@ export function Scanner({ inputRef, cityId, onRecordAdded, onViewOnMap, onStartR
 
             <div className="field-grid field-grid--two">
               <label className="field">
+                <span>{t('location.country')}</span>
+                <select
+                  value={draftCountryId}
+                  onChange={(event) => onDraftCountryChange(event.target.value)}
+                  aria-label={t('location.country')}
+                >
+                  {COUNTRIES.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {flagEmoji(item.code)} {countryName(item, locale)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="field">
                 <span>{t('review.city')}</span>
                 <select
                   value={draft.cityId}
                   onChange={(event) => onDraftCityChange(event.target.value)}
                   aria-label={t('review.city')}
                 >
-                  {CITIES.map((city) => (
+                  {citiesForCountry(draftCountryId).map((city) => (
                     <option key={city.id} value={city.id}>
                       {t(`city.${city.id}`)}
                     </option>
                   ))}
                 </select>
               </label>
+            </div>
+
+            <div className="field-grid field-grid--two">
               <label className="field">
                 <span>{t('review.date')}</span>
                 <input
@@ -728,11 +826,10 @@ export function Scanner({ inputRef, cityId, onRecordAdded, onViewOnMap, onStartR
                   </small>
                 )}
               </label>
-            </div>
-
-            <div className="field-grid field-grid--two">
               <label className="field">
-                <span>{t('review.amount')}</span>
+                <span>
+                  {t('review.amount')} <small>· {draftCurrency}</small>
+                </span>
                 <input
                   type="text"
                   inputMode="decimal"
@@ -743,30 +840,32 @@ export function Scanner({ inputRef, cityId, onRecordAdded, onViewOnMap, onStartR
                   aria-label={t('review.amount')}
                 />
               </label>
-              <label className="field">
-                <span>
-                  {t('review.quantity')}
-                  {draft.subtype && (
-                    <small> · {t(`review.unitHint.${SUBTYPES[draft.subtype].unit as Unit}`)}</small>
-                  )}
-                </span>
-                <input
-                  type="text"
-                  inputMode="decimal"
-                  value={draft.quantity}
-                  onChange={(event) => updateDraft({ quantity: event.target.value })}
-                  placeholder="0"
-                  autoComplete="off"
-                  aria-label={t('review.quantity')}
-                />
-              </label>
             </div>
 
+            <label className="field">
+              <span>
+                {t('review.quantity')}
+                {draft.subtype && (
+                  <small> · {t(`review.unitHint.${SUBTYPES[draft.subtype].unit as Unit}`)}</small>
+                )}
+              </span>
+              <input
+                type="text"
+                inputMode="decimal"
+                value={draft.quantity}
+                onChange={(event) => updateDraft({ quantity: event.target.value })}
+                placeholder="0"
+                autoComplete="off"
+                aria-label={t('review.quantity')}
+              />
+            </label>
+
             {(() => {
-              const amount = parseDecimal(draft.amount);
+              const amountLocal = parseDecimal(draft.amount);
+              const amount = amountLocal != null ? toRub(amountLocal, draftCurrency, rates) : null;
               const quantity = parseDecimal(draft.quantity);
               const preview =
-                draft.subtype && amount != null && quantity != null && quantity > 0
+                draft.subtype && amount != null && Number.isFinite(amount) && quantity != null && quantity > 0
                   ? formatUnitPrice(amount / quantity, SUBTYPES[draft.subtype].unit)
                   : null;
               return (
@@ -849,8 +948,35 @@ export function Scanner({ inputRef, cityId, onRecordAdded, onViewOnMap, onStartR
             open={pickerOpen}
             cityId={draft.cityId}
             initial={draft.lat != null && draft.lng != null ? { lat: draft.lat, lng: draft.lng } : null}
-            onPick={(point) => {
-              updateDraft({ lat: point.lat, lng: point.lng });
+            onPick={(point, pickedCityId) => {
+              const pickedCity = getCity(pickedCityId);
+              setDraft((prev) =>
+                (() => {
+                  if (!prev) return prev;
+                  const previousCountry = getCountry(getCity(prev.cityId).countryId);
+                  let nextAmount = prev.amount;
+                  const amount = parseDecimal(prev.amount);
+                  if (previousCountry.id !== pickedCity.countryId && amount != null) {
+                    const converted = convertCurrencyAmount(
+                      amount,
+                      previousCountry.currency,
+                      getCountry(pickedCity.countryId).currency,
+                      rates,
+                    );
+                    if (Number.isFinite(converted)) nextAmount = String(Math.round(converted * 100) / 100);
+                  }
+                  return {
+                    ...prev,
+                    cityId: pickedCity.id,
+                    amount: nextAmount,
+                    lat: point.lat,
+                    lng: point.lng,
+                    ...(prev.cityId !== pickedCity.id
+                      ? { address: '', suggestions: [], suggestionState: 'idle' as const }
+                      : {}),
+                  };
+                })(),
+              );
               setPickerOpen(false);
               setFormError('');
             }}

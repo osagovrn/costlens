@@ -1,20 +1,25 @@
 import { useEffect, useMemo, useRef } from 'react';
 import L from 'leaflet';
 import {
-  Building2,
-  Fuel,
-  KeyRound,
+  Globe2,
+  LoaderCircle,
   LocateFixed,
   MapPin,
   Minus,
   Plus,
   Search,
-  ShoppingBasket,
 } from 'lucide-react';
 import { useI18n } from '../i18n';
-import { CATEGORIES, CITIES, getCity } from '../lib/catalog';
+import {
+  CATEGORIES,
+  COUNTRIES,
+  citiesForCountry,
+  countryName,
+  flagEmoji,
+  getCity,
+} from '../lib/catalog';
 import { addMapBase, type MapBaseHandle } from '../lib/mapTiles';
-import type { CategoryId, RecordItem } from '../types';
+import type { CategoryId, LocationStatus, RecordItem } from '../types';
 
 const PIN_SVG: Record<CategoryId, string> = {
   utilities:
@@ -29,8 +34,13 @@ const PIN_SVG: Record<CategoryId, string> = {
 
 interface MapPanelProps {
   records: RecordItem[];
+  countryId: string;
   cityId: string;
+  onCountryChange: (countryId: string) => void;
   onCityChange: (cityId: string) => void;
+  onDetectLocation: () => void;
+  locating: boolean;
+  locationStatus: LocationStatus;
   category: CategoryId | 'all';
   onCategoryChange: (category: CategoryId | 'all') => void;
   query: string;
@@ -45,8 +55,13 @@ interface MapPanelProps {
 
 export function MapPanel({
   records,
+  countryId,
   cityId,
+  onCountryChange,
   onCityChange,
+  onDetectLocation,
+  locating,
+  locationStatus,
   category,
   onCategoryChange,
   query,
@@ -92,9 +107,8 @@ export function MapPanel({
       scrollWheelZoom: false,
       worldCopyJump: true,
     });
-    map.setView(preferredView(map, city).center, preferredView(map, city).zoom, {
-      animate: false,
-    });
+    const initialView = preferredView(map, city);
+    map.setView(initialView.center, initialView.zoom, { animate: false });
     narrowRef.current = map.getSize().x < 700;
     baseRef.current = addMapBase(map, city.id);
     markersRef.current = L.layerGroup().addTo(map);
@@ -107,9 +121,7 @@ export function MapPanel({
         narrowRef.current = narrow;
         const target = cityRef.current;
         const view = preferredView(map, target);
-        map.setView(view.center, view.zoom, {
-          animate: false,
-        });
+        map.setView(view.center, view.zoom, { animate: false });
       }
     };
     const observer = new ResizeObserver(resize);
@@ -138,16 +150,18 @@ export function MapPanel({
 
   const markerData = useMemo(
     () =>
-      records.map((record) => ({
-        record,
-        priceLine: record.restricted
+      records.map((record) => {
+        const priceLine = record.restricted
           ? t('map.hiddenUtilities')
-          : formatUnitPrice(record.price ?? 0, record.unit),
-        subLine: record.restricted
-          ? `${t(`sub.${record.subtype}`)} · ${t('map.needMore', { n: record.needed })}`
-          : record.address,
-        aria: `${record.restricted ? t('map.hiddenUtilities') : formatUnitPrice(record.price ?? 0, record.unit)}. ${t(`sub.${record.subtype}`)}, ${record.address}${record.demo ? `. ${t('action.demo')}` : ''}`,
-      })),
+          : formatUnitPrice(record.price ?? 0, record.unit);
+        return {
+          record,
+          priceLine,
+          subtypeLine: t(`sub.${record.subtype}`),
+          categoryLine: t(`cat.${record.category}`),
+          aria: `${priceLine}. ${t(`sub.${record.subtype}`)}, ${record.address}${record.demo ? `. ${t('action.demo')}` : ''}`,
+        };
+      }),
     [records, t, formatUnitPrice],
   );
 
@@ -155,43 +169,50 @@ export function MapPanel({
     const group = markersRef.current;
     if (!group) return;
     group.clearLayers();
-    for (const { record, priceLine, subLine, aria } of markerData) {
+    for (const { record, priceLine, subtypeLine, categoryLine, aria } of markerData) {
+      // Маркер — только иконка. Подробности появляются в hover/focus-подсказке.
       const button = document.createElement('button');
       button.type = 'button';
       button.className = `map-pin cat-${record.category}${record.demo ? ' is-demo' : ''}${record.restricted ? ' is-restricted' : ''}${record.id === activeId ? ' is-active' : ''}`;
       button.setAttribute('aria-label', aria);
-      button.title = aria;
 
       const icon = document.createElement('span');
       icon.className = 'pin-icon';
       icon.setAttribute('aria-hidden', 'true');
-      icon.innerHTML = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${PIN_SVG[record.category]}</svg>`;
+      icon.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${PIN_SVG[record.category]}</svg>`;
+      button.append(icon);
 
-      const body = document.createElement('span');
-      body.className = 'pin-body';
-      const price = document.createElement('span');
-      price.className = 'pin-price';
-      price.textContent = priceLine;
-      const sub = document.createElement('span');
-      sub.className = 'pin-sub';
-      sub.textContent = subLine;
-      body.append(price, sub);
-
-      button.append(icon, body);
+      const tip = document.createElement('div');
+      tip.className = 'map-tooltip-card';
+      const tipTop = document.createElement('div');
+      tipTop.className = 'tip-top';
+      const tipCat = document.createElement('span');
+      tipCat.className = 'tip-cat';
+      tipCat.textContent = categoryLine;
+      tipTop.append(tipCat);
       if (record.demo) {
-        const flag = document.createElement('span');
-        flag.className = 'pin-flag';
-        flag.setAttribute('aria-hidden', 'true');
-        flag.textContent = 'D';
-        button.append(flag);
+        const demo = document.createElement('span');
+        demo.className = 'tip-demo';
+        demo.textContent = t('action.demo');
+        tipTop.append(demo);
       }
+      const tipPrice = document.createElement('strong');
+      tipPrice.className = 'tip-price';
+      tipPrice.textContent = priceLine;
+      const tipSub = document.createElement('span');
+      tipSub.className = 'tip-sub';
+      tipSub.textContent = subtypeLine;
+      const tipAddress = document.createElement('span');
+      tipAddress.className = 'tip-address';
+      tipAddress.textContent = record.address;
+      tip.append(tipTop, tipPrice, tipSub, tipAddress);
       if (record.restricted) {
-        const lock = document.createElement('span');
-        lock.className = 'pin-lock';
-        lock.setAttribute('aria-hidden', 'true');
-        lock.textContent = '•••';
-        button.append(lock);
+        const need = document.createElement('span');
+        need.className = 'tip-need';
+        need.textContent = t('map.needMore', { n: record.needed });
+        tip.append(need);
       }
+
       const marker = L.marker([record.lat, record.lng], {
         icon: L.divIcon({
           className: 'costlens-div-icon',
@@ -203,10 +224,22 @@ export function MapPanel({
         riseOnHover: true,
         zIndexOffset: record.id === activeId ? 800 : 0,
       });
+      marker.bindTooltip(tip, {
+        direction: 'top',
+        offset: [0, -22],
+        opacity: 1,
+        className: 'costlens-tooltip',
+        interactive: false,
+      });
       marker.on('click', () => onSelectRef.current(record.id));
       marker.addTo(group);
+      const markerButton = marker.getElement()?.querySelector<HTMLButtonElement>('button');
+      if (markerButton) {
+        markerButton.addEventListener('focus', () => marker.openTooltip());
+        markerButton.addEventListener('blur', () => marker.closeTooltip());
+      }
     }
-  }, [markerData, activeId]);
+  }, [markerData, activeId, t]);
 
   const zoomIn = () => mapRef.current?.zoomIn();
   const zoomOut = () => mapRef.current?.zoomOut();
@@ -235,21 +268,57 @@ export function MapPanel({
             autoComplete="off"
           />
         </label>
-        <label className="city-select">
-          <MapPin size={15} aria-hidden="true" />
-          <span className="sr-only">{t('select.city')}</span>
-          <select
-            aria-label={t('select.city')}
-            value={cityId}
-            onChange={(event) => onCityChange(event.target.value)}
+        <div className="map-location">
+          <label className="location-select location-select--country">
+            <Globe2 size={15} aria-hidden="true" />
+            <span className="sr-only">{t('location.country')}</span>
+            <select
+              aria-label={t('location.country')}
+              value={countryId}
+              onChange={(event) => onCountryChange(event.target.value)}
+            >
+              {COUNTRIES.map((country) => (
+                <option key={country.id} value={country.id}>
+                  {flagEmoji(country.code)} {countryName(country, locale)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="location-select location-select--city">
+            <MapPin size={15} aria-hidden="true" />
+            <span className="sr-only">{t('select.city')}</span>
+            <select
+              aria-label={t('select.city')}
+              value={cityId}
+              onChange={(event) => onCityChange(event.target.value)}
+            >
+              {citiesForCountry(countryId).map((item) => (
+                <option key={item.id} value={item.id}>
+                  {t(`city.${item.id}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="button"
+            className="map-detect-btn"
+            onClick={onDetectLocation}
+            disabled={locating}
+            aria-label={t('location.detect')}
+            title={t('location.detect')}
           >
-            {CITIES.map((item) => (
-              <option key={item.id} value={item.id}>
-                {t(`city.${item.id}`)}
-              </option>
-            ))}
-          </select>
-        </label>
+            {locating ? (
+              <LoaderCircle size={17} className="spin" aria-hidden="true" />
+            ) : (
+              <LocateFixed size={17} aria-hidden="true" />
+            )}
+          </button>
+        </div>
+        {locationStatus !== 'idle' && (
+          <span className={`location-note location-note--${locationStatus}`} role="status">
+            {t(`location.status.${locationStatus}`)}
+          </span>
+        )}
       </div>
 
       <div className="map-filters" role="group" aria-label={t('select.category')}>

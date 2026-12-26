@@ -1,8 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BadgeCheck, ShieldCheck, Users } from 'lucide-react';
 import { useI18n } from './i18n';
-import { fetchRecords } from './lib/api';
-import type { CategoryId, DataMode, RecordItem } from './types';
+import { API_BASE, fetchRecords, locateCoords } from './lib/api';
+import { getCity, getCountry } from './lib/catalog';
+import {
+  locateNearestLocally,
+  persistLocation,
+  resolveInitialLocation,
+  type ResolvedLocation,
+} from './lib/location';
+import type { CategoryId, DataMode, LocationStatus, RecordItem } from './types';
 import { Header } from './components/Header';
 import { MapPanel } from './components/MapPanel';
 import { Scanner } from './components/Scanner';
@@ -19,17 +26,26 @@ import { ReportDialog } from './components/ReportDialog';
 import { RentDialog } from './components/RentDialog';
 
 export default function App() {
-  const { t, locale } = useI18n();
+  const { t, lang, locale, applyCountryCurrency } = useI18n();
   const [records, setRecords] = useState<RecordItem[]>([]);
   const [dataMode, setDataMode] = useState<DataMode>('offline');
   const [loading, setLoading] = useState(true);
-  const [cityId, setCityId] = useState('moscow');
+  const initialLocationRef = useRef<ResolvedLocation | null>(null);
+  if (!initialLocationRef.current) initialLocationRef.current = resolveInitialLocation(lang);
+  const initialLocation = initialLocationRef.current;
+  const [countryId, setCountryId] = useState(initialLocation.countryId);
+  const [cityId, setCityId] = useState(initialLocation.cityId);
+  const [locationManual, setLocationManual] = useState(initialLocation.manual);
+  const [locationStatus, setLocationStatus] = useState<LocationStatus>('idle');
+  const [locating, setLocating] = useState(false);
   const [category, setCategory] = useState<CategoryId | 'all'>('all');
   const [query, setQuery] = useState('');
   const [activeRecordId, setActiveRecordId] = useState<string | null>(null);
   const [reportRecord, setReportRecord] = useState<RecordItem | null>(null);
   const [rentOpen, setRentOpen] = useState(false);
   const receiptInputRef = useRef<HTMLInputElement>(null);
+  const detectRunRef = useRef(0);
+  const autoTriedRef = useRef(false);
 
   const loadRecords = useCallback(async (): Promise<RecordItem[]> => {
     const result = await fetchRecords();
@@ -51,6 +67,99 @@ export default function App() {
       alive = false;
     };
   }, []);
+
+  // Автоматическая валюта страны. Ручной выбор валюты этот эффект не меняет.
+  useEffect(() => {
+    applyCountryCurrency(getCountry(countryId).currency);
+  }, [countryId, applyCountryCurrency]);
+
+  const detectLocation = useCallback(() => {
+    const run = ++detectRunRef.current;
+    if (!('geolocation' in navigator)) {
+      setLocationStatus('unavailable');
+      return;
+    }
+    setLocating(true);
+    setLocationStatus('locating');
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        const lat = position.coords.latitude;
+        const lng = position.coords.longitude;
+        let result: {
+          supported: boolean;
+          exact?: boolean;
+          countryId?: string;
+          cityId?: string;
+        };
+        let usedApi = false;
+        if (API_BASE) {
+          try {
+            result = await locateCoords(lat, lng);
+            usedApi = true;
+          } catch {
+            result = locateNearestLocally(lat, lng);
+          }
+        } else {
+          result = locateNearestLocally(lat, lng);
+        }
+        if (run !== detectRunRef.current) return;
+        setLocating(false);
+        if (result.supported && result.countryId && result.cityId) {
+          const city = getCity(result.cityId);
+          const country = getCountry(city.countryId);
+          setCountryId(country.id);
+          setCityId(city.id);
+          setLocationManual(false);
+          setActiveRecordId(null);
+          setQuery('');
+          persistLocation(country.id, city.id, false);
+          setLocationStatus(result.exact === false ? 'approx' : 'auto');
+        } else {
+          setLocationStatus(usedApi && result.supported === false ? 'unsupported' : 'unavailable');
+        }
+      },
+      (error) => {
+        if (run !== detectRunRef.current) return;
+        setLocating(false);
+        setLocationStatus(error.code === 1 ? 'denied' : 'unavailable');
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 },
+    );
+  }, []);
+
+  useEffect(() => {
+    if (autoTriedRef.current) return;
+    autoTriedRef.current = true;
+    if (!initialLocation.manual) detectLocation();
+  }, [detectLocation, initialLocation.manual]);
+
+  function commitManualLocation(nextCountryId: string, nextCityId: string) {
+    detectRunRef.current += 1;
+    const city = getCity(nextCityId);
+    const country = getCountry(nextCountryId);
+    // Город обязан принадлежать выбранной стране.
+    const safeCity = city.countryId === country.id ? city : getCity(country.defaultCityId);
+    setLocating(false);
+    setCountryId(country.id);
+    setCityId(safeCity.id);
+    setLocationManual(true);
+    setLocationStatus('idle');
+    setActiveRecordId(null);
+    setQuery('');
+    persistLocation(country.id, safeCity.id, true);
+  }
+
+  function handleCountryChange(nextCountryId: string) {
+    const country = getCountry(nextCountryId);
+    if (country.id === countryId) return;
+    commitManualLocation(country.id, country.defaultCityId);
+  }
+
+  function handleCityChange(nextCityId: string) {
+    const city = getCity(nextCityId);
+    if (city.id === cityId) return;
+    commitManualLocation(city.countryId, city.id);
+  }
 
   const mapRecords = useMemo(() => {
     const q = query.trim().toLocaleLowerCase(locale);
@@ -84,7 +193,11 @@ export default function App() {
 
   const revealRecord = useCallback((record: RecordItem) => {
     setRecords((prev) => (prev.some((item) => item.id === record.id) ? prev : [...prev, record]));
-    setCityId(record.cityId);
+    const city = getCity(record.cityId);
+    setCountryId(city.countryId);
+    setCityId(city.id);
+    setLocationManual(true);
+    persistLocation(city.countryId, city.id, true);
     setCategory(record.category);
     setQuery('');
     setActiveRecordId(record.id);
@@ -117,11 +230,17 @@ export default function App() {
     document.getElementById('scanner')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
+  const country = getCountry(countryId);
+
   return (
     <div className="app">
       <div className="ambient ambient--one" aria-hidden="true" />
       <div className="ambient ambient--two" aria-hidden="true" />
-      <Header onUpload={openUpload} onAddRent={() => setRentOpen(true)} />
+      <Header
+        onUpload={openUpload}
+        onAddRent={() => setRentOpen(true)}
+        autoCurrency={country.currency}
+      />
 
       <main>
         <section className="hero-section" id="map" aria-label={t('map.aria')}>
@@ -148,8 +267,13 @@ export default function App() {
           <div className="hero-grid">
             <MapPanel
               records={mapRecords}
+              countryId={countryId}
               cityId={cityId}
-              onCityChange={setCityId}
+              onCountryChange={handleCountryChange}
+              onCityChange={handleCityChange}
+              onDetectLocation={detectLocation}
+              locating={locating}
+              locationStatus={locationStatus}
               category={category}
               onCategoryChange={setCategory}
               query={query}
@@ -167,6 +291,7 @@ export default function App() {
             <div className="side-stack">
               <Scanner
                 inputRef={receiptInputRef}
+                countryId={countryId}
                 cityId={cityId}
                 onRecordAdded={handleRecordAdded}
                 onViewOnMap={(record, recordId) => void revealPublished(record, recordId)}
@@ -243,6 +368,7 @@ export default function App() {
       )}
       <RentDialog
         open={rentOpen}
+        countryId={countryId}
         cityId={cityId}
         onClose={() => setRentOpen(false)}
         onRecordAdded={handleRecordAdded}

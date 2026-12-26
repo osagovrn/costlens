@@ -135,6 +135,27 @@ function getContributor(req) {
   return id;
 }
 
+function distanceKm(a, b) {
+  const rad = (value) => (value * Math.PI) / 180;
+  const dLat = rad(b.lat - a.lat);
+  const dLng = rad(b.lng - a.lng);
+  const s =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(s));
+}
+
+function nearestSupportedCity(lat, lng) {
+  let best = null;
+  for (const city of catalog.cities) {
+    const distance = distanceKm({ lat, lng }, city.center);
+    if (!best || distance < best.distanceKm) {
+      best = { city, country: catalog.countries.find((item) => item.id === city.countryId), distanceKm: distance };
+    }
+  }
+  return { ...best, distanceKm: Math.round(best.distanceKm) };
+}
+
 function securityHeaders(isHtml = false) {
   const base = {
     'X-Content-Type-Options': 'nosniff',
@@ -389,6 +410,78 @@ export function createApp(deps) {
         const payload = await rates.get();
         statusForLog = 200;
         sendJson(res, 200, payload, { 'Cache-Control': 'public, max-age=300' });
+        return;
+      }
+
+      if (req.method === 'GET' && pathname === '/api/locate') {
+        limit(req, res, 'geocode', config.rateGeocodePerMin ?? 30, 60_000);
+        const lat = Number(url.searchParams.get('lat'));
+        const lng = Number(url.searchParams.get('lng'));
+        if (
+          !Number.isFinite(lat) ||
+          !Number.isFinite(lng) ||
+          lat < -90 ||
+          lat > 90 ||
+          lng < -180 ||
+          lng > 180
+        ) {
+          throw new HttpError(400, 'INVALID_COORDS');
+        }
+        const nearest = nearestSupportedCity(lat, lng);
+        const nearestPayload = {
+          countryId: nearest.country.id,
+          cityId: nearest.city.id,
+          distanceKm: nearest.distanceKm,
+        };
+        if (nearest.distanceKm <= 250) {
+          statusForLog = 200;
+          sendJson(res, 200, { supported: true, exact: true, source: 'nearest', ...nearestPayload });
+          return;
+        }
+        let reverse = null;
+        if (typeof geocoder.reverse === 'function') reverse = await geocoder.reverse(lat, lng);
+        if (reverse?.ok && reverse.countryCode) {
+          const country = catalog.countries.find((item) => item.code === reverse.countryCode);
+          if (country) {
+            const candidates = catalog.cities.filter((city) => city.countryId === country.id);
+            let best = candidates[0];
+            let bestDistance = Number.POSITIVE_INFINITY;
+            for (const city of candidates) {
+              const d = distanceKm({ lat, lng }, city.center);
+              if (d < bestDistance) {
+                best = city;
+                bestDistance = d;
+              }
+            }
+            statusForLog = 200;
+            sendJson(res, 200, {
+              supported: true,
+              exact: Math.round(bestDistance) <= 150,
+              source: 'reverse',
+              countryId: country.id,
+              cityId: best.id,
+              distanceKm: Math.round(bestDistance),
+              detectedLocality: reverse.locality,
+              detectedCountry: reverse.countryName,
+            });
+            return;
+          }
+          statusForLog = 200;
+          sendJson(res, 200, {
+            supported: false,
+            countryCode: reverse.countryCode,
+            detectedLocale: reverse.locality,
+            nearest: nearestPayload,
+          });
+          return;
+        }
+        statusForLog = 200;
+        sendJson(res, 200, {
+          supported: nearest.distanceKm <= 700,
+          exact: false,
+          source: 'nearest',
+          ...nearestPayload,
+        });
         return;
       }
 

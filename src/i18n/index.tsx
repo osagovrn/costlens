@@ -14,7 +14,8 @@ import es from './locales/es.json';
 import fr from './locales/fr.json';
 import zh from './locales/zh.json';
 import type { Currency, Language, RatesPayload, Unit } from '../types';
-import { DEFAULT_CURRENCY, LOCALES, isCurrency, isLanguage } from '../lib/catalog';
+import { LOCALES, getCountry, isCurrency, isLanguage } from '../lib/catalog';
+import { resolveInitialLocation } from '../lib/location';
 import { fallbackRatesForUi, fetchRates } from '../lib/api';
 import { formatDate, formatMoney, formatUnitPrice } from '../lib/format';
 
@@ -41,6 +42,7 @@ export const LANGUAGE_NAMES: Record<Language, string> = {
 
 const LANG_KEY = 'costlens_lang_v1';
 const CURRENCY_KEY = 'costlens_currency_v1';
+const CURRENCY_MANUAL_KEY = 'costlens_currency_manual_v1';
 
 function interpolate(template: string, params?: Record<string, string | number>): string {
   if (!params) return template;
@@ -61,26 +63,40 @@ function initialLanguage(): Language {
   return 'ru';
 }
 
-function initialCurrency(lang: Language): Currency {
+interface CurrencyState {
+  currency: Currency;
+  manual: boolean;
+}
+
+function initialCurrencyState(lang: Language): CurrencyState {
+  const location = resolveInitialLocation(lang);
+  const autoCurrency = getCountry(location.countryId).currency;
   try {
     const fromQuery = new URLSearchParams(window.location.search).get('currency');
-    if (fromQuery && isCurrency(fromQuery)) return fromQuery;
+    if (fromQuery && isCurrency(fromQuery)) return { currency: fromQuery, manual: true };
+    const manual = window.localStorage.getItem(CURRENCY_MANUAL_KEY) === '1';
     const stored = window.localStorage.getItem(CURRENCY_KEY);
-    if (stored && isCurrency(stored)) return stored;
+    if (manual && stored && isCurrency(stored)) return { currency: stored, manual: true };
   } catch {
     // ignore
   }
-  return DEFAULT_CURRENCY[lang];
+  return { currency: autoCurrency, manual: false };
 }
 
 interface I18nValue {
   lang: Language;
   currency: Currency;
+  currencyManual: boolean;
   locale: string;
   rates: RatesPayload;
   ratesLoading: boolean;
   setLang: (next: Language) => void;
+  /** Ручной выбор валюты: запоминается и больше не меняется при смене страны. */
   setCurrency: (next: Currency) => void;
+  /** Вернуть автоматическую валюту страны. */
+  setCurrencyAuto: (next: Currency) => void;
+  /** Вызывается при смене/определении страны; не трогает ручной выбор. */
+  applyCountryCurrency: (next: Currency) => void;
   t: (key: string, params?: Record<string, string | number>) => string;
   formatMoney: (amountRub: number, digits?: number) => string;
   formatUnitPrice: (amountRub: number, unit: Unit) => string;
@@ -91,9 +107,10 @@ const I18nContext = createContext<I18nValue | null>(null);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Language>(initialLanguage);
-  const [currency, setCurrencyState] = useState<Currency>(() => initialCurrency(initialLanguage()));
+  const [currencyState, setCurrencyState] = useState<CurrencyState>(() => initialCurrencyState(initialLanguage()));
   const [rates, setRates] = useState<RatesPayload>(() => fallbackRatesForUi());
   const [ratesLoading, setRatesLoading] = useState(true);
+  const { currency, manual: currencyManual } = currencyState;
 
   useEffect(() => {
     let alive = true;
@@ -126,41 +143,74 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   const setLang = useCallback((next: Language) => {
     setLangState(next);
-    setCurrencyState(DEFAULT_CURRENCY[next]);
     try {
       window.localStorage.setItem(LANG_KEY, next);
-      window.localStorage.setItem(CURRENCY_KEY, DEFAULT_CURRENCY[next]);
     } catch {
       // ignore
     }
   }, []);
 
-  const setCurrency = useCallback((next: Currency) => {
-    setCurrencyState(next);
+  function persistCurrency(next: Currency, manual: boolean) {
     try {
       window.localStorage.setItem(CURRENCY_KEY, next);
+      window.localStorage.setItem(CURRENCY_MANUAL_KEY, manual ? '1' : '0');
     } catch {
       // ignore
     }
+  }
+
+  const setCurrency = useCallback((next: Currency) => {
+    setCurrencyState({ currency: next, manual: true });
+    persistCurrency(next, true);
   }, []);
 
+  const setCurrencyAuto = useCallback((next: Currency) => {
+    setCurrencyState({ currency: next, manual: false });
+    persistCurrency(next, false);
+  }, []);
+
+  const applyCountryCurrency = useCallback(
+    (next: Currency) => {
+      if (currencyManual) return;
+      setCurrencyState({ currency: next, manual: false });
+      persistCurrency(next, false);
+    },
+    [currencyManual],
+  );
+
   const locale = LOCALES[lang];
-  const value = useMemo<I18nValue>(() => {
-    return {
+  const value = useMemo<I18nValue>(
+    () => ({
       lang,
       currency,
+      currencyManual,
       locale,
       rates,
       ratesLoading,
       setLang,
       setCurrency,
+      setCurrencyAuto,
+      applyCountryCurrency,
       t,
       formatMoney: (amountRub, digits) => formatMoney(amountRub, currency, rates, locale, digits),
       formatUnitPrice: (amountRub, unit) =>
         formatUnitPrice(amountRub, unit, currency, rates, locale, t),
       formatDate: (date) => formatDate(date, locale),
-    };
-  }, [lang, currency, locale, rates, ratesLoading, setLang, setCurrency, t]);
+    }),
+    [
+      lang,
+      currency,
+      currencyManual,
+      locale,
+      rates,
+      ratesLoading,
+      setLang,
+      setCurrency,
+      setCurrencyAuto,
+      applyCountryCurrency,
+      t,
+    ],
+  );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }

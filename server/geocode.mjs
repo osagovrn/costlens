@@ -1,8 +1,40 @@
-import { citiesById } from './catalog.mjs';
+import { catalog, citiesById } from './catalog.mjs';
 import { findPii } from './validation.mjs';
 
 const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
+const NOMINATIM_REVERSE_URL = 'https://nominatim.openstreetmap.org/reverse';
 const DAY = 24 * 60 * 60 * 1000;
+const SUPPORTED_COUNTRY_CODES = catalog.countries.map((country) => country.code.toLowerCase()).join(',');
+const CITY_SEARCH = {
+  moscow: 'Moscow',
+  voronezh: 'Voronezh',
+  saint_petersburg: 'Saint Petersburg',
+  new_york: 'New York',
+  los_angeles: 'Los Angeles',
+  chicago: 'Chicago',
+  london: 'London',
+  toronto: 'Toronto',
+  vancouver: 'Vancouver',
+  berlin: 'Berlin',
+  munich: 'Munich',
+  paris: 'Paris',
+  madrid: 'Madrid',
+  rome: 'Rome',
+  zurich: 'Zurich',
+  sao_paulo: 'Sao Paulo',
+  rio_de_janeiro: 'Rio de Janeiro',
+  beijing: 'Beijing',
+  shanghai: 'Shanghai',
+  tokyo: 'Tokyo',
+  seoul: 'Seoul',
+  delhi: 'Delhi',
+  mumbai: 'Mumbai',
+  istanbul: 'Istanbul',
+  jakarta: 'Jakarta',
+  dubai: 'Dubai',
+  riyadh: 'Riyadh',
+  sydney: 'Sydney',
+};
 
 function distanceKm(a, b) {
   const rad = (v) => (v * Math.PI) / 180;
@@ -56,9 +88,9 @@ export function createGeocoder(options = {}) {
         format: 'jsonv2',
         addressdetails: '1',
         limit: '5',
-        countrycodes: 'ru',
-        'accept-language': 'ru',
-        q: city ? `${city.name}, ${query}` : query,
+        countrycodes: SUPPORTED_COUNTRY_CODES,
+        'accept-language': 'en',
+        q: city ? `${CITY_SEARCH[city.id] ?? city.name}, ${query}` : query,
       });
       try {
         const response = await fetcher(`${NOMINATIM_URL}?${params}`, {
@@ -96,6 +128,58 @@ export function createGeocoder(options = {}) {
           cache.delete(first);
         }
         return { ok: true, suggestions };
+      } catch (error) {
+        return { ok: false, code: 'GEOCODER_UNAVAILABLE', detail: error.message };
+      }
+    },
+    async reverse(lat, lng) {
+      if (
+        typeof lat !== 'number' ||
+        typeof lng !== 'number' ||
+        !Number.isFinite(lat) ||
+        !Number.isFinite(lng) ||
+        lat < -90 ||
+        lat > 90 ||
+        lng < -180 ||
+        lng > 180
+      ) {
+        return { ok: false, code: 'INVALID_COORDS' };
+      }
+      const cacheKey = `reverse:${lat.toFixed(4)}:${lng.toFixed(4)}`;
+      const hit = cache.get(cacheKey);
+      if (hit && now() - hit.at < cacheTtlMs) return { ok: true, ...hit.value };
+      await waitForSlot();
+      const params = new URLSearchParams({
+        format: 'jsonv2',
+        lat: String(lat),
+        lon: String(lng),
+        zoom: '10',
+        addressdetails: '1',
+        'accept-language': 'en',
+      });
+      try {
+        const response = await fetcher(`${NOMINATIM_REVERSE_URL}?${params}`, {
+          headers: {
+            'User-Agent': 'CostLens/1.0 (+https://github.com/osagovrn/costlens)',
+            Accept: 'application/json',
+          },
+          signal: AbortSignal.timeout(12000),
+        });
+        if (!response.ok) throw new Error(`Nominatim HTTP ${response.status}`);
+        const raw = await response.json();
+        const a = raw.address ?? {};
+        const value = {
+          countryCode: a.country_code ? String(a.country_code).toUpperCase() : null,
+          countryName: a.country ? String(a.country).slice(0, 120) : null,
+          locality: String(a.city ?? a.town ?? a.village ?? a.municipality ?? a.county ?? '').slice(0, 120) || null,
+          displayName: String(raw.display_name ?? '').slice(0, 240),
+        };
+        cache.set(cacheKey, { at: now(), value });
+        if (cache.size > 500) {
+          const first = cache.keys().next().value;
+          cache.delete(first);
+        }
+        return { ok: true, ...value };
       } catch (error) {
         return { ok: false, code: 'GEOCODER_UNAVAILABLE', detail: error.message };
       }

@@ -1,7 +1,7 @@
 export const LANGUAGES = ['ru', 'en', 'de', 'es', 'fr', 'zh'] as const;
 export type Language = (typeof LANGUAGES)[number];
 
-export const CURRENCIES = ['RUB', 'USD', 'EUR', 'CNY', 'GBP', 'TRY'] as const;
+export const CURRENCIES = ['RUB', 'USD', 'EUR', 'GBP', 'CAD', 'AUD', 'CHF', 'CNY', 'JPY', 'KRW', 'INR', 'IDR', 'BRL', 'TRY', 'AED', 'SAR'] as const;
 export type Currency = (typeof CURRENCIES)[number];
 
 export const CATEGORY_IDS = ['utilities', 'fuel', 'rent', 'products'] as const;
@@ -33,7 +33,7 @@ export type RecordKind = 'demo' | 'receipts' | 'listing';
 
 export interface RecordItem {
   id: string;
-  cityId: 'moscow' | 'voronezh';
+  cityId: string;
   address: string;
   category: CategoryId;
   subtype: SubtypeId;
@@ -93,3 +93,5 @@ export interface GeocodeSuggestion {
 }
 
 export type DataMode = 'live' | 'offline' | 'error';
+
+export type LocationStatus = 'idle' | 'locating' | 'auto' | 'approx' | 'denied' | 'unavailable' | 'unsupported';

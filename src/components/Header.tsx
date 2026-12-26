@@ -1,11 +1,12 @@
 import { Upload } from 'lucide-react';
-import { CURRENCIES, LANGUAGES } from '../types';
+import { CURRENCIES, LANGUAGES, type Currency } from '../types';
 import { LANGUAGE_NAMES, useI18n } from '../i18n';
 import { LogoMark } from './Logo';
 
 interface HeaderProps {
   onUpload: () => void;
   onAddRent: () => void;
+  autoCurrency: Currency;
 }
 
 const NAV_ITEMS = [
@@ -16,8 +17,8 @@ const NAV_ITEMS = [
   ['nav.faq', '#faq'],
 ] as const;
 
-export function Header({ onUpload, onAddRent }: HeaderProps) {
-  const { t, lang, setLang, currency, setCurrency } = useI18n();
+export function Header({ onUpload, onAddRent, autoCurrency }: HeaderProps) {
+  const { t, lang, setLang, currency, currencyManual, setCurrency, setCurrencyAuto } = useI18n();
 
   return (
     <header className="site-header">
@@ -45,9 +46,16 @@ export function Header({ onUpload, onAddRent }: HeaderProps) {
             <span className="sr-only">{t('select.currency')}</span>
             <select
               aria-label={t('select.currency')}
-              value={currency}
-              onChange={(event) => setCurrency(event.target.value as typeof currency)}
+              value={currencyManual ? currency : 'AUTO'}
+              onChange={(event) => {
+                const value = event.target.value;
+                if (value === 'AUTO') setCurrencyAuto(autoCurrency);
+                else setCurrency(value as Currency);
+              }}
             >
+              <option value="AUTO">
+                {t('currency.auto')} · {autoCurrency}
+              </option>
               {CURRENCIES.map((code) => (
                 <option key={code} value={code}>
                   {code}

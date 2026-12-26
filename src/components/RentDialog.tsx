@@ -2,8 +2,17 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { AlertTriangle, CheckCircle2, MapPin, Search, X } from 'lucide-react';
 import { useI18n } from '../i18n';
 import { API_BASE, ApiClientError, geocodeAddress, submitRecord } from '../lib/api';
-import { CITIES, SUBTYPES, subtypesForCategory } from '../lib/catalog';
-import { parseDecimal, todayMoscow } from '../lib/format';
+import {
+  COUNTRIES,
+  SUBTYPES,
+  citiesForCountry,
+  countryName,
+  flagEmoji,
+  getCity,
+  getCountry,
+  subtypesForCategory,
+} from '../lib/catalog';
+import { convertCurrencyAmount, parseDecimal, toRub, todayMoscow } from '../lib/format';
 import { validateAddressClient } from '../lib/privacy';
 import type { GeocodeSuggestion, RecordItem, SubtypeId } from '../types';
 import { LocationPicker } from './LocationPicker';
@@ -11,6 +20,7 @@ import { Modal } from './Modal';
 
 interface RentDialogProps {
   open: boolean;
+  countryId: string;
   cityId: string;
   onClose: () => void;
   onRecordAdded: (record: RecordItem | null, recordId: string | null) => void;
@@ -28,7 +38,7 @@ function rentErrorKey(code: string): string {
 }
 
 function RentInner({ cityId, onClose, onRecordAdded, onViewOnMap }: Omit<RentDialogProps, 'open'>) {
-  const { t } = useI18n();
+  const { t, locale, rates } = useI18n();
   const [subtype, setSubtype] = useState<SubtypeId>('rent_1');
   const [city, setCity] = useState(cityId);
   const [address, setAddress] = useState('');
@@ -42,6 +52,8 @@ function RentInner({ cityId, onClose, onRecordAdded, onViewOnMap }: Omit<RentDia
   const [publishing, setPublishing] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [done, setDone] = useState<{ record: RecordItem | null; recordId: string } | null>(null);
+  const selectedCountryId = getCity(city).countryId;
+  const selectedCurrency = getCountry(selectedCountryId).currency;
 
   useEffect(() => {
     if (done) document.querySelector<HTMLElement>('.modal-panel')?.scrollTo({ top: 0 });
@@ -91,8 +103,9 @@ function RentInner({ cityId, onClose, onRecordAdded, onViewOnMap }: Omit<RentDia
       return;
     }
     const price = parseDecimal(amount);
+    const priceRub = price != null ? toRub(price, selectedCurrency, rates) : Number.NaN;
     const [min, max] = SUBTYPES[subtype].range;
-    if (price == null || price < min || price > max) {
+    if (price == null || !Number.isFinite(priceRub) || priceRub < min || priceRub > max) {
       setFormError(t('rent.error'));
       return;
     }
@@ -109,7 +122,7 @@ function RentInner({ cityId, onClose, onRecordAdded, onViewOnMap }: Omit<RentDia
         address: checked.value,
         lat,
         lng,
-        amount: price,
+        amount: Math.round(priceRub * 100) / 100,
         quantity: 1,
         date: todayMoscow(),
         consent: true,
@@ -175,6 +188,39 @@ function RentInner({ cityId, onClose, onRecordAdded, onViewOnMap }: Omit<RentDia
               </select>
             </label>
             <label className="field">
+              <span>{t('location.country')}</span>
+              <select
+                value={selectedCountryId}
+                onChange={(event) => {
+                  const nextCountry = getCountry(event.target.value);
+                  if (nextCountry.id !== selectedCountryId) {
+                    const currentAmount = parseDecimal(amount);
+                    if (currentAmount != null) {
+                      const converted = convertCurrencyAmount(
+                        currentAmount,
+                        selectedCurrency,
+                        nextCountry.currency,
+                        rates,
+                      );
+                      if (Number.isFinite(converted)) setAmount(String(Math.round(converted * 100) / 100));
+                    }
+                  }
+                  setCity(nextCountry.defaultCityId);
+                  setAddress('');
+                  clearLocation();
+                }}
+                aria-label={t('location.country')}
+              >
+                {COUNTRIES.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {flagEmoji(item.code)} {countryName(item, locale)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <div className="field-grid field-grid--two">
+            <label className="field">
               <span>{t('review.city')}</span>
               <select
                 value={city}
@@ -184,12 +230,26 @@ function RentInner({ cityId, onClose, onRecordAdded, onViewOnMap }: Omit<RentDia
                 }}
                 aria-label={t('review.city')}
               >
-                {CITIES.map((item) => (
+                {citiesForCountry(selectedCountryId).map((item) => (
                   <option key={item.id} value={item.id}>
                     {t(`city.${item.id}`)}
                   </option>
                 ))}
               </select>
+            </label>
+            <label className="field">
+              <span>
+                {t('rent.amount')} <small>· {selectedCurrency}</small>
+              </span>
+              <input
+                type="text"
+                inputMode="decimal"
+                value={amount}
+                onChange={(event) => setAmount(event.target.value)}
+                placeholder="0"
+                autoComplete="off"
+                aria-label={t('rent.amount')}
+              />
             </label>
           </div>
 
@@ -262,19 +322,6 @@ function RentInner({ cityId, onClose, onRecordAdded, onViewOnMap }: Omit<RentDia
             <p className="field-note field-note--warn">{t('review.geocodeUnavailable')}</p>
           )}
 
-          <label className="field">
-            <span>{t('rent.amount')}</span>
-            <input
-              type="text"
-              inputMode="decimal"
-              value={amount}
-              onChange={(event) => setAmount(event.target.value)}
-              placeholder="0"
-              autoComplete="off"
-              aria-label={t('rent.amount')}
-            />
-          </label>
-
           <div className="location-row">
             <span className="location-icon" aria-hidden="true">
               <MapPin size={16} />
@@ -328,7 +375,24 @@ function RentInner({ cityId, onClose, onRecordAdded, onViewOnMap }: Omit<RentDia
         open={pickerOpen}
         cityId={city}
         initial={lat != null && lng != null ? { lat, lng } : null}
-        onPick={(point) => {
+        onPick={(point, pickedCityId) => {
+          if (pickedCityId !== city) {
+            setAddress('');
+            const pickedCountry = getCountry(getCity(pickedCityId).countryId);
+            if (pickedCountry.id !== selectedCountryId) {
+              const currentAmount = parseDecimal(amount);
+              if (currentAmount != null) {
+                const converted = convertCurrencyAmount(
+                  currentAmount,
+                  selectedCurrency,
+                  pickedCountry.currency,
+                  rates,
+                );
+                if (Number.isFinite(converted)) setAmount(String(Math.round(converted * 100) / 100));
+              }
+            }
+          }
+          setCity(pickedCityId);
           setLat(point.lat);
           setLng(point.lng);
           setPickerOpen(false);

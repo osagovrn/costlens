@@ -39,19 +39,27 @@ export function addMapBase(map: L.Map, cityId: string): MapBaseHandle {
     };
   }
 
-  let layer: L.ImageOverlay | null = null;
+  let layer: L.ImageOverlay | L.TileLayer | null = null;
   const setCity = (id: string) => {
     if (layer) map.removeLayer(layer);
-    const data = DEMO_MAPS[id] ?? DEMO_MAPS.moscow;
-    layer = L.imageOverlay(
-      `${import.meta.env.BASE_URL}${data.file}`,
-      data.bounds as L.LatLngBoundsExpression,
-      {
-        className: 'demo-map-image',
-        interactive: false,
+    const data = DEMO_MAPS[id];
+    if (data) {
+      layer = L.imageOverlay(
+        `${import.meta.env.BASE_URL}${data.file}`,
+        data.bounds as L.LatLngBoundsExpression,
+        {
+          className: 'demo-map-image',
+          interactive: false,
+          attribution: '© OpenStreetMap contributors',
+        },
+      ).addTo(map);
+    } else {
+      // В статическом демо для городов без вшитой подложки остаётся прямой OSM.
+      layer = L.tileLayer(OSM_TILE_URL, {
+        maxZoom: 19,
         attribution: '© OpenStreetMap contributors',
-      },
-    ).addTo(map);
+      }).addTo(map);
+    }
   };
   setCity(cityId);
   return {

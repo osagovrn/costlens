@@ -1,7 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
   "currency": "RUB",
-  "currencies": ["RUB", "USD", "EUR", "CNY", "GBP", "TRY"],
+  "currencies": ["RUB", "USD", "EUR", "GBP", "CAD", "AUD", "CHF", "CNY", "JPY", "KRW", "INR", "IDR", "BRL", "TRY", "AED", "SAR"],
   "currencyByLanguage": {
     "ru": "RUB",
     "en": "USD",
@@ -18,21 +18,64 @@
     "fr": "fr-FR",
     "zh": "zh-CN"
   },
+  "defaultCountryByLanguage": {
+    "ru": "ru",
+    "en": "us",
+    "de": "de",
+    "es": "es",
+    "fr": "fr",
+    "zh": "cn"
+  },
+  "countries": [
+    { "id": "ru", "code": "RU", "currency": "RUB", "defaultCityId": "moscow", "languages": ["ru"], "ocr": ["rus", "eng"] },
+    { "id": "us", "code": "US", "currency": "USD", "defaultCityId": "new_york", "languages": ["en"], "ocr": ["eng"] },
+    { "id": "gb", "code": "GB", "currency": "GBP", "defaultCityId": "london", "languages": ["en"], "ocr": ["eng"] },
+    { "id": "ca", "code": "CA", "currency": "CAD", "defaultCityId": "toronto", "languages": ["en", "fr"], "ocr": ["eng", "fra"] },
+    { "id": "de", "code": "DE", "currency": "EUR", "defaultCityId": "berlin", "languages": ["de"], "ocr": ["deu", "eng"] },
+    { "id": "fr", "code": "FR", "currency": "EUR", "defaultCityId": "paris", "languages": ["fr"], "ocr": ["fra", "eng"] },
+    { "id": "es", "code": "ES", "currency": "EUR", "defaultCityId": "madrid", "languages": ["es"], "ocr": ["spa", "eng"] },
+    { "id": "it", "code": "IT", "currency": "EUR", "defaultCityId": "rome", "languages": ["it"], "ocr": ["ita", "eng"] },
+    { "id": "ch", "code": "CH", "currency": "CHF", "defaultCityId": "zurich", "languages": ["de", "fr", "it"], "ocr": ["deu", "fra", "ita", "eng"] },
+    { "id": "br", "code": "BR", "currency": "BRL", "defaultCityId": "sao_paulo", "languages": ["pt"], "ocr": ["por", "eng"] },
+    { "id": "cn", "code": "CN", "currency": "CNY", "defaultCityId": "beijing", "languages": ["zh"], "ocr": ["chi_sim", "eng"] },
+    { "id": "jp", "code": "JP", "currency": "JPY", "defaultCityId": "tokyo", "languages": ["ja"], "ocr": ["jpn", "eng"] },
+    { "id": "kr", "code": "KR", "currency": "KRW", "defaultCityId": "seoul", "languages": ["ko"], "ocr": ["kor", "eng"] },
+    { "id": "in", "code": "IN", "currency": "INR", "defaultCityId": "delhi", "languages": ["hi", "en"], "ocr": ["eng", "hin"] },
+    { "id": "tr", "code": "TR", "currency": "TRY", "defaultCityId": "istanbul", "languages": ["tr"], "ocr": ["tur", "eng"] },
+    { "id": "id", "code": "ID", "currency": "IDR", "defaultCityId": "jakarta", "languages": ["id"], "ocr": ["ind", "eng"] },
+    { "id": "ae", "code": "AE", "currency": "AED", "defaultCityId": "dubai", "languages": ["ar"], "ocr": ["ara", "eng"] },
+    { "id": "sa", "code": "SA", "currency": "SAR", "defaultCityId": "riyadh", "languages": ["ar"], "ocr": ["ara", "eng"] },
+    { "id": "au", "code": "AU", "currency": "AUD", "defaultCityId": "sydney", "languages": ["en"], "ocr": ["eng"] }
+  ],
   "cities": [
-    {
-      "id": "moscow",
-      "name": "Москва",
-      "center": { "lat": 55.75, "lng": 37.66 },
-      "zoom": 12,
-      "radiusKm": 120
-    },
-    {
-      "id": "voronezh",
-      "name": "Воронеж",
-      "center": { "lat": 51.66, "lng": 39.2 },
-      "zoom": 12,
-      "radiusKm": 80
-    }
+    { "id": "moscow", "countryId": "ru", "name": "Москва", "center": { "lat": 55.75, "lng": 37.66 }, "zoom": 12, "radiusKm": 120 },
+    { "id": "voronezh", "countryId": "ru", "name": "Воронеж", "center": { "lat": 51.66, "lng": 39.2 }, "zoom": 12, "radiusKm": 80 },
+    { "id": "saint_petersburg", "countryId": "ru", "name": "Санкт-Петербург", "center": { "lat": 59.9343, "lng": 30.3351 }, "zoom": 12, "radiusKm": 100 },
+    { "id": "new_york", "countryId": "us", "name": "Нью-Йорк", "center": { "lat": 40.7128, "lng": -74.006 }, "zoom": 12, "radiusKm": 80 },
+    { "id": "los_angeles", "countryId": "us", "name": "Лос-Анджелес", "center": { "lat": 34.0522, "lng": -118.2437 }, "zoom": 12, "radiusKm": 120 },
+    { "id": "chicago", "countryId": "us", "name": "Чикаго", "center": { "lat": 41.8781, "lng": -87.6298 }, "zoom": 12, "radiusKm": 100 },
+    { "id": "london", "countryId": "gb", "name": "Лондон", "center": { "lat": 51.5074, "lng": -0.1278 }, "zoom": 12, "radiusKm": 80 },
+    { "id": "toronto", "countryId": "ca", "name": "Торонто", "center": { "lat": 43.6532, "lng": -79.3832 }, "zoom": 12, "radiusKm": 100 },
+    { "id": "vancouver", "countryId": "ca", "name": "Ванкувер", "center": { "lat": 49.2827, "lng": -123.1207 }, "zoom": 12, "radiusKm": 80 },
+    { "id": "berlin", "countryId": "de", "name": "Берлин", "center": { "lat": 52.52, "lng": 13.405 }, "zoom": 12, "radiusKm": 80 },
+    { "id": "munich", "countryId": "de", "name": "Мюнхен", "center": { "lat": 48.1351, "lng": 11.582 }, "zoom": 12, "radiusKm": 70 },
+    { "id": "paris", "countryId": "fr", "name": "Париж", "center": { "lat": 48.8566, "lng": 2.3522 }, "zoom": 12, "radiusKm": 70 },
+    { "id": "madrid", "countryId": "es", "name": "Мадрид", "center": { "lat": 40.4168, "lng": -3.7038 }, "zoom": 12, "radiusKm": 80 },
+    { "id": "rome", "countryId": "it", "name": "Рим", "center": { "lat": 41.9028, "lng": 12.4964 }, "zoom": 12, "radiusKm": 80 },
+    { "id": "zurich", "countryId": "ch", "name": "Цюрих", "center": { "lat": 47.3769, "lng": 8.5417 }, "zoom": 12, "radiusKm": 70 },
+    { "id": "sao_paulo", "countryId": "br", "name": "Сан-Паулу", "center": { "lat": -23.5505, "lng": -46.6333 }, "zoom": 12, "radiusKm": 100 },
+    { "id": "rio_de_janeiro", "countryId": "br", "name": "Рио-де-Жанейро", "center": { "lat": -22.9068, "lng": -43.1729 }, "zoom": 12, "radiusKm": 100 },
+    { "id": "beijing", "countryId": "cn", "name": "Пекин", "center": { "lat": 39.9042, "lng": 116.4074 }, "zoom": 12, "radiusKm": 120 },
+    { "id": "shanghai", "countryId": "cn", "name": "Шанхай", "center": { "lat": 31.2304, "lng": 121.4737 }, "zoom": 12, "radiusKm": 100 },
+    { "id": "tokyo", "countryId": "jp", "name": "Токио", "center": { "lat": 35.6762, "lng": 139.6503 }, "zoom": 12, "radiusKm": 100 },
+    { "id": "seoul", "countryId": "kr", "name": "Сеул", "center": { "lat": 37.5665, "lng": 126.978 }, "zoom": 12, "radiusKm": 90 },
+    { "id": "delhi", "countryId": "in", "name": "Дели", "center": { "lat": 28.6139, "lng": 77.209 }, "zoom": 12, "radiusKm": 120 },
+    { "id": "mumbai", "countryId": "in", "name": "Мумбаи", "center": { "lat": 19.076, "lng": 72.8777 }, "zoom": 12, "radiusKm": 100 },
+    { "id": "istanbul", "countryId": "tr", "name": "Стамбул", "center": { "lat": 41.0082, "lng": 28.9784 }, "zoom": 12, "radiusKm": 100 },
+    { "id": "jakarta", "countryId": "id", "name": "Джакарта", "center": { "lat": -6.2088, "lng": 106.8456 }, "zoom": 12, "radiusKm": 100 },
+    { "id": "dubai", "countryId": "ae", "name": "Дубай", "center": { "lat": 25.2048, "lng": 55.2708 }, "zoom": 12, "radiusKm": 100 },
+    { "id": "riyadh", "countryId": "sa", "name": "Эр-Рияд", "center": { "lat": 24.7136, "lng": 46.6753 }, "zoom": 12, "radiusKm": 120 },
+    { "id": "sydney", "countryId": "au", "name": "Сидней", "center": { "lat": -33.8688, "lng": 151.2093 }, "zoom": 12, "radiusKm": 100 }
   ],
   "categories": [
     { "id": "utilities", "threshold": 3, "icon": "building" },

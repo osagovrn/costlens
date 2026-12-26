@@ -78,10 +78,13 @@ function dayNumber(dateString: string): number {
 function normalizeText(text: string): string {
   return text
     .replace(/\u00A0/g, ' ')
+    .replace(/\r/g, '\n')
+    // Tesseract вставляет пробелы между иероглифами и цифрами: «合 計 6 800 円» → «合計6800円».
+    .replace(/(?<=[\u2E80-\u9FFF\uF900-\uFAFF])[ \t\u3000]+(?=[\u2E80-\u9FFF\uF900-\uFAFF\d])/g, '')
+    .replace(/(?<=\d)[ \t\u3000]+(?=[\u2E80-\u9FFF\uF900-\uFAFF])/g, '')
     .replace(/[|¦]/g, ' ')
     .replace(/[–—−]/g, '-')
-    .replace(/[₽]/g, ' ₽ ')
-    .replace(/\r/g, '\n');
+    .replace(/[₽]/g, ' ₽ ');
 }
 
 function splitLines(text: string): string[] {
@@ -92,50 +95,53 @@ function splitLines(text: string): string[] {
 }
 
 const FUEL_RE =
-  /АЗС|А[ИI]\s*[- ]?\s*(?:92|95|98)(?!\d)|БЕНЗИН|ДИЗЕЛ|(?<![А-Яа-яЁёA-Za-z])ДТ(?![А-Яа-яЁёA-Za-z])|ТОПЛИВ|ПРОПАН|(?<![А-Яа-яЁёA-Za-z])МЕТАН(?![А-Яа-яЁёA-Za-z])|\bLPG\b|\bCNG\b|PETROL|GASOLINE|DIESEL|BENZIN|GASOLINA|GASOIL|CARBURANT|汽油|柴油|燃油/iu;
+  /АЗС|А[ИI]\s*[- ]?\s*(?:92|95|98)(?!\d)|БЕНЗИН|ДИЗЕЛ|(?<![А-Яа-яЁёA-Za-z])ДТ(?![А-Яа-яЁёA-Za-z])|ТОПЛИВ|ПРОПАН|(?<![А-Яа-яЁёA-Za-z])МЕТАН(?![А-Яа-яЁёA-Za-z])|\bLPG\b|\bCNG\b|PETROL|GASOLINE|DIESEL|BENZIN|GASOLINA|GASOIL|GASOLIO|BENZINA|BENCINA|BENSIN|BENZİN|MOTORIN|MAZOT|CARBURANT|CARBURANTE|YAKIT|AKARYAKIT|PERTAMAX|PERTALITE|\bBBM\b|ガソリン|軽油|給油|휘발유|경유|주유|بنزين|ديزل|وقود|पेट्रोल|डीज़ल|डीजल|ईंधन|汽油|柴油|燃油/iu;
 const UTILITY_RE =
-  /ЖКХ|КВИТАНЦ|ЕПД|ПЛАТЕЖН\w*\s+ДОКУМЕНТ|СОДЕРЖАНИЕ\s+ЖИЛ|ОТОПЛЕН|ГОРЯЧАЯ\s+ВОДА|ХОЛОДНАЯ\s+ВОДА|(?<![А-Яа-яЁёA-Za-z])ГВС(?![А-Яа-яЁёA-Za-z])|(?<![А-Яа-яЁёA-Za-z])ХВС(?![А-Яа-яЁёA-Za-z])|ЭЛЕКТРОЭНЕРГ|ЭЛЕКТРОСНАБЖ|ВОДООТВЕД|КАПИТАЛЬН\w*\s+РЕМОНТ|NEBENKOSTEN|HEIZUNG|WARMWASSER|KALTWASSER|STROMRECHNUNG|CALEFACCI|AGUA\s+CALIENTE|AGUA\s+FRIA|ELECTRICIDAD|CHAUFFAGE|EAU\s+CHAUDE?|EAU\s+FROIDE|ÉLECTRICITÉ|ELECTRICITE|水电|物业费|供暖|电费|燃气费/iu;
+  /ЖКХ|КВИТАНЦ|ЕПД|ПЛАТЕЖН\w*\s+ДОКУМЕНТ|СОДЕРЖАНИЕ\s+ЖИЛ|ОТОПЛЕН|ГОРЯЧАЯ\s+ВОДА|ХОЛОДНАЯ\s+ВОДА|(?<![А-Яа-яЁёA-Za-z])ГВС(?![А-Яа-яЁёA-Za-z])|(?<![А-Яа-яЁёA-Za-z])ХВС(?![А-Яа-яЁёA-Za-z])|ЭЛЕКТРОЭНЕРГ|ЭЛЕКТРОСНАБЖ|ВОДООТВЕД|КАПИТАЛЬН\w*\s+РЕМОНТ|NEBENKOSTEN|HEIZUNG|WARMWASSER|KALTWASSER|STROMRECHNUNG|CALEFACCI|AGUA\s+CALIENTE|AGUA\s+FRIA|ELECTRICIDAD|CHAUFFAGE|EAU\s+CHAUDE?|EAU\s+FROIDE|ÉLECTRICITÉ|ELECTRICITE|水电|物业费|供暖|电费|燃气费|電気|ガス|水道|公共料金|전기|가스|수도|공과금|كهرباء|ماء|غاز|فاتورة|बिजली|पानी|बिल|ELEKTRİK|DOĞALGAZ|SU\s+FATURASI|LISTRIK|TAGIHAN|ENERGIA|CONTA|FATURA|BOLLETTA|UTENZE|ENEL|ACQUEDOTTO|LUCE|GAS\s+METANO|RISCALDAMENTO|ÁGUA|LUZ|CONTA\s+DE|ENERGIA\s+ELÉTRICA/iu;
 const PRODUCT_RE =
-  /ПРОДУКТ|СУПЕРМАРКЕТ|МАГАЗИН|АПТЕК|GROCERY|SUPERMARKET|PHARMACY|LEBENSMITTEL|SUPERMARKT|APOTHEKE|SUPERMERCADO|FARMACIA|SUPERMARCHÉ|PHARMACIE|超市|药房|食品/iu;
+  /ПРОДУКТ|СУПЕРМАРКЕТ|МАГАЗИН|АПТЕК|GROCERY|SUPERMARKET|PHARMACY|LEBENSMITTEL|SUPERMARKT|APOTHEKE|SUPERMERCADO|FARMACIA|SUPERMARCHÉ|PHARMACIE|SUPERMERCATO|MERCATO|\bMARKET\b|\bMERCADO\b|MINIMARKET|SWALAYAN|\bPASAR\b|BOUTIQUE|BOULANGERIE|超市|药房|食品|スーパー|コンビニ|슈퍼|마트|سوبرماركت|بقالة|दुकान|सुपरमार्केट|\bMARKET\b|SÜPERMARKET/iu;
+
+const FUEL_GRADE_WORD =
+  'БЕНЗИН|PETROL|GASOLINE|BENZIN|BENZINA|BENCINA|BENSIN|BENZİN|GASOLINA|ESSENCE|CARBURANTE|COMBUSTIBLE|汽油|ガソリン';
+
+/** Марка топлива: слово до/после числа (включая китайский порядок «95号汽油»). */
+function fuelGradePattern(grade: 92 | 95 | 98, extra = ''): RegExp {
+  const extraPart = extra ? `|${extra}` : '';
+  return new RegExp(
+    `А[ИI]\\s*[- ]?\\s*${grade}(?!\\d)|(?:AI|AИ)\\s*[- ]?\\s*${grade}(?!\\d)|(?:${FUEL_GRADE_WORD})[^\\n]{0,24}${grade}(?!\\d)|(?<!\\d)${grade}(?:号)?[^\\n]{0,18}(?:${FUEL_GRADE_WORD})${extraPart}`,
+    'iu',
+  );
+}
 
 const FUEL_SUBTYPE_PATTERNS: Array<[SubtypeId, RegExp]> = [
-  [
-    'ai98',
-    /А[ИI]\s*[- ]?\s*98(?!\d)|(?:БЕНЗИН|PETROL|GASOLINE|BENZIN|GASOLINA|ESSENCE|汽油)[^\n]{0,20}98(?!\d)/iu,
-  ],
-  [
-    'ai95',
-    /А[ИI]\s*[- ]?\s*95(?!\d)|(?:БЕНЗИН|PETROL|GASOLINE|BENZIN|GASOLINA|ESSENCE|汽油)[^\n]{0,20}95(?!\d)/iu,
-  ],
-  [
-    'ai92',
-    /А[ИI]\s*[- ]?\s*92(?!\d)|(?:БЕНЗИН|PETROL|GASOLINE|BENZIN|GASOLINA|ESSENCE|汽油)[^\n]{0,20}92(?!\d)/iu,
-  ],
-  ['diesel', /(?<![А-Яа-яЁёA-Za-z])ДТ(?![А-Яа-яЁёA-Za-z])|ДИЗЕЛ|DIESEL|GASOIL|柴油/iu],
-  ['gas', /(?<![А-Яа-яЁёA-Za-z])ГАЗ(?![А-Яа-яЁёA-Za-z])|ПРОПАН|(?<![А-Яа-яЁёA-Za-z])МЕТАН(?![А-Яа-яЁёA-Za-z])|\bLPG\b|\bCNG\b|PROPANE|BUTANE|液化气|天然气/iu],
+  ['ai98', fuelGradePattern(98, 'ハイオク|高級ガソリン|고급\\s*휘발유|PERTAMAX\\s*TURBO|SHELL\\s*V-?POWER')],
+  ['ai95', fuelGradePattern(95, '휘발유')],
+  ['ai92', fuelGradePattern(92, 'レギュラー|일반\\s*휘발유|PERTALITE|PERTAMAX(?!\\s*TURBO)')],
+  ['diesel', /(?<![А-Яа-яЁёA-Za-z])ДТ(?![А-Яа-яЁёA-Za-z])|ДИЗЕЛ|DIESEL|DISEL|GASOIL|GASOLIO|DÍZEL|DIZEL|MOTORIN|MAZOT|軽油|경유|डीज़ल|डीजल|ديزل|(?<![A-Za-z])SOLAR(?![A-Za-z])/iu],
+  ['gas', /(?<![А-Яа-яЁёA-Za-z])ГАЗ(?![А-Яа-яЁёA-Za-z])|ПРОПАН|(?<![А-Яа-яЁёA-Za-z])МЕТАН(?![А-Яа-яЁёA-Za-z])|\bLPG\b|\bCNG\b|PROPANE|BUTANE|PROPANO|BUTANO|\bGPL\b|液化气|天然气|プロパン|天然ガス|프로판|غاز\s+البترول|غاز\s+طبيعي|एलपीजी/iu],
 ];
 
 const UTILITY_SUBTYPE_PATTERNS: Array<[SubtypeId, RegExp]> = [
-  ['heating', /ОТОПЛЕН|ТЕПЛОСНАБЖ|HEIZUNG|HEIZKOSTEN|CALEFACCI|CHAUFFAGE|供暖/iu],
-  ['hot_water', /ГОРЯЧАЯ\s+ВОДА|(?<![А-Яа-яЁёA-Za-z])ГВС(?![А-Яа-яЁёA-Za-z])|WARMWASSER|AGUA\s+CALIENTE|EAU\s+CHAUDE?|热水/iu],
-  ['cold_water', /ХОЛОДНАЯ\s+ВОДА|(?<![А-Яа-яЁёA-Za-z])ХВС(?![А-Яа-яЁёA-Za-z])|KALTWASSER|AGUA\s+FRIA|EAU\s+FROIDE|冷水/iu],
+  ['heating', /ОТОПЛЕН|ТЕПЛОСНАБЖ|HEIZUNG|HEIZKOSTEN|CALEFACCI|CHAUFFAGE|供暖|暖房|난방|تدفئة|हीटिंग|ISITMA|DOĞALGAZ|PEMANASAN|AQUECIMENTO|RISCALDAMENTO|CALDAIA/iu],
+  ['hot_water', /ГОРЯЧАЯ\s+ВОДА|(?<![А-Яа-яЁёA-Za-z])ГВС(?![А-Яа-яЁёA-Za-z])|WARMWASSER|AGUA\s+CALIENTE|EAU\s+CHAUDE?|热水|給湯|温水|온수|ماء\s+ساخن|गरम\s+पानी|SICAK\s+SU|AIR\s+PANAS|ÁGUA\s+QUENTE|ACQUA\s+CALDA/iu],
+  ['cold_water', /ХОЛОДНАЯ\s+ВОДА|(?<![А-Яа-яЁёA-Za-z])ХВС(?![А-Яа-яЁёA-Za-z])|KALTWASSER|AGUA\s+FRIA|EAU\s+FROIDE|冷水|水道|上水|수도|ماء\s+بارد|ठंडा\s+पानी|SOĞUK\s+SU|AIR\s+DINGIN|ÁGUA\s+FRIA|ACQUA\s+FREDDA/iu],
   [
     'electricity',
-    /ЭЛЕКТРОЭНЕРГ|ЭЛЕКТРОСНАБЖ|(?<![А-Яа-яЁёA-Za-z])КВТ\s*[·.]?\s*Ч(?![А-Яа-яЁёA-Za-z])|STROMRECHNUNG|ELECTRICIDAD|ÉLECTRICITÉ|ELECTRICITE|电费|电能/iu,
+    /ЭЛЕКТРОЭНЕРГ|ЭЛЕКТРОСНАБЖ|(?<![А-Яа-яЁёA-Za-z])КВТ\s*[·.]?\s*Ч(?![А-Яа-яЁёA-Za-z])|STROMRECHNUNG|ELECTRICIDAD|ÉLECTRICITÉ|ELECTRICITE|电费|电能|電気|전기|كهرباء|बिजली|ELEKTRİK|LISTRIK|ENERGIA\s+ELÉTRICA|ENERGIA\s+ELETTRICA|ELETTRICITÀ|LUCE|\bELETTRICITÀ\b/iu,
   ],
 ];
 
 function findTotal(lines: string[]): number | null {
   const labels: Array<{ re: RegExp; score: number }> = [
     {
-      re: /ИТОГО\s*К\s*ОПЛАТЕ|ВСЕГО\s*К\s*ОПЛАТЕ|К\s*ОПЛАТЕ|TOTAL\s*DUE|AMOUNT\s*DUE|GRAND\s*TOTAL|ZU\s*ZAHLEN|À\s*PAYER|A\s*PAYER|合计|总计|应付/iu,
+      re: /ИТОГО\s*К\s*ОПЛАТЕ|ВСЕГО\s*К\s*ОПЛАТЕ|К\s*ОПЛАТЕ|TOTAL\s*DUE|AMOUNT\s*DUE|GRAND\s*TOTAL|ZU\s*ZAHLEN|À\s*PAYER|A\s*PAYER|合计|总计|应付|合計|お会計|請求額|합계|총액|결제금액|الإجمالي|المجموع|कुल\s+राशि|TOPLAM|JUMLAH\s+TOTAL/iu,
       score: 3,
     },
     {
-      re: /(?<![А-ЯЁA-Z])(?:ИТОГО|ВСЕГО|TOTAL|GESAMT|SUMME|IMPORTE\s+TOTAL)(?![А-ЯЁA-Z])/iu,
+      re: /(?<![А-ЯЁA-Z])(?:ИТОГО|ВСЕГО|TOTAL|TOTALE|GESAMT|SUMME|IMPORTE\s+TOTAL|TOPLAM|TUTAR|JUMLAH|合計|합계|총액|الإجمالي|कुल)(?![А-ЯЁA-Z])/iu,
       score: 2,
     },
-    { re: /СУММА|SUMME|IMPORTE|MONTANT|金额/iu, score: 1 },
+    { re: /СУММА|SUMME|IMPORTE|MONTANT|金额|VALOR\s+TOTAL|QUANTIA|AMOUNT|BEDRAG/iu, score: 1 },
   ];
   let best: { score: number; value: number } | null = null;
   for (const line of lines) {
@@ -159,7 +165,7 @@ function findTotal(lines: string[]): number | null {
 
 function findLitres(lines: string[]): number | null {
   const re =
-    /(\d+(?:[.,]\d+)?)\s*(?:л(?:итр(?:ов|а)?)?(?![А-Яа-яЁёA-Za-z])|L\b|litres?\b|liters?\b|litros?\b)/giu;
+    /(\d+(?:[.,]\d+)?)\s*(?:л(?:итр(?:ов|а)?)?(?![А-Яа-яЁёA-Za-z])|L\b|litres?\b|liters?\b|litros?\b|litro\b|litri\b|litre\b|リットル|리터|升|لتر|लीटर|ℓ)/giu;
   let result: number | null = null;
   for (const line of lines) {
     for (const match of line.matchAll(re)) {
@@ -207,7 +213,7 @@ function findFuelUnitPrice(lines: string[], subtype: SubtypeId): number | null {
     }
   }
   for (const line of lines) {
-    const m = line.match(/(\d+(?:[.,]\d{1,2}))\s*(?:₽|руб\.?|rub|€|\$)?\s*\/\s*(?:л|l|литр|litre|liter)/iu);
+    const m = line.match(/(\d+(?:[.,]\d{1,2}))\s*(?:₽|руб\.?|rub|€|\$)?\s*\/\s*(?:л|l|литр|litre|liter|litro|litri|リットル|리터|升)/iu);
     if (m) {
       const value = parseNumberToken(m[1]);
       if (value !== null && value >= 10 && value <= 500) return round(value, 2);
@@ -243,8 +249,8 @@ function pickFuelSubtype(lines: string[], text: string): SubtypeId | null {
       const numbers = extractNumbers(tail);
       let score = 2;
       if (numbers.some((n) => n >= 10 && n <= 500)) score += 2;
-      if (/\d+\s*(?:л(?![А-Яа-яЁёA-Za-z])|L\b|литр)/iu.test(line)) score += 2;
-      if (/цена|price|preis|prix|precio|单价/iu.test(line)) score += 1;
+      if (/\d+\s*(?:л(?![А-Яа-яЁёA-Za-z])|L\b|литр|リットル|리터|升|لتر|लीटर)/iu.test(line)) score += 2;
+      if (/цена|price|preis|prix|precio|preço|prezzo|fiyat|harga|单价|単価|단가|السعر|कीमत|PRIX/iu.test(line)) score += 1;
       if (!best || score > best.score) best = { subtype, score };
     }
   }
@@ -264,7 +270,7 @@ function pickUtilitySubtype(text: string): SubtypeId {
 
 function findDateInLines(lines: string[], today: string): { date: string; recognized: boolean } {
   const dateWords =
-    /ДАТА|ОТ(?![А-Яа-яЁёA-Za-z])|DATE|DATUM|FECHA|日期|ЧЕК|RECEIPT|BELEG|TICKET/iu;
+    /ДАТА|ОТ(?![А-Яа-яЁёA-Za-z])|DATE|DATUM|DATA|FECHA|日期|日付|領収日|発行日|ЧЕК|RECEIPT|BELEG|TICKET|날짜|거래일|التاريخ|तारीख|TARİH|TANGGAL|DATA\s+DA|EMISSÃO/iu;
   const patterns: RegExp[] = [
     /(?<!\d)(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})(?!\d)/gu,
     /(?<!\d)(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)/gu,
@@ -368,7 +374,7 @@ export function parseReceipt(input: string, today: string): ParsedReceipt {
   } else if (product) {
     source = 'products';
     category = 'products';
-    subtype = /АПТЕК|PHARMAC|FARMAC|药房/iu.test(text) ? 'pharmacy' : 'groceries';
+    subtype = /АПТЕК|PHARMAC|FARMAC|药房|薬局|약국|صيدلية|फार्मेसी|ECZANE|APOTEK|FARMÁCIA/iu.test(text) ? 'pharmacy' : 'groceries';
     unit = 'receipt';
   } else if (fuel && utility) {
     // Платёжка с упоминанием топлива маловероятна, но приоритет у ЖКХ.

@@ -10,7 +10,36 @@ export function convertFromRub(
   return amountRub / rate;
 }
 
-function decimalsForRub(amountRub: number): number {
+/** Перевести сумму из валюты страны в базовые рубли для хранения в API. */
+export function toRub(
+  amount: number,
+  currency: Currency,
+  rates: Pick<RatesPayload, 'rates'>,
+): number {
+  const rate = rates.rates[currency];
+  if (!Number.isFinite(rate) || rate <= 0) return Number.NaN;
+  return amount * rate;
+}
+
+export function convertCurrencyAmount(
+  amount: number,
+  from: Currency,
+  to: Currency,
+  rates: Pick<RatesPayload, 'rates'>,
+): number {
+  if (from === to) return amount;
+  const fromRate = rates.rates[from];
+  const toRate = rates.rates[to];
+  if (!Number.isFinite(fromRate) || !Number.isFinite(toRate) || fromRate <= 0 || toRate <= 0) {
+    return Number.NaN;
+  }
+  return (amount * fromRate) / toRate;
+}
+
+const ZERO_DECIMAL_CURRENCIES = new Set<Currency>(['JPY', 'KRW', 'IDR']);
+
+function decimalsForRub(amountRub: number, currency: Currency): number {
+  if (ZERO_DECIMAL_CURRENCIES.has(currency)) return 0;
   return Math.abs(amountRub) < 1000 ? 2 : 0;
 }
 
@@ -22,7 +51,7 @@ export function formatMoney(
   digits?: number,
 ): string {
   const value = convertFromRub(amountRub, currency, rates);
-  const fractionDigits = digits ?? decimalsForRub(amountRub);
+  const fractionDigits = digits ?? decimalsForRub(amountRub, currency);
   try {
     return new Intl.NumberFormat(locale, {
       style: 'currency',

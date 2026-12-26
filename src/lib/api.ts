@@ -159,6 +159,25 @@ export async function geocodeAddress(q: string, cityId: string): Promise<Geocode
   return payload.suggestions;
 }
 
+export interface LocateResult {
+  supported: boolean;
+  exact?: boolean;
+  source?: 'nearest' | 'reverse';
+  countryId?: string;
+  cityId?: string;
+  distanceKm?: number;
+  detectedLocality?: string | null;
+  detectedCountry?: string | null;
+  countryCode?: string;
+  nearest?: { countryId: string; cityId: string; distanceKm: number };
+}
+
+export async function locateCoords(lat: number, lng: number): Promise<LocateResult> {
+  if (!API_BASE) throw new ApiClientError('OFFLINE', 0);
+  const params = new URLSearchParams({ lat: String(lat), lng: String(lng) });
+  return request<LocateResult>(`/locate?${params}`, {}, 18000);
+}
+
 export function fallbackRatesForUi(): RatesPayload {
   return offlineRates();
 }

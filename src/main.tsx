@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/manrope';
 import 'leaflet/dist/leaflet.css';
 import './styles.css';
+import './theme-light.css';
 import App from './App';
 import { I18nProvider } from './i18n';
 

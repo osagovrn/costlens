@@ -133,3 +133,56 @@ describe('разбор чека', () => {
     expect(result.notes).toContain('noQuantity');
   });
 });
+
+describe('многоязычные чеки', () => {
+  it('английский: AI-95, литры, TOTAL и дата', () => {
+    const result = parseReceipt(
+      'COSTLENS DEMO RECEIPT\nPETROL STATION\nAI-95 40.00 L\nTOTAL 70.00 EUR\nDATE 20.12.2026',
+      TODAY,
+    );
+    expect(result.category).toBe('fuel');
+    expect(result.subtype).toBe('ai95');
+    expect(result.quantity).toBe(40);
+    expect(result.amount).toBe(70);
+    expect(result.date).toBe('2026-12-20');
+    expect(result.dateRecognized).toBe(true);
+  });
+
+  it('немецкий: BENZIN 95, SUMME и дата', () => {
+    const result = parseReceipt(
+      'COSTLENS DEMO BELEG\nTANKSTELLE BERLIN\nBENZIN 95 40 LITER\nSUMME 70,00 EUR\nDATUM 20.12.2026',
+      TODAY,
+    );
+    expect(result.category).toBe('fuel');
+    expect(result.subtype).toBe('ai95');
+    expect(result.quantity).toBe(40);
+    expect(result.amount).toBe(70);
+    expect(result.date).toBe('2026-12-20');
+  });
+
+  it('китайский OCR с пробелами: 95号汽油, 40升, 合计 и 日期', () => {
+    const result = parseReceipt(
+      '加 油 站 消费 小 票\n95 号 汽油 40 升\n合计 320 元\n日 期 2026-12-20',
+      TODAY,
+    );
+    expect(result.category).toBe('fuel');
+    expect(result.subtype).toBe('ai95');
+    expect(result.quantity).toBe(40);
+    expect(result.amount).toBe(320);
+    expect(result.date).toBe('2026-12-20');
+    expect(result.dateRecognized).toBe(true);
+  });
+
+  it('японский OCR с пробелами: レギュラー, リットル, 合計 и 年月日', () => {
+    const result = parseReceipt(
+      'ガソリン スタ ンド 領収 書\nレギ ュ ラ ー 40 リ ッ ト ル\n合計 6800 円\n2026 年 12 月 20 日',
+      TODAY,
+    );
+    expect(result.category).toBe('fuel');
+    expect(result.subtype).toBe('ai92');
+    expect(result.quantity).toBe(40);
+    expect(result.amount).toBe(6800);
+    expect(result.date).toBe('2026-12-20');
+    expect(result.dateRecognized).toBe(true);
+  });
+});

@@ -6,16 +6,16 @@ import path from 'node:path';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE_URL = 'https://www.cbr.ru/scripts/XML_daily.asp';
 export const RATES_URL = SOURCE_URL;
-const WANTED = ['USD', 'EUR', 'CNY', 'GBP', 'TRY'];
+export const WANTED = ['USD', 'EUR', 'GBP', 'CAD', 'AUD', 'CHF', 'CNY', 'JPY', 'KRW', 'INR', 'IDR', 'BRL', 'TRY', 'AED', 'SAR'];
 const TARGET = path.join(root, 'shared', 'rates-fallback.json');
 
-export function parseCbrXml(xml) {
+export function parseCbrXml(xml, wanted = WANTED) {
   const dateMatch = xml.match(/<ValCurs[^>]*Date="([^"]+)"/i);
   if (!dateMatch) throw new Error('CBR: not a ValCurs document');
   const [dd, mm, yyyy] = dateMatch[1].split('.').map(Number);
   const date = `${yyyy}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
   const rates = { RUB: 1 };
-  for (const code of WANTED) {
+  for (const code of wanted) {
     const re = new RegExp(
       `<Valute\\b[^>]*>[\\s\\S]*?<CharCode>${code}</CharCode>[\\s\\S]*?<Nominal>(\\d+)</Nominal>[\\s\\S]*?<Value>([\\d.,]+)</Value>[\\s\\S]*?</Valute>`,
       'i',

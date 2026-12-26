@@ -1,6 +1,5 @@
 import Tesseract from 'tesseract.js';
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-import type { Language } from '../types';
 import { parseReceipt, type ParsedReceipt } from './parser';
 
 export const MAX_FILE_BYTES = 12 * 1024 * 1024;
@@ -35,18 +34,6 @@ function hasSignal(signal?: AbortSignal): boolean {
 
 function checkSignal(signal?: AbortSignal): void {
   if (hasSignal(signal)) throw new OcrError('cancelled');
-}
-
-function tesseractLanguages(uiLang: Language): string[] {
-  const extra: Record<Language, string[]> = {
-    ru: ['rus', 'eng'],
-    en: ['eng', 'rus'],
-    de: ['deu', 'rus', 'eng'],
-    es: ['spa', 'rus', 'eng'],
-    fr: ['fra', 'rus', 'eng'],
-    zh: ['chi_sim', 'rus', 'eng'],
-  };
-  return [...new Set(extra[uiLang] ?? ['rus', 'eng'])];
 }
 
 export function isAcceptedFile(file: Pick<File, 'type' | 'name'>): 'image' | 'pdf' | null {
@@ -150,7 +137,7 @@ async function recognizePdf(
  */
 export async function scanReceiptFile(
   file: File,
-  uiLang: Language,
+  ocrLangs: string[],
   today: string,
   onProgress: ProgressHandler = () => {},
   signal?: AbortSignal,
@@ -161,7 +148,8 @@ export async function scanReceiptFile(
   checkSignal(signal);
 
   const base = import.meta.env.BASE_URL || '/';
-  const langs = tesseractLanguages(uiLang);
+  const langs = [...new Set(ocrLangs.filter((code) => /^[a-z_]+$/.test(code)))];
+  if (!langs.length) langs.push('eng');
   let worker: Awaited<ReturnType<typeof Tesseract.createWorker>> | null = null;
   try {
     onProgress({ stage: 'prepare' });

@@ -110,7 +110,7 @@ test('парсер ЦБ читает дату и курсы из официал�
     <Valute ID="R01035"><NumCode>826</NumCode><CharCode>GBP</CharCode><Nominal>1</Nominal><Name>Фунт</Name><Value>104,3211</Value></Valute>
     <Valute ID="R01700"><NumCode>949</NumCode><CharCode>TRY</CharCode><Nominal>10</Nominal><Name>Лира</Name><Value>15,9158</Value></Valute>
   </ValCurs>`;
-  const parsed = parseCbrXml(xml);
+  const parsed = parseCbrXml(xml, ['USD', 'EUR', 'CNY', 'GBP', 'TRY']);
   assert.equal(parsed.date, '2026-12-26');
   assert.equal(parsed.rates.USD, 81.904);
   assert.equal(parsed.rates.TRY, 1.59158);
