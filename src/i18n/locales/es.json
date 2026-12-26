@@ -369,5 +369,7 @@
   "record.lastReceiptDate": "Fecha del último recibo",
   "record.pricePerLitre": "Precio por litro",
   "map.fullscreen": "Ampliar el mapa a pantalla completa",
-  "map.exitFullscreen": "Salir de pantalla completa"
+  "map.exitFullscreen": "Salir de pantalla completa",
+  "map.fullscreenHint": "AMPLIAR MAPA",
+  "map.exitFullscreenHint": "SALIR DE PANTALLA COMPLETA"
 }

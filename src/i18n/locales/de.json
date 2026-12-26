@@ -369,5 +369,7 @@
   "record.lastReceiptDate": "Datum des letzten Belegs",
   "record.pricePerLitre": "Preis pro Liter",
   "map.fullscreen": "Karte im Vollbild öffnen",
-  "map.exitFullscreen": "Vollbild beenden"
+  "map.exitFullscreen": "Vollbild beenden",
+  "map.fullscreenHint": "KARTE VERGRÖSSERN",
+  "map.exitFullscreenHint": "KARTE VERKLEINERN"
 }

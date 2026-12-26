@@ -369,5 +369,7 @@
   "record.lastReceiptDate": "Last receipt date",
   "record.pricePerLitre": "Price per litre",
   "map.fullscreen": "Expand map to full screen",
-  "map.exitFullscreen": "Exit full screen"
+  "map.exitFullscreen": "Exit full screen",
+  "map.fullscreenHint": "EXPAND MAP",
+  "map.exitFullscreenHint": "EXIT FULL SCREEN"
 }

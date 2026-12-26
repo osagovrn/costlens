@@ -369,5 +369,7 @@
   "record.lastReceiptDate": "Дата последнего чека",
   "record.pricePerLitre": "Цена за 1 литр",
   "map.fullscreen": "Развернуть карту на весь экран",
-  "map.exitFullscreen": "Выйти из полноэкранного режима"
+  "map.exitFullscreen": "Выйти из полноэкранного режима",
+  "map.fullscreenHint": "РАЗВЕРНУТЬ КАРТУ",
+  "map.exitFullscreenHint": "СВЕРНУТЬ КАРТУ"
 }

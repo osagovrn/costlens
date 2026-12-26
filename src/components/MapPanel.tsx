@@ -400,6 +400,7 @@ export function MapPanel({
           aria-label={t(fullscreen ? 'map.exitFullscreen' : 'map.fullscreen')}
           aria-pressed={fullscreen}
           title={t(fullscreen ? 'map.exitFullscreen' : 'map.fullscreen')}
+          data-hint={t(fullscreen ? 'map.exitFullscreenHint' : 'map.fullscreenHint')}
         >
           {fullscreen ? <Minimize2 size={18} aria-hidden="true" /> : <Maximize2 size={18} aria-hidden="true" />}
         </button>
