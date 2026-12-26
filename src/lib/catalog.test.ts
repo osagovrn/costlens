@@ -15,7 +15,7 @@ import { CURRENCIES, type Currency } from '../types';
 describe('каталог стран, городов и валют', () => {
   it('у каждой страны и города есть валидная валюта и город по умолчанию', () => {
     expect(COUNTRIES.length).toBe(19);
-    expect(CITIES.length).toBe(28);
+    expect(CITIES.length).toBe(35);
     for (const country of COUNTRIES) {
       expect(CURRENCIES).toContain(country.currency);
       expect(country.ocr).toContain('eng');
@@ -42,11 +42,13 @@ describe('каталог стран, городов и валют', () => {
     expect(defaultLocationForLanguage('zh')).toEqual({ countryId: 'cn', cityId: 'beijing' });
   });
 
-  it('квартиры за м² видны, продукты временно скрыты из интерфейса', () => {
+  it('временно видны только ЖКХ и бензин; аренда, квартиры и продукты скрыты', () => {
     const ids = VISIBLE_CATEGORIES.map((category) => category.id);
-    expect(ids).toContain('apartments');
+    expect(ids).toEqual(['utilities', 'fuel']);
+    expect(ids).not.toContain('apartments');
+    expect(ids).not.toContain('rent');
     expect(ids).not.toContain('products');
-    expect(ids).toEqual(['utilities', 'fuel', 'rent', 'apartments']);
+    // Скрытые категории и их подтипы оставлены в каталоге на будущее.
     expect(SUBTYPES.apartment_m2.category).toBe('apartments');
     expect(SUBTYPES.apartment_m2.unit).toBe('m2_price');
     expect(QUANTITY_RANGES.m2_price).toEqual([1, 1]);

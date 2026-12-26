@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BadgeCheck, ShieldCheck, Users } from 'lucide-react';
 import { useI18n } from './i18n';
 import { API_BASE, fetchRecords, locateCoords } from './lib/api';
-import { getCity, getCountry } from './lib/catalog';
+import { getCity, getCountry, isVisibleCategory } from './lib/catalog';
 import {
   locateNearestLocally,
   persistLocation,
@@ -49,7 +49,7 @@ export default function App() {
 
   const loadRecords = useCallback(async (): Promise<RecordItem[]> => {
     const result = await fetchRecords();
-    const visible = result.records.filter((record) => record.category !== 'products');
+    const visible = result.records.filter((record) => isVisibleCategory(record.category));
     setRecords(visible);
     setDataMode(result.mode);
     setLoading(false);
@@ -60,7 +60,7 @@ export default function App() {
     let alive = true;
     fetchRecords().then((result) => {
       if (!alive) return;
-      setRecords(result.records.filter((record) => record.category !== 'products'));
+      setRecords(result.records.filter((record) => isVisibleCategory(record.category)));
       setDataMode(result.mode);
       setLoading(false);
     });
@@ -180,7 +180,7 @@ export default function App() {
   const handleRecordAdded = useCallback(
     (record: RecordItem | null, recordId: string | null) => {
       if (record) {
-        if (record.category === 'products') return;
+        if (!isVisibleCategory(record.category)) return;
         setRecords((prev) => {
           const exists = prev.some((item) => item.id === record.id);
           return exists ? prev.map((item) => (item.id === record.id ? record : item)) : [...prev, record];
@@ -194,7 +194,7 @@ export default function App() {
   );
 
   const revealRecord = useCallback((record: RecordItem) => {
-    if (record.category === 'products') return;
+    if (!isVisibleCategory(record.category)) return;
     setRecords((prev) => (prev.some((item) => item.id === record.id) ? prev : [...prev, record]));
     const city = getCity(record.cityId);
     setCountryId(city.countryId);

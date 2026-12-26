@@ -100,6 +100,9 @@ export function RecordDialog({ record, onClose, onReport }: RecordDialogProps) {
       <div className="record-notes">
         {record.demo && !record.source && <p>{t('record.demoNote')}</p>}
         {record.source && <p>{t('record.sourceNote')}</p>}
+        {record.source && record.category === 'utilities' && (
+          <p>{t('record.utilitiesAverageNote')}</p>
+        )}
         {record.kind === 'listing' && <p>{t('record.listingNote')}</p>}
         {record.category === 'utilities' && <p>{t('record.utilitiesNote')}</p>}
         {record.category === 'products' && <p>{t('record.productsNote')}</p>}

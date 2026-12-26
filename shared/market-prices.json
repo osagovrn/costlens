@@ -1,498 +1,306 @@
 {
-  "version": 1,
+  "version": 2,
   "compiledAt": "2026-12-26",
   "sources": {
-    "rosstat-2026-12-21": {
-      "name": "Росстат",
-      "url": "https://rosstat.gov.ru/storage/mediabank/193_23-12-2026.pdf",
-      "date": "2026-12-21",
-      "note": "Средние потребительские цены на бензин и дизельное топливо, 15–21 декабря 2026 г. (отчёт № 193 от 23.12.2026)"
-    },
-    "gpp-cities-2026-12-21": {
-      "name": "GlobalPetrolPrices",
-      "url": "https://www.globalpetrolprices.com/benchmark.php?for=cities",
-      "date": "2026-12-21",
-      "note": "City-level gasoline (Octane-95) prices, local currency per litre; benchmark city table, accessed 26.12.2026"
-    },
-    "gpp-switzerland-2026-12-21": {
-      "name": "GlobalPetrolPrices (Швейцария)",
-      "url": "https://www.globalpetrolprices.com/Switzerland/gasoline_prices/",
-      "date": "2026-12-21",
-      "note": "Средняя цена Octane-95 по Швейцарии, CHF/л; городской серии для Цюриха нет"
-    },
-    "gpp-indonesia-2026-12-21": {
-      "name": "GlobalPetrolPrices (Индонезия)",
-      "url": "https://www.globalpetrolprices.com/Indonesia/gasoline_prices/",
-      "date": "2026-12-21",
-      "note": "Средняя цена Octane-95 по Индонезии, IDR/л; городской серии для Джакарты нет"
-    },
-    "koreaherald-opinet-2026-12-26": {
-      "name": "The Korea Herald / Opinet",
-      "url": "https://m.koreaherald.com/article/10980577?sec=002",
-      "date": "2026-12-26",
-      "note": "Средняя цена бензина в Сеуле по данным Opinet (Korea National Oil Corp.), 4-я неделя декабря 2026"
-    },
-    "kommersant-cian-2026-12-15": {
-      "name": "Коммерсантъ / ЦИАН",
-      "url": "https://www.kommersant.ru/doc/9185025",
-      "date": "2026-12-15",
-      "note": "Вторичное жильё, стоимость 1 м² в центре города, декабрь 2026 (таблица ЦИАН)"
-    },
-    "numbeo-2026-12-26": {
+    "numbeo-utilities-2026-12-26": {
       "name": "Numbeo",
-      "url": "https://www.numbeo.com/cost-of-living/prices_by_city.jsp?displayCurrency=USD&itemId=100",
+      "url": "https://www.numbeo.com/cost-of-living/prices_by_city.jsp?displayCurrency=USD&itemId=30",
       "date": "2026-12-26",
-      "note": "Price per square meter to buy apartment in city centre, USD; crowd-sourced estimate, last update 26.12.2026"
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, USD; crowd-sourced city estimate, last update 26.12.2026. Not a bill for the particular building."
+    },
+    "multigo-voronezh": {
+      "name": "MultiGO",
+      "url": "https://multigo.ru/autoTravel/poi/509e9a48907850664d1ccc40",
+      "date": "2026-12-26",
+      "note": "АИ-95: 74.60 ₽/л; страница станции на момент сбора показывала «получено 26 декабря в 18:43 МСК». Координаты — OSM node/2141077824."
+    },
+    "multigo-moscow": {
+      "name": "MultiGO",
+      "url": "https://multigo.ru/autoTravel/poi/509e9ad5907850664d1ce715",
+      "date": "2026-12-26",
+      "note": "АИ-95: 75.80 ₽/л; страница станции на момент сбора показывала «получено 26 декабря в 18:43 МСК». Координаты — OSM way/53820823."
+    },
+    "multigo-saint_petersburg": {
+      "name": "MultiGO",
+      "url": "https://multigo.ru/autoTravel/poi/51558bb6d2dcd78505000021",
+      "date": "2026-12-26",
+      "note": "АИ-95: 74.33 ₽/л; страница станции на момент сбора показывала «получено 26 декабря в 18:43 МСК». Координаты — OSM way/199920823."
+    },
+    "multigo-yekaterinburg": {
+      "name": "MultiGO",
+      "url": "https://multigo.ru/autoTravel/poi/51597ed337d00847350000db",
+      "date": "2026-12-26",
+      "note": "АИ-95: 71.61 ₽/л; страница станции на момент сбора показывала «получено 26 декабря в 18:43 МСК». Координаты — OSM node/932546647."
+    },
+    "multigo-kazan": {
+      "name": "MultiGO",
+      "url": "https://multigo.ru/autoTravel/poi/51c49f4ef65664ed5e000016",
+      "date": "2026-12-26",
+      "note": "АИ-95: 71.55 ₽/л; страница станции на момент сбора показывала «получено 26 декабря в 18:43 МСК». Координаты — OSM node/1704084103."
+    },
+    "multigo-krasnodar": {
+      "name": "MultiGO",
+      "url": "https://multigo.ru/autoTravel/poi/509e9a11907850664d1cc267",
+      "date": "2026-12-26",
+      "note": "АИ-95: 76.10 ₽/л; страница станции на момент сбора показывала «получено 26 декабря в 18:43 МСК». Координаты — OSM way/49178020."
+    },
+    "multigo-perm": {
+      "name": "MultiGO",
+      "url": "https://multigo.ru/autoTravel/poi/509e9af8907850664d1ced4c",
+      "date": "2026-12-26",
+      "note": "АИ-95: 84.80 ₽/л; страница станции на момент сбора показывала «получено 26 декабря в 18:43 МСК». Координаты — OSM node/829903574."
+    },
+    "multigo-kaliningrad": {
+      "name": "MultiGO",
+      "url": "https://multigo.ru/autoTravel/poi/509e9aee907850664d1cea90",
+      "date": "2026-12-26",
+      "note": "АИ-95: 79.90 ₽/л; страница станции на момент сбора показывала «получено 26 декабря в 18:43 МСК». Координаты — OSM way/103842737."
     }
   },
-  "fuel": {
-    "new_york": {
-      "ai95": {
-        "value": 1.09826,
-        "currency": "USD",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "los_angeles": {
-      "ai95": {
-        "value": 1.33909,
-        "currency": "USD",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "chicago": {
-      "ai95": {
-        "value": 1.09581,
-        "currency": "USD",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "london": {
-      "ai95": {
-        "value": 1.50524,
-        "currency": "GBP",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "toronto": {
-      "ai95": {
-        "value": 1.59625,
-        "currency": "CAD",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "vancouver": {
-      "ai95": {
-        "value": 1.77366,
-        "currency": "CAD",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "berlin": {
-      "ai95": {
-        "value": 1.78102,
-        "currency": "EUR",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "munich": {
-      "ai95": {
-        "value": 1.81962,
-        "currency": "EUR",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "paris": {
-      "ai95": {
-        "value": 2.02567,
-        "currency": "EUR",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "madrid": {
-      "ai95": {
-        "value": 1.47343,
-        "currency": "EUR",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "rome": {
-      "ai95": {
-        "value": 1.80584,
-        "currency": "EUR",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "sao_paulo": {
-      "ai95": {
-        "value": 6.2436,
-        "currency": "BRL",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "rio_de_janeiro": {
-      "ai95": {
-        "value": 6.3597,
-        "currency": "BRL",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "beijing": {
-      "ai95": {
-        "value": 8.53449,
-        "currency": "CNY",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "shanghai": {
-      "ai95": {
-        "value": 8.48282,
-        "currency": "CNY",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "tokyo": {
-      "ai95": {
-        "value": 169.336,
-        "currency": "JPY",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "delhi": {
-      "ai95": {
-        "value": 100.827,
-        "currency": "INR",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "mumbai": {
-      "ai95": {
-        "value": 116.147,
-        "currency": "INR",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "istanbul": {
-      "ai95": {
-        "value": 75.0088,
-        "currency": "TRY",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "dubai": {
-      "ai95": {
-        "value": 3.13788,
-        "currency": "AED",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "riyadh": {
-      "ai95": {
-        "value": 2.32534,
-        "currency": "SAR",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "sydney": {
-      "ai95": {
-        "value": 2.13408,
-        "currency": "AUD",
-        "sourceId": "gpp-cities-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "zurich": {
-      "ai95": {
-        "value": 1.77,
-        "currency": "CHF",
-        "sourceId": "gpp-switzerland-2026-12-21",
-        "scope": "country"
-      }
-    },
-    "jakarta": {
-      "ai95": {
-        "value": 19600,
-        "currency": "IDR",
-        "sourceId": "gpp-indonesia-2026-12-21",
-        "scope": "country"
-      }
-    },
-    "seoul": {
-      "ai95": {
-        "value": 1850.8,
-        "currency": "KRW",
-        "sourceId": "koreaherald-opinet-2026-12-26",
-        "scope": "city"
-      }
-    },
+  "utilities": {
     "moscow": {
-      "ai92": {
-        "value": 71.11,
-        "currency": "RUB",
-        "sourceId": "rosstat-2026-12-21",
-        "scope": "city"
-      },
-      "ai95": {
-        "value": 78.32,
-        "currency": "RUB",
-        "sourceId": "rosstat-2026-12-21",
-        "scope": "city"
-      },
-      "ai98": {
-        "value": 103.94,
-        "currency": "RUB",
-        "sourceId": "rosstat-2026-12-21",
-        "scope": "city"
-      },
-      "diesel": {
-        "value": 84.81,
-        "currency": "RUB",
-        "sourceId": "rosstat-2026-12-21",
-        "scope": "city"
-      }
-    },
-    "voronezh": {
-      "ai92": {
-        "value": 72.28,
-        "currency": "RUB",
-        "sourceId": "rosstat-2026-12-21",
-        "scope": "region"
-      },
-      "ai95": {
-        "value": 78.96,
-        "currency": "RUB",
-        "sourceId": "rosstat-2026-12-21",
-        "scope": "region"
-      },
-      "ai98": {
-        "value": 115.44,
-        "currency": "RUB",
-        "sourceId": "rosstat-2026-12-21",
-        "scope": "region"
-      },
-      "diesel": {
-        "value": 83.63,
-        "currency": "RUB",
-        "sourceId": "rosstat-2026-12-21",
-        "scope": "region"
+      "value": 184.07,
+      "currency": "USD",
+      "areaM2": 85,
+      "sourceId": "numbeo-utilities-2026-12-26",
+      "scope": "city",
+      "building": {
+        "address": "Николоямский переулок, 3А к3, Москва",
+        "lat": 55.7496062,
+        "lng": 37.6597527,
+        "osm": "way/37769499"
       }
     },
     "saint_petersburg": {
-      "ai92": {
-        "value": 69.22,
-        "currency": "RUB",
-        "sourceId": "rosstat-2026-12-21",
-        "scope": "city"
-      },
-      "ai95": {
-        "value": 74.97,
-        "currency": "RUB",
-        "sourceId": "rosstat-2026-12-21",
-        "scope": "city"
-      },
-      "ai98": {
-        "value": 103.19,
-        "currency": "RUB",
-        "sourceId": "rosstat-2026-12-21",
-        "scope": "city"
-      },
-      "diesel": {
-        "value": 85,
-        "currency": "RUB",
-        "sourceId": "rosstat-2026-12-21",
-        "scope": "city"
+      "value": 155.75,
+      "currency": "USD",
+      "areaM2": 85,
+      "sourceId": "numbeo-utilities-2026-12-26",
+      "scope": "city",
+      "building": {
+        "address": "Садовая улица, 13-15/50, Санкт-Петербург",
+        "lat": 59.934813,
+        "lng": 30.3348634,
+        "osm": "way/60203066"
+      }
+    },
+    "voronezh": {
+      "value": 107.14,
+      "currency": "USD",
+      "areaM2": 85,
+      "sourceId": "numbeo-utilities-2026-12-26",
+      "scope": "city",
+      "building": {
+        "address": "площадь Ленина, 3, Воронеж",
+        "lat": 51.6595049,
+        "lng": 39.2000211,
+        "osm": "way/103400773"
+      }
+    },
+    "yekaterinburg": {
+      "value": 136.53,
+      "currency": "USD",
+      "areaM2": 85,
+      "sourceId": "numbeo-utilities-2026-12-26",
+      "scope": "city",
+      "building": {
+        "address": "улица Толмачёва, 17, Екатеринбург",
+        "lat": 56.8382979,
+        "lng": 60.6092329,
+        "osm": "way/38408618"
+      }
+    },
+    "kazan": {
+      "value": 115.21,
+      "currency": "USD",
+      "areaM2": 85,
+      "sourceId": "numbeo-utilities-2026-12-26",
+      "scope": "city",
+      "building": {
+        "address": "улица Карла Маркса, 3, Казань",
+        "lat": 55.7978607,
+        "lng": 49.1105728,
+        "osm": "way/90178042"
+      }
+    },
+    "novosibirsk": {
+      "value": 108.92,
+      "currency": "USD",
+      "areaM2": 85,
+      "sourceId": "numbeo-utilities-2026-12-26",
+      "scope": "city",
+      "building": {
+        "address": "Инская улица, 67, Новосибирск",
+        "lat": 55.0104662,
+        "lng": 82.9356478,
+        "osm": "way/52250893"
+      }
+    },
+    "krasnodar": {
+      "value": 130.24,
+      "currency": "USD",
+      "areaM2": 85,
+      "sourceId": "numbeo-utilities-2026-12-26",
+      "scope": "city",
+      "building": {
+        "address": "улица Будённого, 141, Краснодар",
+        "lat": 45.0358736,
+        "lng": 38.9767488,
+        "osm": "way/65291001"
+      }
+    },
+    "perm": {
+      "value": 130.78,
+      "currency": "USD",
+      "areaM2": 85,
+      "sourceId": "numbeo-utilities-2026-12-26",
+      "scope": "city",
+      "building": {
+        "address": "улица Луначарского, 34, Пермь",
+        "lat": 58.0104837,
+        "lng": 56.2502451,
+        "osm": "way/142748724"
+      }
+    },
+    "nizhny_novgorod": {
+      "value": 151.35,
+      "currency": "USD",
+      "areaM2": 85,
+      "sourceId": "numbeo-utilities-2026-12-26",
+      "scope": "city",
+      "building": {
+        "address": "Варварская улица, 3Б, Нижний Новгород",
+        "lat": 56.3253298,
+        "lng": 44.0065896,
+        "osm": "relation/11859942"
+      }
+    },
+    "kaliningrad": {
+      "value": 121.34,
+      "currency": "USD",
+      "areaM2": 85,
+      "sourceId": "numbeo-utilities-2026-12-26",
+      "scope": "city",
+      "building": {
+        "address": "улица Радищева, 98, Калининград",
+        "lat": 54.7124172,
+        "lng": 20.4550197,
+        "osm": "way/97958506"
       }
     }
   },
-  "apartments": {
-    "moscow": {
-      "value": 525200,
+  "fuelStations": [
+    {
+      "id": "multigo-voronezh",
+      "cityId": "voronezh",
+      "name": "АЗС «Роснефть» №100",
+      "address": "г. Воронеж, ул. 9 Января, 245А",
+      "lat": 51.6804881,
+      "lng": 39.116422,
+      "subtype": "ai95",
+      "value": 74.6,
       "currency": "RUB",
-      "sourceId": "kommersant-cian-2026-12-15",
-      "scope": "cityCentre"
+      "sourceId": "multigo-voronezh",
+      "scope": "station",
+      "osm": "node/2141077824"
     },
-    "saint_petersburg": {
-      "value": 360300,
+    {
+      "id": "multigo-moscow",
+      "cityId": "moscow",
+      "name": "АЗС «Роснефть» №MC011 Кунцево",
+      "address": "г. Москва, ш. Рублёвское, 4",
+      "lat": 55.7321683,
+      "lng": 37.44632,
+      "subtype": "ai95",
+      "value": 75.8,
       "currency": "RUB",
-      "sourceId": "kommersant-cian-2026-12-15",
-      "scope": "cityCentre"
+      "sourceId": "multigo-moscow",
+      "scope": "station",
+      "osm": "way/53820823"
     },
-    "voronezh": {
-      "value": 185000,
+    {
+      "id": "multigo-saint_petersburg",
+      "cityId": "saint_petersburg",
+      "name": "АЗС «Газпромнефть» №005",
+      "address": "г. Санкт-Петербург, ш. Пулковское, 42А",
+      "lat": 59.8166253,
+      "lng": 30.3245775,
+      "subtype": "ai95",
+      "value": 74.33,
       "currency": "RUB",
-      "sourceId": "kommersant-cian-2026-12-15",
-      "scope": "cityCentre"
+      "sourceId": "multigo-saint_petersburg",
+      "scope": "station",
+      "osm": "way/199920823"
     },
-    "new_york": {
-      "value": 18509.83,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
+    {
+      "id": "multigo-yekaterinburg",
+      "cityId": "yekaterinburg",
+      "name": "АЗС «Газпромнефть» №016",
+      "address": "г. Екатеринбург, ул. Кислородная, 7А",
+      "lat": 56.8647,
+      "lng": 60.6138347,
+      "subtype": "ai95",
+      "value": 71.61,
+      "currency": "RUB",
+      "sourceId": "multigo-yekaterinburg",
+      "scope": "station",
+      "osm": "node/932546647"
     },
-    "los_angeles": {
-      "value": 6935.24,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
+    {
+      "id": "multigo-kazan",
+      "cityId": "kazan",
+      "name": "АЗС «ТАИФ-НК» №122",
+      "address": "г. Казань, ул. Тази Гиззата, 29А",
+      "lat": 55.7851308,
+      "lng": 49.1031796,
+      "subtype": "ai95",
+      "value": 71.55,
+      "currency": "RUB",
+      "sourceId": "multigo-kazan",
+      "scope": "station",
+      "osm": "node/1704084103"
     },
-    "chicago": {
-      "value": 4204.12,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
+    {
+      "id": "multigo-krasnodar",
+      "cityId": "krasnodar",
+      "name": "АЗС «Роснефть» №020",
+      "address": "г. Краснодар, ул. Бородинская, 160",
+      "lat": 45.0064623,
+      "lng": 39.1036731,
+      "subtype": "ai95",
+      "value": 76.1,
+      "currency": "RUB",
+      "sourceId": "multigo-krasnodar",
+      "scope": "station",
+      "osm": "way/49178020"
     },
-    "london": {
-      "value": 14615.27,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
+    {
+      "id": "multigo-perm",
+      "cityId": "perm",
+      "name": "АЗС «Нефтехимпром» Братская",
+      "address": "г. Пермь, ул. Братская, 137А",
+      "lat": 57.9760066,
+      "lng": 56.3150971,
+      "subtype": "ai95",
+      "value": 84.8,
+      "currency": "RUB",
+      "sourceId": "multigo-perm",
+      "scope": "station",
+      "osm": "node/829903574"
     },
-    "toronto": {
-      "value": 7787.68,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
-    },
-    "vancouver": {
-      "value": 7782.43,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
-    },
-    "berlin": {
-      "value": 7915.6,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
-    },
-    "munich": {
-      "value": 12507.33,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
-    },
-    "paris": {
-      "value": 13966.78,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
-    },
-    "madrid": {
-      "value": 8978.6,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
-    },
-    "rome": {
-      "value": 8369.32,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
-    },
-    "zurich": {
-      "value": 27312.56,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
-    },
-    "sao_paulo": {
-      "value": 2357.09,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
-    },
-    "rio_de_janeiro": {
-      "value": 2979.72,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
-    },
-    "beijing": {
-      "value": 11790.23,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
-    },
-    "shanghai": {
-      "value": 13649.19,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
-    },
-    "tokyo": {
-      "value": 10520.94,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
-    },
-    "seoul": {
-      "value": 23585.41,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
-    },
-    "delhi": {
-      "value": 2705.23,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
-    },
-    "mumbai": {
-      "value": 5567.63,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
-    },
-    "istanbul": {
-      "value": 2891.21,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
-    },
-    "jakarta": {
-      "value": 2805.48,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
-    },
-    "dubai": {
-      "value": 6956.37,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
-    },
-    "riyadh": {
-      "value": 2997.2,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
-    },
-    "sydney": {
-      "value": 12525,
-      "currency": "USD",
-      "sourceId": "numbeo-2026-12-26",
-      "scope": "cityCentre"
+    {
+      "id": "multigo-kaliningrad",
+      "cityId": "kaliningrad",
+      "name": "АЗС «P&H» №06",
+      "address": "г. Калининград, ул. Горького, 162Б",
+      "lat": 54.7434408,
+      "lng": 20.5030581,
+      "subtype": "ai95",
+      "value": 79.9,
+      "currency": "RUB",
+      "sourceId": "multigo-kaliningrad",
+      "scope": "station",
+      "osm": "way/103842737"
     }
-  }
+  ]
 }

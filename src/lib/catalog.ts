@@ -55,8 +55,14 @@ export const COUNTRIES = catalog.countries;
 export const COUNTRIES_BY_ID = new Map(COUNTRIES.map((country) => [country.id, country]));
 export const CITIES_BY_ID = new Map(CITIES.map((city) => [city.id, city]));
 export const CATEGORIES = catalog.categories;
-/** Продукты временно скрыты из интерфейса; данные и API-поддержку не удаляем. */
-export const VISIBLE_CATEGORIES = CATEGORIES.filter((item) => item.id !== 'products');
+/** Пока показываем только ЖКХ и бензин; аренда, квартиры и продукты скрыты. */
+export const VISIBLE_CATEGORIES = CATEGORIES.filter(
+  (item) => item.id === 'utilities' || item.id === 'fuel',
+);
+
+export function isVisibleCategory(value: string): boolean {
+  return value === 'utilities' || value === 'fuel';
+}
 export const SUBTYPES = catalog.subtypes;
 export const SUBTYPE_IDS = Object.keys(catalog.subtypes) as SubtypeId[];
 export const DEFAULT_CURRENCY = catalog.currencyByLanguage;

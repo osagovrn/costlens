@@ -116,7 +116,7 @@ function submitErrorKey(code: string): string {
   return 'review.error.generic';
 }
 
-export function Scanner({ inputRef, countryId, cityId, onRecordAdded, onViewOnMap, onStartRent }: ScannerProps) {
+export function Scanner({ inputRef, countryId, cityId, onRecordAdded, onViewOnMap }: ScannerProps) {
   const { t, locale, rates, formatUnitPrice } = useI18n();
   const [phase, setPhase] = useState<Phase>({ name: 'idle' });
   const [draft, setDraft] = useState<ReceiptDraft | null>(null);
@@ -533,10 +533,6 @@ export function Scanner({ inputRef, countryId, cityId, onRecordAdded, onViewOnMa
               <span aria-hidden="true">·</span>
               <button type="button" className="text-btn" onClick={startManual}>
                 {t('scan.manual')}
-              </button>
-              <span aria-hidden="true">·</span>
-              <button type="button" className="text-btn" onClick={onStartRent}>
-                {t('action.addRent')}
               </button>
             </div>
           </div>

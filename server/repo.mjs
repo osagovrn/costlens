@@ -159,7 +159,9 @@ function createRepository(db, options) {
     const groups = [];
     for (const bucket of buckets.values()) {
       const category = categoriesById.get(bucket.category);
-      const threshold = category?.threshold ?? 1;
+      // Городской ориентир из открытого источника — не пользовательский чек:
+      // показываем его без порога подтверждений, но с явным source/scope.
+      const threshold = bucket.sourceName ? 1 : category?.threshold ?? 1;
       const confirmations = bucket.contributors.size;
       const restricted = confirmations < threshold;
       const dates = [...bucket.dates].sort();
@@ -276,7 +278,7 @@ function createRepository(db, options) {
   }
 
   function seedDemo(groups, today) {
-    const seeded = db.prepare("SELECT value FROM meta WHERE key = 'demo_seed_v4'").get();
+    const seeded = db.prepare("SELECT value FROM meta WHERE key = 'demo_seed_v5'").get();
     if (seeded) return { seeded: false, reason: 'already_seeded' };
     // Демо-набор версионируется: старые вымышленные записи заменяем, реальные не трогаем.
     db.prepare('DELETE FROM observations WHERE demo = 1').run();
@@ -330,7 +332,7 @@ function createRepository(db, options) {
         rows += 1;
       }
     }
-    db.prepare("INSERT OR REPLACE INTO meta(key, value) VALUES ('demo_seed_v4', ?)").run(nowIso());
+    db.prepare("INSERT OR REPLACE INTO meta(key, value) VALUES ('demo_seed_v5', ?)").run(nowIso());
     return { seeded: true, rows };
   }
 

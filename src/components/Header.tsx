@@ -17,7 +17,7 @@ const NAV_ITEMS = [
   ['nav.faq', '#faq'],
 ] as const;
 
-export function Header({ onUpload, onAddRent, autoCurrency }: HeaderProps) {
+export function Header({ onUpload, autoCurrency }: HeaderProps) {
   const { t, lang, setLang, currency, currencyManual, setCurrency, setCurrencyAuto } = useI18n();
 
   return (
@@ -80,9 +80,6 @@ export function Header({ onUpload, onAddRent, autoCurrency }: HeaderProps) {
           <button className="btn btn-gold header-upload" type="button" onClick={onUpload}>
             <Upload size={16} aria-hidden="true" />
             <span>{t('action.upload')}</span>
-          </button>
-          <button className="btn btn-quiet header-rent" type="button" onClick={onAddRent}>
-            <span>{t('action.addRent')}</span>
           </button>
         </div>
       </div>
