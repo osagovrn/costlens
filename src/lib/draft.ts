@@ -22,6 +22,8 @@ export interface ReceiptDraft {
   lng: number | null;
   amount: string;
   quantity: string;
+  areaM2: string;
+  rooms: string;
   date: string;
   consent: boolean;
   suggestions: GeocodeSuggestion[];
@@ -60,6 +62,8 @@ export function draftFromParsed(parsed: ParsedReceipt, cityId: string, fallbackD
     amount: parsed.amount != null ? String(parsed.amount) : '',
     quantity:
       parsed.quantity != null ? String(parsed.quantity) : defaultQuantityForSubtype(subtype),
+    areaM2: '',
+    rooms: '',
     date: parsed.date || fallbackDate,
     consent: false,
     suggestions: [],
@@ -83,6 +87,8 @@ export function emptyDraft(cityId: string, today: string): ReceiptDraft {
     lng: null,
     amount: '',
     quantity: '',
+    areaM2: '',
+    rooms: '',
     date: today,
     consent: false,
     suggestions: [],

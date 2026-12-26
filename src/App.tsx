@@ -3,6 +3,7 @@ import { BadgeCheck, ShieldCheck, Users } from 'lucide-react';
 import { useI18n } from './i18n';
 import { API_BASE, fetchRecords, locateCoords } from './lib/api';
 import { getCity, getCountry, isVisibleCategory } from './lib/catalog';
+import { houseKey } from './lib/houseAnalysis';
 import {
   locateNearestLocally,
   persistLocation,
@@ -42,6 +43,7 @@ export default function App() {
   const [category, setCategory] = useState<CategoryId | 'all'>('all');
   const [query, setQuery] = useState('');
   const [activeRecordId, setActiveRecordId] = useState<string | null>(null);
+  const [analysisHouseKey, setAnalysisHouseKey] = useState<string | null>(null);
   const [reportRecord, setReportRecord] = useState<RecordItem | null>(null);
   const [rentOpen, setRentOpen] = useState(false);
   const receiptInputRef = useRef<HTMLInputElement>(null);
@@ -204,6 +206,7 @@ export default function App() {
     setCategory(record.category);
     setQuery('');
     setActiveRecordId(record.id);
+    if (record.category === 'utilities') setAnalysisHouseKey(houseKey(record));
     window.setTimeout(() => {
       document.getElementById('map')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 30);
@@ -285,7 +288,11 @@ export default function App() {
                 setCategory('all');
                 setQuery('');
               }}
-              onSelect={setActiveRecordId}
+              onSelect={(id) => {
+                setActiveRecordId(id);
+                const selected = records.find((record) => record.id === id);
+                if (selected?.category === 'utilities') setAnalysisHouseKey(houseKey(selected));
+              }}
               onAddRent={() => setRentOpen(true)}
               loading={loading}
               activeId={activeRecordId}
@@ -336,8 +343,8 @@ export default function App() {
         <CompareSection
           records={records}
           cityId={cityId}
-          query={query}
-          category={category}
+          selectedHouseKey={analysisHouseKey}
+          onSelectHouse={setAnalysisHouseKey}
           onShowRecord={revealRecord}
         />
         <PrivacySection />

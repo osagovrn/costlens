@@ -1,58 +1,43 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useI18n } from '../i18n';
-import { VISIBLE_CATEGORIES, isCategory } from '../lib/catalog';
-import type { CategoryId, RecordItem } from '../types';
+import { buildHouseAnalysis, utilityHouses } from '../lib/houseAnalysis';
+import type { RecordItem } from '../types';
 
 interface CompareSectionProps {
   records: RecordItem[];
   cityId: string;
-  query: string;
-  category: CategoryId | 'all';
+  selectedHouseKey?: string | null;
+  onSelectHouse: (key: string) => void;
   onShowRecord: (record: RecordItem) => void;
 }
 
-type SortMode = 'priceAsc' | 'priceDesc' | 'fresh';
-
-export function CompareSection({ records, cityId, query, category, onShowRecord }: CompareSectionProps) {
-  const { t, formatUnitPrice, formatDate, locale } = useI18n();
-  const visibleIds = useMemo(() => VISIBLE_CATEGORIES.map((item) => item.id as CategoryId), []);
-  const [selected, setSelected] = useState<CategoryId>(
-    isCategory(category) && visibleIds.includes(category) ? category : 'fuel',
+/**
+ * Раздел «Анализ квитанций ЖКХ»: выбранный на карте дом показывает
+ * площадь, комнаты, адрес без квартиры и разбивку по услугам.
+ * Городские ориентиры Numbeo не выдаём за квитанции дома.
+ */
+export function CompareSection({
+  records,
+  cityId,
+  selectedHouseKey,
+  onSelectHouse,
+  onShowRecord,
+}: CompareSectionProps) {
+  const { t, formatMoney, formatUnitPrice, formatDate, locale } = useI18n();
+  const houses = useMemo(() => utilityHouses(records, cityId), [records, cityId]);
+  const analysis = useMemo(
+    () => buildHouseAnalysis(records, cityId, selectedHouseKey),
+    [records, cityId, selectedHouseKey],
   );
-  const [sort, setSort] = useState<SortMode>('priceAsc');
-
-  useEffect(() => {
-    if (isCategory(category) && visibleIds.includes(category)) setSelected(category);
-  }, [category, visibleIds]);
-
-  const rows = useMemo(() => {
-    const q = query.trim().toLocaleLowerCase(locale);
-    const matched = records.filter(
-      (record) =>
-        record.cityId === cityId &&
-        record.category === selected &&
-        (!q || record.address.toLocaleLowerCase(locale).includes(q)),
-    );
-    return matched.sort((a, b) => {
-      if (sort === 'fresh') {
-        const byDate = b.latestDate.localeCompare(a.latestDate);
-        if (byDate) return byDate;
-      } else {
-        const aNull = a.price == null;
-        const bNull = b.price == null;
-        if (aNull !== bNull) return aNull ? 1 : -1;
-        if (!aNull && !bNull) {
-          const diff = sort === 'priceAsc' ? a.price! - b.price! : b.price! - a.price!;
-          if (diff) return diff;
-        }
-      }
-      return b.confirmations - a.confirmations || a.address.localeCompare(b.address, locale);
-    });
-  }, [records, selected, cityId, query, sort, locale]);
+  const areaNumber = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+  const restrictedLabel = (record: RecordItem) =>
+    record.restricted || record.amount == null
+      ? t('analysis.needMore', { n: record.needed || 1 })
+      : formatMoney(record.amount);
 
   return (
-    <section className="section compare-section" id="compare">
+    <section className="section analysis-section" id="compare">
       <div className="section-inner">
         <div className="section-heading section-heading--split">
           <div>
@@ -63,110 +48,138 @@ export function CompareSection({ records, cityId, query, category, onShowRecord 
             <h2>{t('compare.title')}</h2>
             <p>{t('compare.subtitle')}</p>
           </div>
-          <div className="compare-controls">
-            <label className="field field--compact">
-              <span>{t('select.category')}</span>
+          {houses.length > 0 && (
+            <label className="field field--compact analysis-house-picker">
+              <span>{t('analysis.houseSelect')}</span>
               <div className="select-wrap">
                 <select
-                  value={selected}
-                  onChange={(event) => setSelected(event.target.value as CategoryId)}
-                  aria-label={t('select.category')}
+                  value={analysis?.key ?? ''}
+                  onChange={(event) => onSelectHouse(event.target.value)}
+                  aria-label={t('analysis.houseSelect')}
                 >
-                  {VISIBLE_CATEGORIES.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {t(`cat.${item.id}`)}
+                  {houses.map((house) => (
+                    <option key={house.key} value={house.key}>
+                      {house.address}
                     </option>
                   ))}
                 </select>
                 <ChevronDown size={15} aria-hidden="true" />
               </div>
             </label>
-            <label className="field field--compact">
-              <span>{t('compare.sort')}</span>
-              <div className="select-wrap">
-                <select
-                  value={sort}
-                  onChange={(event) => setSort(event.target.value as SortMode)}
-                  aria-label={t('select.sort')}
-                >
-                  <option value="priceAsc">{t('compare.priceAsc')}</option>
-                  <option value="priceDesc">{t('compare.priceDesc')}</option>
-                  <option value="fresh">{t('compare.fresh')}</option>
-                </select>
-                <ChevronDown size={15} aria-hidden="true" />
+          )}
+        </div>
+
+        {!analysis ? (
+          <div className="analysis-card analysis-empty">{t('analysis.noHouses')}</div>
+        ) : (
+          <article className="analysis-card">
+            <header className="analysis-head">
+              <div>
+                <span className="analysis-kicker">{t('analysis.selectedHouse')}</span>
+                <h3>{analysis.address}</h3>
+                <p>{t('analysis.privacyNote')}</p>
               </div>
-            </label>
-          </div>
-        </div>
-
-        <div className="compare-note">
-          <span className="compare-note-dot" aria-hidden="true" />
-          <p>{t(`compare.note.${selected}`)}</p>
-          <span className="compare-count">{t('compare.count', { n: rows.length })}</span>
-        </div>
-
-        <div className="compare-table" role="group" aria-label={t('compare.title')}>
-          <div className="compare-row compare-head" aria-hidden="true">
-            <span>{t('compare.place')}</span>
-            <span>{t('compare.price')}</span>
-            <span>{t('compare.range')}</span>
-            <span>{t('compare.based')}</span>
-            <span>{t('compare.updated')}</span>
-          </div>
-          {rows.length === 0 && <div className="compare-empty">{t('compare.empty')}</div>}
-          {rows.map((record) => {
-            const badge =
-              record.source || record.demo
-                ? null
-                : record.kind === 'listing'
-                  ? t('compare.badgeListing')
-                  : t('compare.badgeReceipts');
-            const range =
-              record.range && record.range[0] !== record.range[1] && record.price != null
-                ? `${formatUnitPrice(record.range[0], record.unit)} — ${formatUnitPrice(record.range[1], record.unit)}`
-                : '—';
-            return (
-              <button
-                type="button"
-                className={`compare-row compare-data${record.restricted ? ' is-restricted' : ''}`}
-                key={record.id}
-                onClick={() => onShowRecord(record)}
-                aria-label={`${t(`sub.${record.subtype}`)}, ${record.address}`}
-              >
-                <span className="cmp-place">
-                  <strong>{record.address}</strong>
-                  <small>
-                    {t(`sub.${record.subtype}`)}
-                    {badge && <i className={`row-badge row-badge--${record.kind}`}>{badge}</i>}
-                  </small>
+              <div className="analysis-stats">
+                <span>
+                  <strong>{analysis.receipts}</strong>
+                  {t('analysis.receipts')}
                 </span>
-                <span className="cmp-price">
-                  <strong>
-                    {record.restricted || record.price == null
-                      ? t('compare.insufficient')
-                      : formatUnitPrice(record.price, record.unit)}
-                  </strong>
-                  <span className="row-open">
-                    {t('compare.showOnMap')}
+                <span>
+                  <strong>{analysis.authors}</strong>
+                  {t('analysis.authors')}
+                </span>
+              </div>
+            </header>
+
+            {analysis.receiptRecords.length === 0 ? (
+              <div className="analysis-empty analysis-empty--source">
+                <p>{t('analysis.sourceOnly')}</p>
+                {analysis.sourceRecord && (
+                  <p className="analysis-source-line">
+                    {analysis.sourceRecord.amount != null && formatMoney(analysis.sourceRecord.amount)}
+                    {analysis.sourceRecord.price != null &&
+                      ` · ${formatUnitPrice(analysis.sourceRecord.price, analysis.sourceRecord.unit)}`}
+                    {` · ${formatDate(analysis.sourceRecord.latestDate)}`}
+                  </p>
+                )}
+              </div>
+            ) : (
+              <>
+                <dl className="analysis-facts">
+                  <div>
+                    <dt>{t('analysis.area')}</dt>
+                    <dd>
+                      {analysis.areaM2 != null
+                        ? `${areaNumber.format(analysis.areaM2)} ${t('unit.m2')}`
+                        : '—'}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{t('analysis.rooms')}</dt>
+                    <dd>
+                      {analysis.rooms == null
+                        ? '—'
+                        : analysis.rooms === 0
+                          ? t('analysis.studio')
+                          : analysis.rooms}
+                    </dd>
+                  </div>
+                  <div className="analysis-fact-wide">
+                    <dt>{t('analysis.address')}</dt>
+                    <dd>{analysis.address}</dd>
+                  </div>
+                  <div>
+                    <dt>{t('analysis.latest')}</dt>
+                    <dd>{analysis.latestDate ? formatDate(analysis.latestDate) : '—'}</dd>
+                  </div>
+                </dl>
+
+                <div className="analysis-charges">
+                  <h3>{t('analysis.charges')}</h3>
+                  {analysis.lines.length === 0 && (
+                    <p className="analysis-muted">{t('analysis.noCharges')}</p>
+                  )}
+                  {analysis.lines.map(({ subtype, record }) => (
+                    <div className="analysis-line" key={subtype}>
+                      <span>{t(`sub.${subtype}`)}</span>
+                      <span
+                        className={`analysis-line-value${record.restricted ? ' is-restricted' : ''}`}
+                      >
+                        {restrictedLabel(record)}
+                      </span>
+                    </div>
+                  ))}
+                  <div className="analysis-total">
+                    <span>{t('analysis.total')}</span>
+                    <strong>
+                      {analysis.total ? restrictedLabel(analysis.total) : '—'}
+                    </strong>
+                    {analysis.total && !analysis.total.restricted && analysis.total.price != null && (
+                      <small>{formatUnitPrice(analysis.total.price, analysis.total.unit)}</small>
+                    )}
+                  </div>
+                </div>
+
+                {!analysis.total && <p className="analysis-note">{t('analysis.noTotal')}</p>}
+                <div className="analysis-notes">
+                  <p>{t('analysis.note')}</p>
+                  <p>{t('analysis.incomplete')}</p>
+                  <p>{t('analysis.cohabitants')}</p>
+                </div>
+                {analysis.total && (
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-small analysis-open"
+                    onClick={() => onShowRecord(analysis.total!)}
+                  >
+                    {t('analysis.openRecord')}
                     <ArrowUpRight size={14} aria-hidden="true" />
-                  </span>
-                </span>
-                <span className="cmp-range">
-                  <small>{t('compare.range')}</small>
-                  <span>{range}</span>
-                </span>
-                <span className="cmp-based">
-                  <small>{t('compare.based')}</small>
-                  <strong>{record.source ? '—' : record.confirmations}</strong>
-                </span>
-                <span className="cmp-date">
-                  <small>{t('compare.updated')}</small>
-                  <span>{formatDate(record.latestDate)}</span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                  </button>
+                )}
+              </>
+            )}
+          </article>
+        )}
       </div>
     </section>
   );

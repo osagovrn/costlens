@@ -61,6 +61,9 @@ export interface RecordItem {
   range: [number, number] | null;
   amount: number | null;
   quantity: number | null;
+  areaM2?: number | null;
+  rooms?: number | null;
+  receiptCount?: number;
 }
 
 export interface RecordFilter {
@@ -91,6 +94,8 @@ export interface RecordInput {
   quantity: number;
   date: string;
   consent: true;
+  areaM2?: number;
+  rooms?: number;
 }
 
 export interface GeocodeSuggestion {

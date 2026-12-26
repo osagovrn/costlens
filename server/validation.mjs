@@ -9,6 +9,8 @@ const ALLOWED_FIELDS = new Set([
   'lng',
   'amount',
   'quantity',
+  'areaM2',
+  'rooms',
   'date',
   'consent',
 ]);
@@ -190,6 +192,31 @@ export function validateObservation(input, options = {}) {
     return fail('OUT_OF_RANGE', 'amount');
   }
 
+  // Необязательные сведения о квартире — только для ЖКХ. Номер квартиры
+  // не принимаем: поле areaM2 — площадь, rooms — число комнат (0 = студия).
+  let areaM2 = null;
+  let rooms = null;
+  if (spec.category === 'utilities') {
+    if (input.areaM2 !== undefined && input.areaM2 !== null) {
+      if (typeof input.areaM2 !== 'number' || !Number.isFinite(input.areaM2)) {
+        return fail('INVALID_AREA', 'areaM2');
+      }
+      areaM2 = round(input.areaM2, 1);
+      if (areaM2 < 5 || areaM2 > 500) return fail('INVALID_AREA', 'areaM2');
+    }
+    if (input.rooms !== undefined && input.rooms !== null) {
+      if (!Number.isInteger(input.rooms) || input.rooms < 0 || input.rooms > 20) {
+        return fail('INVALID_ROOMS', 'rooms');
+      }
+      rooms = input.rooms;
+    }
+    // У «итога за месяц» количество — это площадь квартиры в м².
+    // Для такого чека площадь можно не вводить дважды.
+    if (areaM2 === null && subtype === 'utilities_total') areaM2 = roundedQuantity;
+  } else if (areaM2 !== null || rooms !== null) {
+    return fail('INVALID_FIELDS', areaM2 !== null ? 'areaM2' : 'rooms');
+  }
+
   if (typeof date !== 'string' || Number.isNaN(dayNumber(date))) {
     return fail('INVALID_DATE', 'date');
   }
@@ -211,6 +238,8 @@ export function validateObservation(input, options = {}) {
       quantity: roundedQuantity,
       normalized: round(normalized, 2),
       date,
+      areaM2,
+      rooms,
     },
   };
 }

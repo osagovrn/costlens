@@ -397,6 +397,26 @@ export function Scanner({ inputRef, countryId, cityId, onRecordAdded, onViewOnMa
       setFormError(t('review.error.required'));
       return;
     }
+    let areaM2: number | undefined;
+    let rooms: number | undefined;
+    if (category === 'utilities') {
+      if (draft.areaM2.trim()) {
+        const parsedArea = parseDecimal(draft.areaM2);
+        if (parsedArea == null || parsedArea < 5 || parsedArea > 500) {
+          setFormError(t('review.error.areaRooms'));
+          return;
+        }
+        areaM2 = Math.round(parsedArea * 10) / 10;
+      }
+      if (draft.rooms.trim()) {
+        const parsedRooms = parseDecimal(draft.rooms);
+        if (parsedRooms == null || !Number.isInteger(parsedRooms) || parsedRooms < 0 || parsedRooms > 20) {
+          setFormError(t('review.error.areaRooms'));
+          return;
+        }
+        rooms = parsedRooms;
+      }
+    }
     setPublishing(true);
     try {
       const result = await submitRecord({
@@ -408,6 +428,8 @@ export function Scanner({ inputRef, countryId, cityId, onRecordAdded, onViewOnMa
         lng: draft.lng,
         amount: Math.round(amountRub * 100) / 100,
         quantity,
+        areaM2,
+        rooms,
         date: draft.date,
         consent: true,
       });
@@ -855,6 +877,36 @@ export function Scanner({ inputRef, countryId, cityId, onRecordAdded, onViewOnMa
                 aria-label={t('review.quantity')}
               />
             </label>
+
+            {draft.category === 'utilities' && (
+              <div className="field-grid field-grid--two">
+                <label className="field">
+                  <span>{t('review.areaM2')}</span>
+                  <input
+                    type="text"
+                    inputMode="decimal"
+                    value={draft.areaM2}
+                    onChange={(event) => updateDraft({ areaM2: event.target.value })}
+                    placeholder={t('review.areaPlaceholder')}
+                    autoComplete="off"
+                    aria-label={t('review.areaM2')}
+                  />
+                </label>
+                <label className="field">
+                  <span>{t('review.rooms')}</span>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    value={draft.rooms}
+                    onChange={(event) => updateDraft({ rooms: event.target.value })}
+                    placeholder={t('review.roomsPlaceholder')}
+                    autoComplete="off"
+                    aria-label={t('review.rooms')}
+                  />
+                  <small>{t('review.roomsHint')}</small>
+                </label>
+              </div>
+            )}
 
             {(() => {
               const amountLocal = parseDecimal(draft.amount);

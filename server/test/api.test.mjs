@@ -316,3 +316,39 @@ test('CORS, размер тела, content-type, геокодер и лимит�
   assert.equal(r.body.error.code, 'RATE_LIMITED');
   assert.ok(r.response.headers.get('retry-after'));
 });
+
+test('анализ ЖКХ: площадь, комнаты, разбивка и число записей', async (t) => {
+  const h = await start(t);
+  const address = 'улица Анализ, 7';
+  const base = { ...validUtilities, address, areaM2: 62.4, rooms: 3 };
+  const lines = [
+    ['utilities_total', 6000, 62.4],
+    ['heating', 2400, 1.2],
+    ['hot_water', 700, 5],
+    ['cold_water', 300, 8],
+    ['electricity', 900, 200],
+  ];
+  for (const contributor of ['contributor-f001', 'contributor-f002', 'contributor-f003']) {
+    for (const [subtype, amount, quantity] of lines) {
+      const r = await h.postJson('/api/records', { ...base, subtype, amount, quantity }, contributor);
+      assert.equal(r.response.status, 201, `${subtype} ${contributor}`);
+    }
+  }
+  const r = await h.getJson(
+    '/api/records?city=voronezh&category=utilities&q=' + encodeURIComponent(address),
+  );
+  assert.equal(r.response.status, 200);
+  assert.equal(r.body.records.length, 5);
+  const total = r.body.records.find((record) => record.subtype === 'utilities_total');
+  assert.equal(total.areaM2, 62.4);
+  assert.equal(total.rooms, 3);
+  assert.equal(total.receiptCount, 3);
+  assert.equal(total.confirmations, 3);
+  assert.equal(total.restricted, false);
+  assert.equal(total.kind, 'receipts');
+  const heating = r.body.records.find((record) => record.subtype === 'heating');
+  assert.equal(heating.areaM2, 62.4);
+  assert.equal(heating.rooms, 3);
+  assert.equal(heating.receiptCount, 3);
+  assert.equal(heating.amount, 2400);
+});

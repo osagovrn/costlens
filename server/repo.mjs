@@ -19,6 +19,8 @@ const MIGRATION = `
     subtype TEXT NOT NULL,
     amount REAL NOT NULL,
     quantity REAL NOT NULL,
+    area_m2 REAL,
+    rooms INTEGER,
     unit TEXT NOT NULL,
     observed_on TEXT NOT NULL,
     contributor_hash TEXT NOT NULL,
@@ -66,6 +68,8 @@ export function openDatabase(dbPath) {
     ['source_url', 'TEXT'],
     ['source_date', 'TEXT'],
     ['source_scope', 'TEXT'],
+    ['area_m2', 'REAL'],
+    ['rooms', 'INTEGER'],
   ]) {
     if (!columns.has(name)) db.exec(`ALTER TABLE observations ADD COLUMN ${name} ${type}`);
   }
@@ -99,8 +103,8 @@ function createRepository(db, options) {
   const stmtInsert = db.prepare(`
     INSERT INTO observations
       (id, city_id, address, address_key, lat, lng, category, subtype,
-       amount, quantity, unit, observed_on, contributor_hash, fingerprint, demo, created_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       amount, quantity, area_m2, rooms, unit, observed_on, contributor_hash, fingerprint, demo, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
   function groupKey(row) {
@@ -144,6 +148,9 @@ function createRepository(db, options) {
           quantities: [],
           normalized: [],
           dates: [],
+          areas: [],
+          rooms: [],
+          count: 0,
           contributors: new Set(),
         };
         buckets.set(id, bucket);
@@ -154,6 +161,9 @@ function createRepository(db, options) {
       bucket.quantities.push(row.quantity);
       bucket.normalized.push(row.amount / row.quantity);
       bucket.dates.push(row.observed_on);
+      if (typeof row.area_m2 === 'number') bucket.areas.push(row.area_m2);
+      if (typeof row.rooms === 'number') bucket.rooms.push(row.rooms);
+      bucket.count += 1;
       bucket.contributors.add(row.contributor_hash);
     }
     const groups = [];
@@ -197,6 +207,9 @@ function createRepository(db, options) {
         needed: restricted ? threshold - confirmations : 0,
         latestDate: dates[dates.length - 1],
         earliestDate: dates[0],
+        receiptCount: bucket.count,
+        areaM2: bucket.areas.length ? round(median(bucket.areas), 1) : null,
+        rooms: bucket.rooms.length ? Math.round(median(bucket.rooms)) : null,
       };
       if (restricted) {
         group.price = null;
@@ -261,6 +274,8 @@ function createRepository(db, options) {
         value.subtype,
         value.amount,
         value.quantity,
+        value.areaM2 ?? null,
+        value.rooms ?? null,
         value.unit,
         value.date,
         hash,
