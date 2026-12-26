@@ -21,7 +21,7 @@
 
 Схема: `домен → A-запись Beget → IP VPS → Caddy (443, HTTPS) → app:8787 (Node + SQLite + статика)`.
 
-Плюсы: один origin, нет CORS, API и сайт на одном домене, нет ограничений GitHub Pages по API; тайлы OSM идут через серверный прокси.
+Плюсы: один origin, нет CORS, API и сайт на одном домене, нет ограничений GitHub Pages по API; тайлы CARTO (резерв OSM) идут через серверный прокси.
 
 ### 1. VPS
 
@@ -174,7 +174,7 @@ curl -X POST -H "Authorization: Bearer $ADMIN_TOKEN" https://ВАШ_ДОМЕН/a
 
 3. Перезапустите сборку Pages обычным push в `main` (не `workflow_dispatch`). В интерфейсе исчезнет плашка демо-режима, публикация заработает.
 
-Пока `VITE_API_URL` не задан, workflow собирает статическое демо (`VITE_DEMO_ONLY=1`): для Москвы и Воронежа карта использует заранее собранные изображения `public/demo-map-*.webp` (сделаны из тайлов OSM скриптом `scripts/prepare_demo_maps.py`), поэтому подложка работает даже без API; для остальных 26 городов статическое демо загружает OSM-тайлы напрямую. Автоопределение города в статическом демо работает по приближению к поддерживаемому городу; полноценный reverse-геокодер `/api/locate` доступен только с API. Текущее превью: <https://yvwvy.ru/costlens/>; `osagovrn.github.io/costlens/` перенаправляет на него, потому что у аккаунта настроен общий custom domain.
+Пока `VITE_API_URL` не задан, workflow собирает статическое превью (`VITE_DEMO_ONLY=1`): карта загружает светлые тайлы CARTO Positron напрямую с CDN (при трёх ошибках без единого загруженного тайла автоматически переключается на OSM). Это работает для всех городов и позволяет увеличивать и двигать карту без пустых областей; интернет для тайлов всё же нужен. Автоопределение города в статическом превью работает по приближению к поддерживаемому городу; полноценный reverse-геокодер `/api/locate` доступен только с API. Текущее превью: <https://yvwvy.ru/costlens/>; `osagovrn.github.io/costlens/` перенаправляет на него, потому что у аккаунта настроен общий custom domain.
 
 Для собственного домена на GitHub Pages:
 
@@ -203,7 +203,7 @@ curl -X POST -H "Authorization: Bearer $ADMIN_TOKEN" https://ВАШ_ДОМЕН/a
 |---|---|
 | Caddy не выдаёт сертификат | DNS A уже указывает на IP? Порты 80/443 открыты? `docker compose logs caddy` |
 | `502` от Caddy | `docker compose ps`, `docker compose logs app`; приложение слушает 8787 внутри сети? |
-| Карта пустая/серая | `/api/tiles/12/...png` отвечает? Сервер имеет доступ к `tile.openstreetmap.org`? Проверьте `docker compose logs app` |
+| Карта пустая/серая | `/api/tiles/12/...png` отвечает? Сервер имеет доступ к `basemaps.cartocdn.com` и `tile.openstreetmap.org`? Проверьте `docker compose logs app` |
 | OCR не стартует | Открыт ли `/ocr/worker.min.js`, `/ocr/rus.traineddata.gz`, `/ocr/core/...`? Это статика в `dist/ocr`; в Docker она собирается на этапе build |
 | Публикация «демо-режим» | `VITE_API_URL` пуст в сборке Pages; задайте переменную и пересоберите |
 | 429 | Сработал лимит; подождите или измените `RATE_*` в `.env` осознанно |

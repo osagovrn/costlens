@@ -207,24 +207,36 @@ export function createApp(deps) {
     }
     if (tileInflight.has(key)) return tileInflight.get(key);
     const pending = (async () => {
-      const upstream = await fetch(`https://tile.openstreetmap.org/${z}/${x}/${y}.png`, {
-        headers: {
-          'User-Agent': 'CostLens/1.0 (+https://github.com/osagovrn/costlens)',
-          Accept: 'image/png,image/*;q=0.8',
-        },
-        signal: AbortSignal.timeout(15000),
-      });
-      if (!upstream.ok) {
-        throw new HttpError(upstream.status === 404 ? 404 : 502, 'TILE_UNAVAILABLE');
+      // Основной источник — светлые тайлы CARTO с CDN; при ошибке — OSM.
+      // Один и тот же слот кэша, поэтому клиент не видит разницы.
+      const sub = 'abcd'[(x + y) % 4];
+      const sources = [
+        `https://${sub}.basemaps.cartocdn.com/light_all/${z}/${x}/${y}.png`,
+        `https://tile.openstreetmap.org/${z}/${x}/${y}.png`,
+      ];
+      for (const source of sources) {
+        try {
+          const upstream = await fetch(source, {
+            headers: {
+              'User-Agent': 'CostLens/1.0 (+https://github.com/osagovrn/costlens)',
+              Accept: 'image/png,image/*;q=0.8',
+            },
+            signal: AbortSignal.timeout(9000),
+          });
+          if (!upstream.ok) throw new Error(`tile HTTP ${upstream.status}`);
+          const type = upstream.headers.get('content-type') || 'image/png';
+          if (!type.startsWith('image/')) throw new Error('tile is not an image');
+          const buffer = Buffer.from(await upstream.arrayBuffer());
+          if (!buffer.length || buffer.length > 1_000_000) throw new Error('bad tile size');
+          const tile = { buffer, type };
+          tileCache.set(key, tile);
+          while (tileCache.size > 1500) tileCache.delete(tileCache.keys().next().value);
+          return tile;
+        } catch {
+          // пробуем следующий источник; после последнего — 502 ниже
+        }
       }
-      const type = upstream.headers.get('content-type') || 'image/png';
-      if (!type.startsWith('image/')) throw new HttpError(502, 'TILE_UNAVAILABLE');
-      const buffer = Buffer.from(await upstream.arrayBuffer());
-      if (buffer.length > 1_000_000) throw new HttpError(502, 'TILE_UNAVAILABLE');
-      const tile = { buffer, type };
-      tileCache.set(key, tile);
-      while (tileCache.size > 1500) tileCache.delete(tileCache.keys().next().value);
-      return tile;
+      throw new HttpError(502, 'TILE_UNAVAILABLE');
     })().finally(() => tileInflight.delete(key));
     tileInflight.set(key, pending);
     return pending;
@@ -345,7 +357,7 @@ export function createApp(deps) {
         res.writeHead(200, {
           'Content-Type': tile.type,
           'Content-Length': tile.buffer.length,
-          'Cache-Control': 'public, max-age=86400',
+          'Cache-Control': 'public, max-age=604800, stale-while-revalidate=86400',
         });
         res.end(tile.buffer);
         statusForLog = 200;

@@ -307,7 +307,7 @@
   "privacy.goes5": "Zahl der unabhängigen Bestätigungen und Eintragsart",
   "privacy.note": "Keine Registrierung. Die IP wird nur im Speicher zur Spam-Begrenzung verwendet. Gegen Manipulation dient ein irreversibler HMAC einer Zufallskennung, nicht mit Name oder Telefon verknüpft.",
   "privacy.policy": "Datenverarbeitungsrichtlinie",
-  "privacy.mapNote": "Die Karte nutzt OpenStreetMap-Daten. Im Vollmodus werden Kacheln über unseren Server geladen, in der statischen Version aus einem mitgelieferten Schnappschuss oder direkt von OSM. Belegbilder werden dorthin nie gesendet.",
+  "privacy.mapNote": "Die Karte nutzt CARTO-Kacheln auf Basis von OpenStreetMap-Daten. Im Vollmodus werden sie über unseren Server geladen, in der statischen Version direkt vom CARTO-CDN, mit OSM als Ausweichquelle. Belegbilder werden dorthin nie gesendet.",
   "trust.kicker": "Ehrliche Genauigkeit",
   "trust.title": "Wir versprechen keine null Fehler. Wir entwerfen gegen sie.",
   "trust.intro": "Hier wird üblicherweise getäuscht oder geirrt — und so macht CostLens es anders.",

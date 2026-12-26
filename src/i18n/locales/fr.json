@@ -307,7 +307,7 @@
   "privacy.goes5": "Nombre de confirmations indépendantes et type de fiche",
   "privacy.note": "Sans inscription. L'IP n'est gardée en mémoire que pour limiter le spam. Contre la manipulation, nous utilisons un HMAC irréversible d'un identifiant aléatoire, non lié à un nom ou un téléphone.",
   "privacy.policy": "Politique de traitement des données",
-  "privacy.mapNote": "La carte utilise les données OpenStreetMap. En mode complet, les tuiles passent par notre serveur ; dans la version statique, elles viennent d'un instantané intégré ou directement d'OSM. Les images de reçus n'y sont jamais envoyées.",
+  "privacy.mapNote": "La carte utilise les tuiles CARTO basées sur les données OpenStreetMap. En mode complet, elles passent par notre serveur ; dans la version statique, directement depuis le CDN CARTO, avec OSM en secours. Les images de reçus n’y sont jamais envoyées.",
   "trust.kicker": "Précision honnête",
   "trust.title": "Nous ne promettons pas zéro erreur. Nous concevons contre elles.",
   "trust.intro": "Voici où l'on trompe ou se trompe d'habitude — et ce que CostLens fait autrement.",
