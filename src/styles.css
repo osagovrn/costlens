@@ -713,6 +713,13 @@ summary:focus-visible {
   color: var(--faint);
 }
 
+.map-rent-action {
+  pointer-events: auto;
+  margin-left: 4px;
+  color: var(--gold);
+  font-size: 10px;
+}
+
 .tiny-flag {
   border: 1px solid rgba(231, 193, 122, 0.32);
   border-radius: 5px;

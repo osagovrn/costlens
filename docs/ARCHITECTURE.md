@@ -52,7 +52,7 @@ Tesseract.js (Web Worker/WASM)  ──►  сырой текст  ──►  par
 | ЦБ РФ, XML daily | `/api/rates` (кэш 6 ч) | только User-Agent | офлайн-снимок в `shared/rates-fallback.json` |
 | Nominatim | `/api/geocode` | адрес дома (не квартира), User-Agent | проверка PII до запроса, кэш 24 ч, throttle ~1.1 с |
 | OSM tiles | `/api/tiles` через сервер | z/x/y, User-Agent | кэш в памяти, лимит, браузер не ходит на OSM напрямую при наличии API |
-| GitHub Pages | демо-режим | тайлы OSM напрямую | демо-режим явно подписан; для продакшена используйте Beget VPS |
+| GitHub Pages | демо-режим | заранее собранная подложка `public/demo-map-*.webp` | демо-режим явно подписан; для продакшена используйте Beget VPS |
 
 ## Фронтенд
 

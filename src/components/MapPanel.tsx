@@ -52,6 +52,7 @@ export function MapPanel({
   query,
   onQueryChange,
   onResetFilters,
+  onAddRent,
   onSelect,
   loading,
   hasDemo,
@@ -292,6 +293,9 @@ export function MapPanel({
           <span>{t('map.results', { count: records.length })}</span>
           {hasDemo && <span className="tiny-flag">{t('action.demo')}</span>}
           <span className="map-hint">{t('map.tapHint')}</span>
+          <button type="button" className="text-btn map-rent-action" onClick={onAddRent}>
+            {t('action.addRent')}
+          </button>
         </div>
         <div className="map-caption-line map-caption-bottom">
           {hasDemo && <span>{t('map.demoNotice')}</span>}
