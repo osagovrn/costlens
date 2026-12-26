@@ -872,10 +872,10 @@
     },
     "garbage": {
       "category": "utilities",
-      "unit": "m2",
+      "unit": "m3",
       "range": [
         0.1,
-        500
+        5000
       ]
     },
     "common": {

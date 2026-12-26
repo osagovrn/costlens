@@ -454,6 +454,22 @@ export function parseReceipt(input: string, today: string): ParsedReceipt {
         QUANTITY_RANGES.gcal,
         /ОТОП|ТЕПЛ|HEIZ|CALEFAC|CHAUFF|Гкал|Gcal/iu,
       );
+    } else if (subtype === 'utility_gas' || subtype === 'wastewater' || subtype === 'garbage') {
+      quantity = findQuantity(
+        lines,
+        /(\d+(?:[.,]\d+)?)\s*(?:м³|м3|куб\.?\s*м|кубометр\w*|m³|m3|cubic)/giu,
+        QUANTITY_RANGES.m3,
+        subtype === 'utility_gas' ? /ГАЗ|GAS/iu : subtype === 'garbage' ? /ТКО|МУСОР|M[ÜU]LL|WASTE/iu : /ВОДООТВЕД|КАНАЛИЗ|SEWER|ABWASSER/iu,
+      );
+    } else if (subtype === 'common' || subtype === 'capital_repair') {
+      quantity = findQuantity(
+        lines,
+        /(\d+(?:[.,]\d+)?)\s*(?:м²|м2|м\^2|кв\.?\s*м|sq\.?\s*m|平方米)/giu,
+        QUANTITY_RANGES.m2,
+        subtype === 'capital_repair' ? /КАПИТАЛЬНЫЙ|КАПРЕМОНТ|CAPITAL\s+REPAIR|R[ÜU]CKSTELLUNG/iu : /ОБЩЕДОМОВ|ОДН|СОДЕРЖАНИЕ\s+ОБЩЕГО|COMMON/iu,
+      );
+    } else if (subtype === 'internet' || subtype === 'other') {
+      quantity = 1;
     } else {
       quantity = findQuantity(
         lines,
