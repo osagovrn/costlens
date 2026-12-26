@@ -162,7 +162,7 @@ function findTotal(lines: string[]): number | null {
       );
       if (!candidates.length) continue;
       const value = candidates[candidates.length - 1];
-      if (!best || score > best.score || (score === best.score && value !== best.value)) {
+      if (!best || score > best.score) {
         best = { score, value };
       }
     }
@@ -241,7 +241,7 @@ function findQuantity(
   for (const line of ordered) {
     for (const match of line.matchAll(re)) {
       const value = parseNumberToken(match[1]);
-      if (value !== null && value >= range[0] && value <= range[1]) result = value;
+      if (value !== null && value >= range[0] && value <= range[1]) return round(value, 3);
     }
   }
   return result === null ? null : round(result, 3);
@@ -328,7 +328,19 @@ function findDateInLines(lines: string[], today: string): { date: string; recogn
       }
     }
   }
-  return best ? { date: best.date, recognized: true } : { date: today, recognized: false };
+  if (best) return { date: best.date, recognized: true };
+  // В платёжках период часто написан словами: «Платежный документ за декабрь 2024 года».
+  const monthMatch = lines.join(' ').match(
+    /(январ[а-яё]*|феврал[а-яё]*|март[а-яё]*|апрел[а-яё]*|ма[йя]|июн[а-яё]*|июл[а-яё]*|август[а-яё]*|сентябр[а-яё]*|октябр[а-яё]*|ноябр[а-яё]*|декабр[а-яё]*)\s+(\d{4})/iu,
+  );
+  if (monthMatch) {
+    const stem = monthMatch[1].toLocaleLowerCase('ru-RU');
+    const month = /^янв/.test(stem) ? 1 : /^фев/.test(stem) ? 2 : /^мар/.test(stem) ? 3 : /^апр/.test(stem) ? 4 : /^ма/.test(stem) ? 5 : /^июн/.test(stem) ? 6 : /^июл/.test(stem) ? 7 : /^авг/.test(stem) ? 8 : /^сен/.test(stem) ? 9 : /^окт/.test(stem) ? 10 : /^ноя/.test(stem) ? 11 : 12;
+    const year = Number(monthMatch[2]);
+    const day = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    return { date: `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`, recognized: true };
+  }
+  return { date: today, recognized: false };
 }
 
 export function parseReceipt(input: string, today: string): ParsedReceipt {
