@@ -1323,3 +1323,104 @@ body {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* Юридическая информация в самом низу — мелко, как на greendew.ru */
+.legal-doc {
+  background: #e9e4d9;
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.legal-doc__inner {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 0 0 20px;
+}
+
+.legal-doc__notice {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(49, 43, 32, 0.08);
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.legal-doc details {
+  margin-top: 6px;
+  padding: 5px 0 6px;
+  border-top: 1px solid rgba(49, 43, 32, 0.08);
+}
+
+.legal-doc summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+  list-style: none;
+}
+
+.legal-doc summary::-webkit-details-marker {
+  display: none;
+}
+
+.legal-doc summary::before {
+  content: '+';
+  display: inline-block;
+  width: 13px;
+  color: var(--gold-strong);
+  font-weight: 700;
+}
+
+.legal-doc details[open] summary::before {
+  content: '−';
+}
+
+.legal-doc summary:hover {
+  color: var(--text);
+}
+
+.legal-doc__body {
+  max-width: 96ch;
+  margin-top: 5px;
+  padding-left: 13px;
+  font-size: 9.8px;
+  line-height: 1.55;
+}
+
+.legal-doc__body p {
+  margin: 0 0 5px;
+}
+
+.legal-doc__body strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.legal-doc a {
+  color: var(--gold-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legal-doc__meta {
+  margin: 5px 0 0;
+  color: var(--faint);
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+@media (max-width: 560px) {
+  .legal-doc__inner {
+    width: calc(100% - 28px);
+  }
+
+  .legal-doc__notice,
+  .legal-doc__body {
+    font-size: 9.2px;
+    line-height: 1.5;
+  }
+}

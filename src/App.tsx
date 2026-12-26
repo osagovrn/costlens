@@ -18,6 +18,7 @@ import {
   FaqSection,
   Footer,
   HowSection,
+  LegalSection,
   PrivacySection,
   TrustSection,
 } from './components/StaticSections';
@@ -345,6 +346,7 @@ export default function App() {
       </main>
 
       <Footer mode={dataMode} />
+      <LegalSection />
 
       {activeRecord && (
         <RecordDialog
