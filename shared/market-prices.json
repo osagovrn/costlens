@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "compiledAt": "2026-12-26",
   "sources": {
     "numbeo-utilities-2026-12-26": {
@@ -55,6 +55,168 @@
       "url": "https://multigo.ru/autoTravel/poi/509e9aee907850664d1cea90",
       "date": "2026-12-26",
       "note": "АИ-95: 79.90 ₽/л; страница станции на момент сбора показывала «получено 26 декабря в 18:43 МСК». Координаты — OSM way/103842737."
+    },
+    "numbeo-city-new_york": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/New-York",
+      "date": "2026-12-26",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-26. Not a bill for the particular building."
+    },
+    "numbeo-city-los_angeles": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Los-Angeles",
+      "date": "2026-12-15",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-15. Not a bill for the particular building."
+    },
+    "numbeo-city-chicago": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Chicago",
+      "date": "2026-12-24",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-24. Not a bill for the particular building."
+    },
+    "numbeo-city-london": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/London",
+      "date": "2026-12-18",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-18. Not a bill for the particular building."
+    },
+    "numbeo-city-toronto": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Toronto",
+      "date": "2026-12-25",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-25. Not a bill for the particular building."
+    },
+    "numbeo-city-vancouver": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Vancouver",
+      "date": "2026-12-24",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-24. Not a bill for the particular building."
+    },
+    "numbeo-city-berlin": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Berlin",
+      "date": "2026-12-24",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-24. Not a bill for the particular building."
+    },
+    "numbeo-city-munich": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Munich",
+      "date": "2026-12-23",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-23. Not a bill for the particular building."
+    },
+    "numbeo-city-paris": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Paris",
+      "date": "2026-12-23",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-23. Not a bill for the particular building."
+    },
+    "numbeo-city-madrid": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Madrid",
+      "date": "2026-12-22",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-22. Not a bill for the particular building."
+    },
+    "numbeo-city-rome": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Rome",
+      "date": "2026-12-25",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-25. Not a bill for the particular building."
+    },
+    "numbeo-city-zurich": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Zurich",
+      "date": "2026-12-24",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-24. Not a bill for the particular building."
+    },
+    "numbeo-city-sao_paulo": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Sao-Paulo",
+      "date": "2026-12-22",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-22. Not a bill for the particular building."
+    },
+    "numbeo-city-rio_de_janeiro": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Rio-De-Janeiro",
+      "date": "2026-12-14",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-14. Not a bill for the particular building."
+    },
+    "numbeo-city-beijing": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Beijing",
+      "date": "2026-12-24",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-24. Not a bill for the particular building."
+    },
+    "numbeo-city-shanghai": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Shanghai",
+      "date": "2026-12-14",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-14. Not a bill for the particular building."
+    },
+    "numbeo-city-tokyo": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Tokyo",
+      "date": "2026-12-26",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-26. Not a bill for the particular building."
+    },
+    "numbeo-city-seoul": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Seoul",
+      "date": "2026-12-16",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-16. Not a bill for the particular building."
+    },
+    "numbeo-city-delhi": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Delhi",
+      "date": "2026-12-25",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-25. Not a bill for the particular building."
+    },
+    "numbeo-city-mumbai": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Mumbai",
+      "date": "2026-12-24",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-24. Not a bill for the particular building."
+    },
+    "numbeo-city-istanbul": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Istanbul",
+      "date": "2026-12-22",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-22. Not a bill for the particular building."
+    },
+    "numbeo-city-jakarta": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Jakarta",
+      "date": "2026-12-15",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-15. Not a bill for the particular building."
+    },
+    "numbeo-city-dubai": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Dubai",
+      "date": "2026-12-25",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-25. Not a bill for the particular building."
+    },
+    "numbeo-city-riyadh": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Riyadh",
+      "date": "2026-12-23",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-23. Not a bill for the particular building."
+    },
+    "numbeo-city-sydney": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Sydney",
+      "date": "2026-12-22",
+      "note": "Basic utilities for an 85 m² apartment (electricity, heating, cooling, water, garbage), monthly, local currency; crowd-sourced city estimate, last update 2026-12-22. Not a bill for the particular building."
+    },
+    "france-prix-carburants-20261225": {
+      "name": "Prix Carburants (France)",
+      "url": "https://donnees.roulez-eco.fr/opendata/jour",
+      "date": "2026-12-25",
+      "note": "Официальный ежедневный архив Министерства экономики Франции: SP95 2,229 €/л, 4 Avenue Foch, Paris; поле maj=25.12.2026 07:00. Координаты и адрес из того же файла."
+    },
+    "italy-mimit-20261225": {
+      "name": "MIMIT — Osservaprezzi Carburanti",
+      "url": "https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti",
+      "date": "2026-12-25",
+      "note": "Официальные открытые данные Италии: impianto 48981, Q8 «Tiburtino Sud», Benzina 1,879 €/л, isSelf=0, dtComu=25.12.2026 07:05:43; координаты и адрес из anagrafica. Архив: github.com/LucaDDDD/benzina-data (MIMIT open data)."
     }
   },
   "utilities": {
@@ -71,19 +233,6 @@
         "osm": "way/37769499"
       }
     },
-    "saint_petersburg": {
-      "value": 155.75,
-      "currency": "USD",
-      "areaM2": 85,
-      "sourceId": "numbeo-utilities-2026-12-26",
-      "scope": "city",
-      "building": {
-        "address": "Садовая улица, 13-15/50, Санкт-Петербург",
-        "lat": 59.934813,
-        "lng": 30.3348634,
-        "osm": "way/60203066"
-      }
-    },
     "voronezh": {
       "value": 107.14,
       "currency": "USD",
@@ -95,6 +244,19 @@
         "lat": 51.6595049,
         "lng": 39.2000211,
         "osm": "way/103400773"
+      }
+    },
+    "saint_petersburg": {
+      "value": 155.75,
+      "currency": "USD",
+      "areaM2": 85,
+      "sourceId": "numbeo-utilities-2026-12-26",
+      "scope": "city",
+      "building": {
+        "address": "Садовая улица, 13-15/50, Санкт-Петербург",
+        "lat": 59.934813,
+        "lng": 30.3348634,
+        "osm": "way/60203066"
       }
     },
     "yekaterinburg": {
@@ -186,6 +348,331 @@
         "lat": 54.7124172,
         "lng": 20.4550197,
         "osm": "way/97958506"
+      }
+    },
+    "new_york": {
+      "value": 238.66,
+      "currency": "USD",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-new_york",
+      "scope": "city",
+      "building": {
+        "address": "Beekman Street, 1, New York",
+        "lat": 40.7114493,
+        "lng": -74.0070379,
+        "osm": "relation/18619522"
+      }
+    },
+    "los_angeles": {
+      "value": 258.19,
+      "currency": "USD",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-los_angeles",
+      "scope": "city",
+      "building": {
+        "address": "W. 2nd Street, 108",
+        "lat": 34.0509983,
+        "lng": -118.2450358,
+        "osm": "relation/6366084"
+      }
+    },
+    "chicago": {
+      "value": 207.24,
+      "currency": "USD",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-chicago",
+      "scope": "city",
+      "building": {
+        "address": "South Dearborn Street, 407, Chicago",
+        "lat": 41.8766162,
+        "lng": -87.6289952,
+        "osm": "way/73650872"
+      }
+    },
+    "london": {
+      "value": 282.6,
+      "currency": "GBP",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-london",
+      "scope": "city",
+      "building": {
+        "address": "Pall Mall East, London",
+        "lat": 51.5078571,
+        "lng": -0.1299415,
+        "osm": "way/369234481"
+      }
+    },
+    "toronto": {
+      "value": 165.08,
+      "currency": "CAD",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-toronto",
+      "scope": "city",
+      "building": {
+        "address": "Elizabeth Street, 111, Toronto",
+        "lat": 43.6550395,
+        "lng": -79.3846089,
+        "osm": "way/27778572"
+      }
+    },
+    "vancouver": {
+      "value": 134.3,
+      "currency": "CAD",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-vancouver",
+      "scope": "city",
+      "building": {
+        "address": "Howe Street, 828, Vancouver",
+        "lat": 49.2815557,
+        "lng": -123.1209458,
+        "osm": "way/114505106"
+      }
+    },
+    "berlin": {
+      "value": 334.26,
+      "currency": "EUR",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-berlin",
+      "scope": "city",
+      "building": {
+        "address": "Spandauer Straße, 2, Berlin",
+        "lat": 52.5210879,
+        "lng": 13.4040409,
+        "osm": "way/23853133"
+      }
+    },
+    "munich": {
+      "value": 310.07,
+      "currency": "EUR",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-munich",
+      "scope": "city",
+      "building": {
+        "address": "Tal, 41, München",
+        "lat": 48.1356335,
+        "lng": 11.581597,
+        "osm": "way/285207649"
+      }
+    },
+    "paris": {
+      "value": 234.86,
+      "currency": "EUR",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-paris",
+      "scope": "city",
+      "building": {
+        "address": "Rue du Temple, 11, Paris",
+        "lat": 48.8581162,
+        "lng": 2.3529048,
+        "osm": "way/55760877"
+      }
+    },
+    "madrid": {
+      "value": 178.07,
+      "currency": "EUR",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-madrid",
+      "scope": "city",
+      "building": {
+        "address": "Calle del Correo, 2, Madrid",
+        "lat": 40.4163845,
+        "lng": -3.7044157,
+        "osm": "way/868474886"
+      }
+    },
+    "rome": {
+      "value": 208.28,
+      "currency": "EUR",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-rome",
+      "scope": "city",
+      "building": {
+        "address": "Via del Viminale, 5",
+        "lat": 41.9010803,
+        "lng": 12.4968844,
+        "osm": "way/131564233"
+      }
+    },
+    "zurich": {
+      "value": 240.18,
+      "currency": "CHF",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-zurich",
+      "scope": "city",
+      "building": {
+        "address": "Bahnhofplatz, 5, Zürich",
+        "lat": 47.3766785,
+        "lng": 8.5403063,
+        "osm": "way/291957918"
+      }
+    },
+    "sao_paulo": {
+      "value": 495.6,
+      "currency": "BRL",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-sao_paulo",
+      "scope": "city",
+      "building": {
+        "address": "Avenida Brigadeiro Luís Antônio, 339, São Paulo",
+        "lat": -23.5535487,
+        "lng": -46.6379211,
+        "osm": "way/1086604976"
+      }
+    },
+    "rio_de_janeiro": {
+      "value": 749.57,
+      "currency": "BRL",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-rio_de_janeiro",
+      "scope": "city",
+      "building": {
+        "address": "Rua Senador Dantas, 80, Rio de Janeiro",
+        "lat": -22.9095193,
+        "lng": -43.1776666,
+        "osm": "way/1157896201"
+      }
+    },
+    "beijing": {
+      "value": 406.54,
+      "currency": "CNY",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-beijing",
+      "scope": "city",
+      "building": {
+        "address": "New World Taihua Serviced Apartment, 崇文门外大街 No. 5, 北京",
+        "lat": 39.89518141111111,
+        "lng": 116.41119610555555,
+        "osm": "way/478339767"
+      }
+    },
+    "shanghai": {
+      "value": 415.59,
+      "currency": "CNY",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-shanghai",
+      "scope": "city",
+      "building": {
+        "address": "淮海中路, 2-8",
+        "lat": 31.2278917,
+        "lng": 121.4752091,
+        "osm": "way/436817402"
+      }
+    },
+    "tokyo": {
+      "value": 25878.47,
+      "currency": "JPY",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-tokyo",
+      "scope": "city",
+      "building": {
+        "address": "2, 杉並区",
+        "lat": 35.673946,
+        "lng": 139.6500689,
+        "osm": "way/500640505"
+      }
+    },
+    "seoul": {
+      "value": 272935.19,
+      "currency": "KRW",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-seoul",
+      "scope": "city",
+      "building": {
+        "address": "새문안로3길, 12, 서울특별시",
+        "lat": 37.5712641,
+        "lng": 126.9728963,
+        "osm": "way/196070805"
+      }
+    },
+    "delhi": {
+      "value": 3753.42,
+      "currency": "INR",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-delhi",
+      "scope": "city",
+      "building": {
+        "address": "Ganga, Дели",
+        "lat": 28.6233767,
+        "lng": 77.2045355,
+        "osm": "way/1354558638"
+      }
+    },
+    "mumbai": {
+      "value": 6746.51,
+      "currency": "INR",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-mumbai",
+      "scope": "city",
+      "building": {
+        "address": "Sainath Co-Op Soc Building",
+        "lat": 19.0752489,
+        "lng": 72.8802712,
+        "osm": "way/353181418"
+      }
+    },
+    "istanbul": {
+      "value": 4612.72,
+      "currency": "TRY",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-istanbul",
+      "scope": "city",
+      "building": {
+        "address": "yerebatan Caddesi, 2",
+        "lat": 41.0085653,
+        "lng": 28.9777258,
+        "osm": "way/265002616"
+      }
+    },
+    "jakarta": {
+      "value": 1739542.39,
+      "currency": "IDR",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-jakarta",
+      "scope": "city",
+      "building": {
+        "address": "Jl. Menteng Atas, No.2, RT.5/RW.1, Menteng Atas, Setiabudi, South Jakarta",
+        "lat": -6.2139195,
+        "lng": 106.8376244,
+        "osm": "way/176733020"
+      }
+    },
+    "dubai": {
+      "value": 850.34,
+      "currency": "AED",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-dubai",
+      "scope": "city",
+      "building": {
+        "address": "DAMAC Heights, Marina Walk, Dubai Marina",
+        "lat": 25.0873871,
+        "lng": 55.1455552,
+        "osm": "way/574137549"
+      }
+    },
+    "riyadh": {
+      "value": 404.01,
+      "currency": "SAR",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-riyadh",
+      "scope": "city",
+      "building": {
+        "address": "عبدالله بن زمعة, الرياض",
+        "lat": 24.7119483,
+        "lng": 46.6773324,
+        "osm": "way/1301246346"
+      }
+    },
+    "sydney": {
+      "value": 418.57,
+      "currency": "AUD",
+      "areaM2": 85,
+      "sourceId": "numbeo-city-sydney",
+      "scope": "city",
+      "building": {
+        "address": "Phillip Street, 148-160",
+        "lat": -33.8690129,
+        "lng": 151.2107831,
+        "osm": "way/538119421"
       }
     }
   },
@@ -301,6 +788,34 @@
       "sourceId": "multigo-kaliningrad",
       "scope": "station",
       "osm": "way/103842737"
+    },
+    {
+      "id": "france-paris-foch",
+      "cityId": "paris",
+      "name": "Station-service №75016026 — Avenue Foch",
+      "address": "г. Париж, 4 Avenue Foch",
+      "lat": 48.87366,
+      "lng": 2.292015,
+      "subtype": "ai95",
+      "value": 2.229,
+      "currency": "EUR",
+      "sourceId": "france-prix-carburants-20261225",
+      "scope": "station",
+      "osm": null
+    },
+    {
+      "id": "italy-rome-q8-tiburtino",
+      "cityId": "rome",
+      "name": "Q8 — Tiburtino Sud",
+      "address": "г. Рим, A24 Penetrazione Urbana, km 5+600, est",
+      "lat": 41.90076860904291,
+      "lng": 12.549513578414912,
+      "subtype": "ai95",
+      "value": 1.879,
+      "currency": "EUR",
+      "sourceId": "italy-mimit-20261225",
+      "scope": "station",
+      "osm": null
     }
   ]
 }

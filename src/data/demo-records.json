@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T16:09:01.969Z",
+  "generatedAt": "2026-12-26T16:36:09.607Z",
   "records": [
     {
       "id": "g_989884bf995a6ddceb87e7fc",
@@ -33,37 +33,6 @@
       "quantity": 85
     },
     {
-      "id": "g_1888bdbbfc7e0b6e4c43e68f",
-      "cityId": "saint_petersburg",
-      "address": "Садовая улица, 13-15/50, Санкт-Петербург",
-      "category": "utilities",
-      "subtype": "utilities_total",
-      "unit": "m2",
-      "lat": 59.934813,
-      "lng": 30.334863,
-      "demo": true,
-      "kind": "market",
-      "source": {
-        "name": "Numbeo",
-        "url": "https://www.numbeo.com/cost-of-living/prices_by_city.jsp?displayCurrency=USD&itemId=30",
-        "date": "2026-12-26",
-        "scope": "city"
-      },
-      "confirmations": 1,
-      "threshold": 1,
-      "restricted": false,
-      "needed": 0,
-      "latestDate": "2026-12-26",
-      "earliestDate": "2026-12-26",
-      "price": 150.08,
-      "range": [
-        150.08,
-        150.08
-      ],
-      "amount": 12756.8,
-      "quantity": 85
-    },
-    {
       "id": "g_04d731ec84287a4c8e3fd9ac",
       "cityId": "voronezh",
       "address": "площадь Ленина, 3, Воронеж",
@@ -92,6 +61,37 @@
         103.24
       ],
       "amount": 8775.4,
+      "quantity": 85
+    },
+    {
+      "id": "g_1888bdbbfc7e0b6e4c43e68f",
+      "cityId": "saint_petersburg",
+      "address": "Садовая улица, 13-15/50, Санкт-Петербург",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 59.934813,
+      "lng": 30.334863,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/prices_by_city.jsp?displayCurrency=USD&itemId=30",
+        "date": "2026-12-26",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-26",
+      "earliestDate": "2026-12-26",
+      "price": 150.08,
+      "range": [
+        150.08,
+        150.08
+      ],
+      "amount": 12756.8,
       "quantity": 85
     },
     {
@@ -309,6 +309,68 @@
         116.92
       ],
       "amount": 9938.2,
+      "quantity": 85
+    },
+    {
+      "id": "g_500a90cc3649f2975f418667",
+      "cityId": "new_york",
+      "address": "Beekman Street, 1, New York",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 40.711449,
+      "lng": -74.007038,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/New-York",
+        "date": "2026-12-26",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-26",
+      "earliestDate": "2026-12-26",
+      "price": 229.97,
+      "range": [
+        229.97,
+        229.97
+      ],
+      "amount": 19547.45,
+      "quantity": 85
+    },
+    {
+      "id": "g_e4c8fa9d07bbe28f641620ee",
+      "cityId": "tokyo",
+      "address": "2, 杉並区",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 35.673946,
+      "lng": 139.650069,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Tokyo",
+        "date": "2026-12-26",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-26",
+      "earliestDate": "2026-12-26",
+      "price": 154.02,
+      "range": [
+        154.02,
+        154.02
+      ],
+      "amount": 13091.7,
       "quantity": 85
     },
     {
@@ -558,6 +620,781 @@
       ],
       "amount": 79.9,
       "quantity": 1
+    },
+    {
+      "id": "g_e36de483885cf4bb2bb38210",
+      "cityId": "toronto",
+      "address": "Elizabeth Street, 111, Toronto",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 43.65504,
+      "lng": -79.384609,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Toronto",
+        "date": "2026-12-25",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-25",
+      "earliestDate": "2026-12-25",
+      "price": 110.93,
+      "range": [
+        110.93,
+        110.93
+      ],
+      "amount": 9429.05,
+      "quantity": 85
+    },
+    {
+      "id": "g_9a24418b32e01b75ed53441f",
+      "cityId": "rome",
+      "address": "Via del Viminale, 5",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 41.90108,
+      "lng": 12.496884,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Rome",
+        "date": "2026-12-25",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-25",
+      "earliestDate": "2026-12-25",
+      "price": 214.64,
+      "range": [
+        214.64,
+        214.64
+      ],
+      "amount": 18244.4,
+      "quantity": 85
+    },
+    {
+      "id": "g_9dae12c7e48f926fe6764777",
+      "cityId": "delhi",
+      "address": "Ganga, Дели",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 28.623377,
+      "lng": 77.204536,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Delhi",
+        "date": "2026-12-25",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-25",
+      "earliestDate": "2026-12-25",
+      "price": 38.96,
+      "range": [
+        38.96,
+        38.96
+      ],
+      "amount": 3311.6,
+      "quantity": 85
+    },
+    {
+      "id": "g_1129ce179c01610b925f0dd3",
+      "cityId": "dubai",
+      "address": "DAMAC Heights, Marina Walk, Dubai Marina",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 25.087387,
+      "lng": 55.145555,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Dubai",
+        "date": "2026-12-25",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-25",
+      "earliestDate": "2026-12-25",
+      "price": 223.11,
+      "range": [
+        223.11,
+        223.11
+      ],
+      "amount": 18964.35,
+      "quantity": 85
+    },
+    {
+      "id": "g_11926b45791fdab39c85d511",
+      "cityId": "paris",
+      "address": "Station-service №75016026 — Avenue Foch, г. Париж, 4 Avenue Foch",
+      "category": "fuel",
+      "subtype": "ai95",
+      "unit": "l",
+      "lat": 48.87366,
+      "lng": 2.292015,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Prix Carburants (France)",
+        "url": "https://donnees.roulez-eco.fr/opendata/jour",
+        "date": "2026-12-25",
+        "scope": "station"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-25",
+      "earliestDate": "2026-12-25",
+      "price": 195.25,
+      "range": [
+        195.25,
+        195.25
+      ],
+      "amount": 195.25,
+      "quantity": 1
+    },
+    {
+      "id": "g_aa6200b42a31e2a535e01131",
+      "cityId": "rome",
+      "address": "Q8 — Tiburtino Sud, г. Рим, A24 Penetrazione Urbana, km 5+600, est",
+      "category": "fuel",
+      "subtype": "ai95",
+      "unit": "l",
+      "lat": 41.900769,
+      "lng": 12.549514,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "MIMIT — Osservaprezzi Carburanti",
+        "url": "https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti",
+        "date": "2026-12-25",
+        "scope": "station"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-25",
+      "earliestDate": "2026-12-25",
+      "price": 164.59,
+      "range": [
+        164.59,
+        164.59
+      ],
+      "amount": 164.59,
+      "quantity": 1
+    },
+    {
+      "id": "g_e93892d790d4eb9c0d00315c",
+      "cityId": "chicago",
+      "address": "South Dearborn Street, 407, Chicago",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 41.876616,
+      "lng": -87.628995,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Chicago",
+        "date": "2026-12-24",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-24",
+      "earliestDate": "2026-12-24",
+      "price": 199.69,
+      "range": [
+        199.69,
+        199.69
+      ],
+      "amount": 16973.65,
+      "quantity": 85
+    },
+    {
+      "id": "g_eee8b7866a4088384231cb42",
+      "cityId": "vancouver",
+      "address": "Howe Street, 828, Vancouver",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 49.281556,
+      "lng": -123.120946,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Vancouver",
+        "date": "2026-12-24",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-24",
+      "earliestDate": "2026-12-24",
+      "price": 90.25,
+      "range": [
+        90.25,
+        90.25
+      ],
+      "amount": 7671.25,
+      "quantity": 85
+    },
+    {
+      "id": "g_5c839ee24aef8ccaa25a5cd8",
+      "cityId": "berlin",
+      "address": "Spandauer Straße, 2, Berlin",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 52.521088,
+      "lng": 13.404041,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Berlin",
+        "date": "2026-12-24",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-24",
+      "earliestDate": "2026-12-24",
+      "price": 344.47,
+      "range": [
+        344.47,
+        344.47
+      ],
+      "amount": 29279.95,
+      "quantity": 85
+    },
+    {
+      "id": "g_ec0d4ae389b8dea41c618ebb",
+      "cityId": "zurich",
+      "address": "Bahnhofplatz, 5, Zürich",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 47.376679,
+      "lng": 8.540306,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Zurich",
+        "date": "2026-12-24",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-24",
+      "earliestDate": "2026-12-24",
+      "price": 267.46,
+      "range": [
+        267.46,
+        267.46
+      ],
+      "amount": 22734.1,
+      "quantity": 85
+    },
+    {
+      "id": "g_f6c69d68e9a701b47328d971",
+      "cityId": "beijing",
+      "address": "New World Taihua Serviced Apartment, 崇文门外大街 No. 5, 北京",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 39.895181,
+      "lng": 116.411196,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Beijing",
+        "date": "2026-12-24",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-24",
+      "earliestDate": "2026-12-24",
+      "price": 58.52,
+      "range": [
+        58.52,
+        58.52
+      ],
+      "amount": 4974.2,
+      "quantity": 85
+    },
+    {
+      "id": "g_c1269651b6c1d98206aee44c",
+      "cityId": "mumbai",
+      "address": "Sainath Co-Op Soc Building",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 19.075249,
+      "lng": 72.880271,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Mumbai",
+        "date": "2026-12-24",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-24",
+      "earliestDate": "2026-12-24",
+      "price": 70.03,
+      "range": [
+        70.03,
+        70.03
+      ],
+      "amount": 5952.55,
+      "quantity": 85
+    },
+    {
+      "id": "g_5ab4b6988ff5d27455d3f14e",
+      "cityId": "munich",
+      "address": "Tal, 41, München",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 48.135634,
+      "lng": 11.581597,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Munich",
+        "date": "2026-12-23",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-23",
+      "earliestDate": "2026-12-23",
+      "price": 319.54,
+      "range": [
+        319.54,
+        319.54
+      ],
+      "amount": 27160.9,
+      "quantity": 85
+    },
+    {
+      "id": "g_f9aafdb8c771194f12248436",
+      "cityId": "paris",
+      "address": "Rue du Temple, 11, Paris",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 48.858116,
+      "lng": 2.352905,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Paris",
+        "date": "2026-12-23",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-23",
+      "earliestDate": "2026-12-23",
+      "price": 242.03,
+      "range": [
+        242.03,
+        242.03
+      ],
+      "amount": 20572.55,
+      "quantity": 85
+    },
+    {
+      "id": "g_a60fe16ad742fbc70f34767b",
+      "cityId": "riyadh",
+      "address": "عبدالله بن زمعة, الرياض",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 24.711948,
+      "lng": 46.677332,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Riyadh",
+        "date": "2026-12-23",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-23",
+      "earliestDate": "2026-12-23",
+      "price": 103.81,
+      "range": [
+        103.81,
+        103.81
+      ],
+      "amount": 8823.85,
+      "quantity": 85
+    },
+    {
+      "id": "g_850df9e36d1356b27bfbf6e6",
+      "cityId": "madrid",
+      "address": "Calle del Correo, 2, Madrid",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 40.416385,
+      "lng": -3.704416,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Madrid",
+        "date": "2026-12-22",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-22",
+      "earliestDate": "2026-12-22",
+      "price": 183.51,
+      "range": [
+        183.51,
+        183.51
+      ],
+      "amount": 15598.35,
+      "quantity": 85
+    },
+    {
+      "id": "g_4c2ce662aedeaa7c7eeaca9b",
+      "cityId": "sao_paulo",
+      "address": "Avenida Brigadeiro Luís Antônio, 339, São Paulo",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": -23.553549,
+      "lng": -46.637921,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Sao-Paulo",
+        "date": "2026-12-22",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-22",
+      "earliestDate": "2026-12-22",
+      "price": 84.11,
+      "range": [
+        84.11,
+        84.11
+      ],
+      "amount": 7149.35,
+      "quantity": 85
+    },
+    {
+      "id": "g_4e8624cbe05e727a514dd3f3",
+      "cityId": "istanbul",
+      "address": "yerebatan Caddesi, 2",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 41.008565,
+      "lng": 28.977726,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Istanbul",
+        "date": "2026-12-22",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-22",
+      "earliestDate": "2026-12-22",
+      "price": 86.37,
+      "range": [
+        86.37,
+        86.37
+      ],
+      "amount": 7341.45,
+      "quantity": 85
+    },
+    {
+      "id": "g_b8c5830c78c0c302ba343142",
+      "cityId": "sydney",
+      "address": "Phillip Street, 148-160",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": -33.869013,
+      "lng": 151.210783,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Sydney",
+        "date": "2026-12-22",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-22",
+      "earliestDate": "2026-12-22",
+      "price": 262.93,
+      "range": [
+        262.93,
+        262.93
+      ],
+      "amount": 22349.05,
+      "quantity": 85
+    },
+    {
+      "id": "g_68879829a3cbf0ddcb5aeb60",
+      "cityId": "london",
+      "address": "Pall Mall East, London",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 51.507857,
+      "lng": -0.129941,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/London",
+        "date": "2026-12-18",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-18",
+      "earliestDate": "2026-12-18",
+      "price": 346.84,
+      "range": [
+        346.84,
+        346.84
+      ],
+      "amount": 29481.4,
+      "quantity": 85
+    },
+    {
+      "id": "g_b4dad784ef94c423b26a3551",
+      "cityId": "seoul",
+      "address": "새문안로3길, 12, 서울특별시",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 37.571264,
+      "lng": 126.972896,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Seoul",
+        "date": "2026-12-16",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-16",
+      "earliestDate": "2026-12-16",
+      "price": 196.53,
+      "range": [
+        196.53,
+        196.53
+      ],
+      "amount": 16705.05,
+      "quantity": 85
+    },
+    {
+      "id": "g_38ddb69c8ac8bf42117a976f",
+      "cityId": "los_angeles",
+      "address": "W. 2nd Street, 108",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 34.050998,
+      "lng": -118.245036,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Los-Angeles",
+        "date": "2026-12-15",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-15",
+      "earliestDate": "2026-12-15",
+      "price": 248.79,
+      "range": [
+        248.79,
+        248.79
+      ],
+      "amount": 21147.15,
+      "quantity": 85
+    },
+    {
+      "id": "g_132d27ceddaea1228a6ece8e",
+      "cityId": "jakarta",
+      "address": "Jl. Menteng Atas, No.2, RT.5/RW.1, Menteng Atas, Setiabudi, South Jakarta",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": -6.213919,
+      "lng": 106.837624,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Jakarta",
+        "date": "2026-12-15",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-15",
+      "earliestDate": "2026-12-15",
+      "price": 90.91,
+      "range": [
+        90.91,
+        90.91
+      ],
+      "amount": 7727.35,
+      "quantity": 85
+    },
+    {
+      "id": "g_d03f87dc5737dfce6691b5e6",
+      "cityId": "rio_de_janeiro",
+      "address": "Rua Senador Dantas, 80, Rio de Janeiro",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": -22.909519,
+      "lng": -43.177667,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Rio-De-Janeiro",
+        "date": "2026-12-14",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-14",
+      "earliestDate": "2026-12-14",
+      "price": 127.21,
+      "range": [
+        127.21,
+        127.21
+      ],
+      "amount": 10812.85,
+      "quantity": 85
+    },
+    {
+      "id": "g_8449a85a957ee732d948cb68",
+      "cityId": "shanghai",
+      "address": "淮海中路, 2-8",
+      "category": "utilities",
+      "subtype": "utilities_total",
+      "unit": "m2",
+      "lat": 31.227892,
+      "lng": 121.475209,
+      "demo": true,
+      "kind": "market",
+      "source": {
+        "name": "Numbeo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Shanghai",
+        "date": "2026-12-14",
+        "scope": "city"
+      },
+      "confirmations": 1,
+      "threshold": 1,
+      "restricted": false,
+      "needed": 0,
+      "latestDate": "2026-12-14",
+      "earliestDate": "2026-12-14",
+      "price": 59.83,
+      "range": [
+        59.83,
+        59.83
+      ],
+      "amount": 5085.55,
+      "quantity": 85
     }
   ]
 }

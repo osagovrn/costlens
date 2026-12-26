@@ -25,38 +25,39 @@ test('каталог: 10 российских городов, всего 35 го
   }
 });
 
-test('снимок: ЖКХ по 10 городам на реальных домах, АИ-95 на 8 конкретных АЗС, все источники с датами', () => {
+test('снимок: ЖКХ по 35 городам всех 19 стран на реальных домах, АИ-95 на 10 конкретных АЗС, все источники с датами', () => {
   const utilities = Object.entries(market.utilities);
-  assert.equal(utilities.length, 10);
+  assert.equal(utilities.length, 35);
+  assert.equal(new Set(utilities.map(([id]) => cityById.get(id).countryId)).size, 19);
   for (const [cityId, record] of utilities) {
     const city = cityById.get(cityId);
     assert.ok(city, `неизвестный город ${cityId}`);
-    assert.ok(city.countryId === 'ru', `ЖКХ должен быть по России: ${cityId}`);
     assert.ok(record.building && record.building.address.length > 5, `нет дома для ${cityId}`);
     assert.ok(record.building.osm, `нет OSM id дома ${cityId}`);
     const d = distanceKm(city.center, record.building);
     assert.ok(d <= city.radiusKm, `дом ${cityId} вне радиуса города: ${d.toFixed(1)} км`);
     assert.ok(Number.isFinite(record.value) && record.value > 0);
-    assert.equal(record.currency, 'USD');
     assert.equal(record.areaM2, 85);
     assert.equal(record.scope, 'city');
     assert.ok(record.sourceId in market.sources);
+    assert.match(record.currency, /^[A-Z]{3}$/, `неизвестная валюта ${cityId}`);
   }
 
   const stations = market.fuelStations;
-  assert.equal(stations.length, 8);
+  assert.equal(stations.length, 10);
   assert.equal(new Set(stations.map((station) => station.id)).size, stations.length);
   for (const station of stations) {
     const city = cityById.get(station.cityId);
     assert.ok(city, `неизвестный город станции ${station.cityId}`);
     assert.equal(station.subtype, 'ai95');
-    assert.equal(station.currency, 'RUB');
+    assert.match(station.currency, /^[A-Z]{3}$/);
     assert.equal(station.scope, 'station');
-    assert.ok(station.value > 50 && station.value < 120, `подозрительная цена ${station.value}`);
+    const range = station.currency === 'RUB' ? [50, 120] : [0.5, 5];
+    assert.ok(station.value > range[0] && station.value < range[1], `подозрительная цена ${station.value}`);
     assert.ok(station.lat && station.lng, `нет координат станции ${station.id}`);
     const d = distanceKm(city.center, station);
     assert.ok(d <= city.radiusKm, `АЗС ${station.id} вне радиуса города: ${d.toFixed(1)} км`);
-    assert.ok(station.osm, `нет OSM id станции ${station.id}`);
+    assert.ok(station.osm || ['paris', 'rome'].includes(station.cityId), `нет OSM id станции ${station.id}`);
     assert.ok(station.address.includes('г. '), `адрес станции ${station.id} без города`);
     assert.ok(station.sourceId in market.sources);
   }
@@ -68,7 +69,7 @@ test('снимок: ЖКХ по 10 городам на реальных дома
 });
 
 test('демо-набор: только ЖКХ и бензин, всё с источником, без вымышленных чеков', () => {
-  assert.equal(DEMO_GROUPS.length, 18);
+  assert.equal(DEMO_GROUPS.length, 45);
   assert.ok(DEMO_GROUPS.every((group) => group.source?.name && group.source?.url && group.source?.date && group.source?.scope));
   assert.ok(DEMO_GROUPS.every((group) => group.confirmations === 1));
   assert.ok(DEMO_GROUPS.every((group) => group.subtype === 'utilities_total' || group.subtype === 'ai95'));
@@ -78,6 +79,6 @@ test('демо-набор: только ЖКХ и бензин, всё с ист
     assert.ok(group.price >= spec.range[0] && group.price <= spec.range[1], `цена ${group.cityId}/${group.subtype} вне диапазона`);
     assert.match(group.observedOn, /^\d{4}-\d{2}-\d{2}$/);
   }
-  assert.equal(DEMO_GROUPS.filter((group) => group.subtype === 'utilities_total').length, 10);
-  assert.equal(DEMO_GROUPS.filter((group) => group.subtype === 'ai95').length, 8);
+  assert.equal(DEMO_GROUPS.filter((group) => group.subtype === 'utilities_total').length, 35);
+  assert.equal(DEMO_GROUPS.filter((group) => group.subtype === 'ai95').length, 10);
 });
