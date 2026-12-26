@@ -104,13 +104,13 @@ export function CompareSection({ records, cityId, query, category, onShowRecord 
           <span className="compare-count">{t('compare.count', { n: rows.length })}</span>
         </div>
 
-        <div className="compare-table" role="table" aria-label={t('compare.title')}>
-          <div className="compare-row compare-head" role="row">
-            <span role="columnheader">{t('compare.place')}</span>
-            <span role="columnheader">{t('compare.price')}</span>
-            <span role="columnheader">{t('compare.range')}</span>
-            <span role="columnheader">{t('compare.based')}</span>
-            <span role="columnheader">{t('compare.updated')}</span>
+        <div className="compare-table" role="group" aria-label={t('compare.title')}>
+          <div className="compare-row compare-head" aria-hidden="true">
+            <span>{t('compare.place')}</span>
+            <span>{t('compare.price')}</span>
+            <span>{t('compare.range')}</span>
+            <span>{t('compare.based')}</span>
+            <span>{t('compare.updated')}</span>
           </div>
           {rows.length === 0 && <div className="compare-empty">{t('compare.empty')}</div>}
           {rows.map((record) => {
@@ -128,19 +128,18 @@ export function CompareSection({ records, cityId, query, category, onShowRecord 
               <button
                 type="button"
                 className={`compare-row compare-data${record.restricted ? ' is-restricted' : ''}`}
-                role="row"
                 key={record.id}
                 onClick={() => onShowRecord(record)}
                 aria-label={`${t(`sub.${record.subtype}`)}, ${record.address}`}
               >
-                <span className="cmp-place" role="cell">
+                <span className="cmp-place">
                   <strong>{record.address}</strong>
                   <small>
                     {t(`sub.${record.subtype}`)}
                     <i className={`row-badge row-badge--${record.kind}`}>{badge}</i>
                   </small>
                 </span>
-                <span className="cmp-price" role="cell">
+                <span className="cmp-price">
                   <strong>
                     {record.restricted || record.price == null
                       ? t('compare.insufficient')
@@ -151,15 +150,15 @@ export function CompareSection({ records, cityId, query, category, onShowRecord 
                     <ArrowUpRight size={14} aria-hidden="true" />
                   </span>
                 </span>
-                <span className="cmp-range" role="cell">
+                <span className="cmp-range">
                   <small>{t('compare.range')}</small>
                   <span>{range}</span>
                 </span>
-                <span className="cmp-based" role="cell">
+                <span className="cmp-based">
                   <small>{t('compare.based')}</small>
                   <strong>{record.confirmations}</strong>
                 </span>
-                <span className="cmp-date" role="cell">
+                <span className="cmp-date">
                   <small>{t('compare.updated')}</small>
                   <span>{formatDate(record.latestDate)}</span>
                 </span>
