@@ -360,7 +360,7 @@ test('сумма квитанций скрыта, пока записей мен
   const h = await start(t);
   const r = await h.postJson(
     '/api/records',
-    { ...validUtilities, address: 'улица Скрытая, 5', amount: 7000, quantity: 50 },
+    { ...validUtilities, address: 'улица Скрытая, 5', amount: 7000, quantity: 50, areaM2: 50, rooms: 2, residents: 3 },
     'contributor-g001',
   );
   assert.equal(r.response.status, 201);
@@ -372,6 +372,9 @@ test('сумма квитанций скрыта, пока записей мен
   assert.equal(total.restricted, true);
   assert.equal(total.amount, null);
   assert.equal(total.receiptSum, null);
+  assert.equal(total.areaM2, null);
+  assert.equal(total.rooms, null);
+  assert.equal(total.residents, null);
   assert.equal(total.receiptCount, 1);
   assert.equal(total.needed, 2);
 });

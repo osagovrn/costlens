@@ -86,4 +86,13 @@ describe('анализ квитанций ЖКХ', () => {
     expect(a.key).toBe(houseKey(records[0]));
     expect(a.receipts).toBeGreaterThan(0);
   });
+
+  it('скрывает квази-идентификаторы дома до трёх независимых авторов', () => {
+    const single = records.map((record) => ({ ...record, confirmations: 1 }));
+    const a = buildHouseAnalysis(single, 'voronezh', houseKey(records[0]))!;
+    expect(a.authors).toBe(1);
+    expect(a.areaM2).toBeNull();
+    expect(a.rooms).toBeNull();
+    expect(a.residents).toBeNull();
+  });
 });

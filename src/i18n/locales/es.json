@@ -415,5 +415,11 @@
   "analysis.residents": "Residentes",
   "review.residents": "Número de residentes (opcional)",
   "review.residentsPlaceholder": "p. ej. 3",
-  "review.error.residents": "Indica el número de residentes: entero de 1 a 20."
+  "review.error.residents": "Indica el número de residentes: entero de 1 a 20.",
+  "analysis.metaHidden": "La superficie, las habitaciones y el número de residentes se ocultan hasta que tres vecinos independientes confirmen la casa: estos datos pueden identificar un piso.",
+  "analysis.guideTitle": "Cómo comparar con su recibo",
+  "analysis.guide1": "Compare la línea «Devengado» del mismo mes y tarifa, no «A pagar»: esta puede incluir deuda, adelanto, recargos y ajustes.",
+  "analysis.guide2": "Agua, luz, gas, alcantarillado: volumen × tarifa = importe. En la web son medianas del edificio; su volumen puede diferir por contador o norma.",
+  "analysis.guide3": "La calefacción depende del cálculo: contador de Gcal, norma o 1/12. Compare el precio por Gcal o por m². Para superficies y personas distintas, mire también el precio por m² y por persona.",
+  "analysis.guide4": "No introduzca nombres, número de piso, cuenta, números o lecturas de contadores, datos bancarios, códigos QR ni recargos: no son necesarios. En el análisis solo se usan dirección del edificio, superficie, habitaciones, residentes, servicios, volumen, tarifa, importe y fecha."
 }

@@ -143,6 +143,9 @@ export function CompareSection({
                     <dd>{analysis.latestDate ? formatDate(analysis.latestDate) : '—'}</dd>
                   </div>
                 </dl>
+                {analysis.authors < 3 && (
+                  <p className="analysis-note analysis-meta-hint">{t('analysis.metaHidden')}</p>
+                )}
 
                 {analysis.total && analysis.totalReceiptSum != null && (
                   <div className="analysis-sum">
@@ -220,6 +223,15 @@ export function CompareSection({
                   <p>{t('analysis.incomplete')}</p>
                   <p>{t('analysis.cohabitants')}</p>
                 </div>
+                <details className="analysis-guide">
+                  <summary>{t('analysis.guideTitle')}</summary>
+                  <ol>
+                    <li>{t('analysis.guide1')}</li>
+                    <li>{t('analysis.guide2')}</li>
+                    <li>{t('analysis.guide3')}</li>
+                    <li>{t('analysis.guide4')}</li>
+                  </ol>
+                </details>
                 {analysis.total && (
                   <button
                     type="button"

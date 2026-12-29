@@ -415,5 +415,11 @@
   "analysis.residents": "Bewohner",
   "review.residents": "Anzahl der Bewohner (optional)",
   "review.residentsPlaceholder": "z. B. 3",
-  "review.error.residents": "Geben Sie die Anzahl der Bewohner an: ganze Zahl von 1 bis 20."
+  "review.error.residents": "Geben Sie die Anzahl der Bewohner an: ganze Zahl von 1 bis 20.",
+  "analysis.metaHidden": "Fläche, Zimmer und Bewohnerzahl werden erst gezeigt, wenn drei unabhängige Hausbewohner bestätigt haben: damit ließe sich sonst eine Wohnung erkennen.",
+  "analysis.guideTitle": "So vergleichen Sie mit Ihrer Abrechnung",
+  "analysis.guide1": "Vergleichen Sie die Zeile „Berechnet“ für denselben Monat und Tarif, nicht „Zu zahlen“: Dort können Schulden, Vorauszahlung, Mahngebühren und Neuberechnungen stecken.",
+  "analysis.guide2": "Wasser, Strom, Gas, Abwasser: Menge × Tarif = Betrag. Auf der Website stehen Medianwerte fürs Haus; Ihre Menge kann wegen Zähler oder Norm abweichen.",
+  "analysis.guide3": "Die Heizung hängt von der Berechnung ab: Gcal-Zähler, Norm oder 1/12. Vergleichen Sie den Preis pro Gcal oder pro m². Bei unterschiedlicher Fläche und Personenzahl beachten Sie auch den Preis pro m² und pro Person.",
+  "analysis.guide4": "Geben Sie keine Namen, Wohnungsnummern, Kontonummern, Zählerstände oder Zählernummern, Bankdaten, QR-Codes oder Mahngebühren ein — für den Vergleich sind sie nicht nötig. In die Analyse kommen nur Hausadresse, Fläche, Zimmer, Bewohnerzahl, Leistungen, Menge, Tarif, Betrag und Datum."
 }

@@ -124,6 +124,10 @@ export function buildHouseAnalysis(
     .filter((value): value is number => typeof value === 'number' && Number.isFinite(value));
   const areaMedian = median(areas);
   const roomsMedian = median(roomValues);
+  const authors = receiptRecords.reduce((max, record) => Math.max(max, record.confirmations), 0);
+  // Площадь, комнаты и число проживающих — квази-идентификаторы. Как и суммы,
+  // показываем их только после трёх независимых подтверждений.
+  const enoughAuthors = authors >= 3;
   return {
     key: selected.key,
     address: receiptRecords[0]?.address ?? sourceRecord?.address ?? selected.address,
@@ -132,11 +136,11 @@ export function buildHouseAnalysis(
     sourceRecord,
     total,
     lines,
-    areaM2: areaMedian == null ? null : Math.round(areaMedian * 10) / 10,
-    rooms: roomsMedian == null ? null : Math.round(roomsMedian),
-    residents: residentValues.length ? Math.round(median(residentValues) ?? 0) : null,
+    areaM2: enoughAuthors && areaMedian != null ? Math.round(areaMedian * 10) / 10 : null,
+    rooms: enoughAuthors && roomsMedian != null ? Math.round(roomsMedian) : null,
+    residents: enoughAuthors && residentValues.length ? Math.round(median(residentValues) ?? 0) : null,
     receipts: receiptRecords.reduce((sum, record) => sum + receiptCount(record), 0),
-    authors: receiptRecords.reduce((max, record) => Math.max(max, record.confirmations), 0),
+    authors,
     latestDate: receiptRecords.reduce<string | null>(
       (latest, record) => (!latest || record.latestDate > latest ? record.latestDate : latest),
       null,

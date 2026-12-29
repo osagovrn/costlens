@@ -415,5 +415,11 @@
   "analysis.residents": "Habitants",
   "review.residents": "Nombre d’habitants (facultatif)",
   "review.residentsPlaceholder": "ex. 3",
-  "review.error.residents": "Indiquez le nombre d’habitants : entier de 1 à 20."
+  "review.error.residents": "Indiquez le nombre d’habitants : entier de 1 à 20.",
+  "analysis.metaHidden": "La surface, les pièces et le nombre d’habitants sont masqués jusqu’à ce que trois habitants indépendants confirment l’immeuble : ces éléments peuvent identifier un logement.",
+  "analysis.guideTitle": "Comment comparer avec votre facture",
+  "analysis.guide1": "Comparez la ligne « Facturé » du même mois et du même tarif, pas « À payer » : celle-ci peut inclure dette, avance, pénalités et régularisation.",
+  "analysis.guide2": "Eau, électricité, gaz, assainissement : volume × tarif = montant. Sur le site, ce sont des médianes pour l’immeuble ; votre volume peut différer selon le compteur ou la norme.",
+  "analysis.guide3": "Le chauffage dépend du mode de calcul : compteur Gcal, norme ou 1/12. Comparez le prix par Gcal ou par m². Pour des surfaces et des foyers différents, regardez aussi le prix par m² et par personne.",
+  "analysis.guide4": "N’indiquez pas de noms, numéros d’appartement, de compte, de compteur ou de relevés, de coordonnées bancaires, de QR ni de pénalités : ils ne sont pas nécessaires. Seuls l’adresse de l’immeuble, la surface, les pièces, le nombre d’habitants, les services, le volume, le tarif, le montant et la date sont utilisés."
 }

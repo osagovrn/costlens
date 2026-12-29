@@ -415,5 +415,11 @@
   "analysis.residents": "Residents",
   "review.residents": "Number of residents (optional)",
   "review.residentsPlaceholder": "e.g. 3",
-  "review.error.residents": "Enter the number of residents: a whole number from 1 to 20."
+  "review.error.residents": "Enter the number of residents: a whole number from 1 to 20.",
+  "analysis.metaHidden": "Area, rooms and number of residents are hidden until three independent neighbours confirm the house: these details can identify a flat.",
+  "analysis.guideTitle": "How to compare with your own bill",
+  "analysis.guide1": "Compare the “Accrued” line for the same month and tariff, not “Amount due”: the latter may include debt, advance, penalties and adjustments.",
+  "analysis.guide2": "Water, electricity, gas, wastewater: volume × tariff = amount. On the site these are medians for the house; your volume may differ because of a meter or a standard.",
+  "analysis.guide3": "Heating depends on the calculation method: a Gcal meter, a standard or 1/12. Compare the price per Gcal or per m². For different areas and household sizes also look at price per m² and per person.",
+  "analysis.guide4": "Do not enter names, flat numbers, account numbers, meter numbers or readings, bank details, QR codes or penalties — they are not needed for comparison. Only the building address, area, rooms, number of residents, services, volume, tariff, amount and date are used."
 }

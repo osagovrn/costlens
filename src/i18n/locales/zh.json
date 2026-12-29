@@ -415,5 +415,11 @@
   "analysis.residents": "居住人数",
   "review.residents": "居住人数（可选）",
   "review.residentsPlaceholder": "例如 3",
-  "review.error.residents": "请输入居住人数：1–20 的整数。"
+  "review.error.residents": "请输入居住人数：1–20 的整数。",
+  "analysis.metaHidden": "在三位独立住户确认楼栋之前，面积、房间数和居住人数会隐藏：这些信息可能让人猜出具体公寓。",
+  "analysis.guideTitle": "如何与自己的账单对比",
+  "analysis.guide1": "请对比同一个月、同一费率的“计费”栏，而不是“应付”栏：后者可能包含欠费、预付、滞纳金和重新计算。",
+  "analysis.guide2": "水、电、燃气、污水处理：用量 × 费率 = 金额。网站显示的是楼栋中位数；您的用量可能因表计或定额不同而不同。",
+  "analysis.guide3": "供暖取决于计算方式：Gcal 表计、定额或 1/12。请比较每 Gcal 或每平方米价格。面积和居住人数不同时，还要看每平方米和每人的价格。",
+  "analysis.guide4": "请不要填写姓名、房号、账户号码、表号或读数、银行信息、二维码和滞纳金——对比并不需要它们。分析只使用楼栋地址、面积、房间数、居住人数、服务、用量、费率、金额和日期。"
 }

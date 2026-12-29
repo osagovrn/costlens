@@ -223,6 +223,9 @@ function createRepository(db, options) {
         group.amount = null;
         group.quantity = null;
         group.receiptSum = null;
+        group.areaM2 = null;
+        group.rooms = null;
+        group.residents = null;
       } else {
         group.price = round(median(bucket.normalized), 2);
         group.range = [round(Math.min(...bucket.normalized), 2), round(Math.max(...bucket.normalized), 2)];

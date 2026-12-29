@@ -2266,3 +2266,35 @@ body {
     font-size: 10.5px;
   }
 }
+
+.analysis-guide {
+  margin-top: 11px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fbf4e6;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.analysis-guide summary {
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 650;
+}
+
+.analysis-guide ol {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.analysis-guide li + li {
+  margin-top: 4px;
+}
+
+.analysis-meta-hint {
+  margin: -4px 0 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
