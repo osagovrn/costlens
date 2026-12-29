@@ -31,6 +31,7 @@ export function CompareSection({
     [records, cityId, selectedHouseKey],
   );
   const areaNumber = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+  const quantityNumber = new Intl.NumberFormat(locale, { maximumFractionDigits: 3 });
   const restrictedLabel = (record: RecordItem) =>
     record.restricted || record.amount == null
       ? t('analysis.needMore', { n: record.needed || 1 })
@@ -126,8 +127,12 @@ export function CompareSection({
                         ? '—'
                         : analysis.rooms === 0
                           ? t('analysis.studio')
-                          : analysis.rooms}
+                      : analysis.rooms}
                     </dd>
+                  </div>
+                  <div>
+                    <dt>{t('analysis.residents')}</dt>
+                    <dd>{analysis.residents != null ? analysis.residents : '—'}</dd>
                   </div>
                   <div className="analysis-fact-wide">
                     <dt>{t('analysis.address')}</dt>
@@ -162,16 +167,32 @@ export function CompareSection({
                   {analysis.lines.length === 0 && (
                     <p className="analysis-muted">{t('analysis.noCharges')}</p>
                   )}
-                  {analysis.lines.map(({ subtype, record }) => (
-                    <div className="analysis-line" key={subtype}>
-                      <span>{t(`sub.${subtype}`)}</span>
-                      <span
-                        className={`analysis-line-value${record.restricted ? ' is-restricted' : ''}`}
-                      >
-                        {restrictedLabel(record)}
-                      </span>
-                    </div>
-                  ))}
+                  {analysis.lines.map(({ subtype, record }) => {
+                    const hasDetail =
+                      !record.restricted &&
+                      record.quantity != null &&
+                      record.price != null &&
+                      record.amount != null;
+                    return (
+                      <div className="analysis-line" key={subtype}>
+                        <div className="analysis-line-text">
+                          <span>{t(`sub.${subtype}`)}</span>
+                          {hasDetail && (
+                            <small className="analysis-line-detail">
+                              {quantityNumber.format(record.quantity ?? 0)}{' '}
+                              {t(`unit.${record.unit}`)} ×{' '}
+                              {formatUnitPrice(record.price ?? 0, record.unit)}
+                            </small>
+                          )}
+                        </div>
+                        <span
+                          className={`analysis-line-value${record.restricted ? ' is-restricted' : ''}`}
+                        >
+                          {restrictedLabel(record)}
+                        </span>
+                      </div>
+                    );
+                  })}
                   <div className="analysis-total">
                     <span>{t('analysis.total')}</span>
                     <strong>

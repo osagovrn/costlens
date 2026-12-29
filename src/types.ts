@@ -70,6 +70,7 @@ export interface RecordItem {
   quantity: number | null;
   areaM2?: number | null;
   rooms?: number | null;
+  residents?: number | null;
   receiptCount?: number;
   receiptSum?: number;
 }
@@ -104,6 +105,7 @@ export interface RecordInput {
   consent: true;
   areaM2?: number;
   rooms?: number;
+  residents?: number;
 }
 
 export interface GeocodeSuggestion {

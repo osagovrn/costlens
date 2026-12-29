@@ -411,5 +411,9 @@
   "analysis.totalSumNote": "Il s’agit de la somme de tous les totaux de reçus envoyés pour l’immeuble, pas d’une norme ni d’une moyenne : elle comprend différents logements et mois.",
   "analysis.missingTitle": "À compléter pour une analyse complète",
   "analysis.addPrompt": "Si votre facture comprend ces services, ajoutez-les en lignes séparées :",
-  "review.notes.combined": "Plusieurs services ont été trouvés dans le reçu — « total du mois » a été choisi. Vous pouvez ajouter le détail en lignes séparées (électricité, eau, gaz…) ou envoyer des reçus individuels."
+  "review.notes.combined": "Plusieurs services ont été trouvés dans le reçu — « total du mois » a été choisi. Vous pouvez ajouter le détail en lignes séparées (électricité, eau, gaz…) ou envoyer des reçus individuels.",
+  "analysis.residents": "Habitants",
+  "review.residents": "Nombre d’habitants (facultatif)",
+  "review.residentsPlaceholder": "ex. 3",
+  "review.error.residents": "Indiquez le nombre d’habitants : entier de 1 à 20."
 }

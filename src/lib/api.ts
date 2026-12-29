@@ -138,6 +138,7 @@ export async function submitRecord(input: RecordInput): Promise<{ recordId: stri
     quantity: input.quantity,
     areaM2: input.areaM2,
     rooms: input.rooms,
+    residents: input.residents,
     date: input.date,
     consent: true,
   };

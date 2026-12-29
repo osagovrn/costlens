@@ -411,5 +411,9 @@
   "analysis.totalSumNote": "Es la suma de todos los totales de recibos subidos para la casa, no un estándar ni una media: incluye pisos y meses distintos.",
   "analysis.missingTitle": "Falta para un análisis completo",
   "analysis.addPrompt": "Si tu recibo incluye estos servicios, añádelos como líneas separadas:",
-  "review.notes.combined": "Se encontraron varios servicios en el recibo: se seleccionó «total del mes». Puedes añadir el desglose como líneas separadas (luz, agua, gas…) o subir recibos individuales."
+  "review.notes.combined": "Se encontraron varios servicios en el recibo: se seleccionó «total del mes». Puedes añadir el desglose como líneas separadas (luz, agua, gas…) o subir recibos individuales.",
+  "analysis.residents": "Residentes",
+  "review.residents": "Número de residentes (opcional)",
+  "review.residentsPlaceholder": "p. ej. 3",
+  "review.error.residents": "Indica el número de residentes: entero de 1 a 20."
 }

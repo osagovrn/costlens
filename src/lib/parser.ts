@@ -15,6 +15,7 @@ export interface ParsedReceipt {
   subtype: SubtypeId | null;
   amount: number | null;
   quantity: number | null;
+  residents: number | null;
   date: string;
   dateRecognized: boolean;
   notes: ParserNote[];
@@ -372,6 +373,21 @@ function findDateInLines(lines: string[], today: string): { date: string; recogn
   return { date: today, recognized: false };
 }
 
+function findResidents(text: string): number | null {
+  const patterns = [
+    /(?:прожива(?:ет|ют|ющих|ющим|ющие)|зарегистрирова(?:но|ны|нных)|жител(?:ей|и)|жильц(?:ев|ы))\D{0,16}(\d{1,2})/iu,
+    /(\d{1,2})\s*(?:чел\.?|человек[а-яё]*)\s*(?:прожива|зарегистр|жител|жильц)/iu,
+    /(?:residents?|occupants?|tenants?|persons?|people|habitants?|bewohner|personas?|habitantes?)\D{0,16}(\d{1,2})/iu,
+  ];
+  for (const pattern of patterns) {
+    const match = text.match(pattern);
+    if (!match) continue;
+    const value = Number(match[1]);
+    if (Number.isInteger(value) && value >= 1 && value <= 20) return value;
+  }
+  return null;
+}
+
 export function parseReceipt(input: string, today: string): ParsedReceipt {
   const text = normalizeText(String(input ?? ''));
   const lines = splitLines(text);
@@ -382,6 +398,7 @@ export function parseReceipt(input: string, today: string): ParsedReceipt {
     subtype: null,
     amount: null,
     quantity: null,
+    residents: null,
     date: today,
     dateRecognized: false,
     notes: ['manual'],
@@ -391,6 +408,7 @@ export function parseReceipt(input: string, today: string): ParsedReceipt {
   if (short < 12) return empty;
 
   const dateResult = findDateInLines(lines, today);
+  const residents = findResidents(text);
   const fuel = FUEL_RE.test(text);
   const utility = UTILITY_RE.test(text);
   const product = PRODUCT_RE.test(text);
@@ -521,6 +539,7 @@ export function parseReceipt(input: string, today: string): ParsedReceipt {
     subtype,
     amount,
     quantity,
+    residents,
     date: dateResult.date,
     dateRecognized: dateResult.recognized,
     notes: [...new Set(notes)],

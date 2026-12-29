@@ -49,6 +49,7 @@ export interface HouseAnalysis {
   lines: Array<{ subtype: UtilityLineSubtype; record: RecordItem }>;
   areaM2: number | null;
   rooms: number | null;
+  residents: number | null;
   receipts: number;
   authors: number;
   latestDate: string | null;
@@ -118,6 +119,9 @@ export function buildHouseAnalysis(
   const roomValues = receiptRecords
     .map((record) => record.rooms)
     .filter((value): value is number => typeof value === 'number' && Number.isFinite(value));
+  const residentValues = receiptRecords
+    .map((record) => record.residents)
+    .filter((value): value is number => typeof value === 'number' && Number.isFinite(value));
   const areaMedian = median(areas);
   const roomsMedian = median(roomValues);
   return {
@@ -130,6 +134,7 @@ export function buildHouseAnalysis(
     lines,
     areaM2: areaMedian == null ? null : Math.round(areaMedian * 10) / 10,
     rooms: roomsMedian == null ? null : Math.round(roomsMedian),
+    residents: residentValues.length ? Math.round(median(residentValues) ?? 0) : null,
     receipts: receiptRecords.reduce((sum, record) => sum + receiptCount(record), 0),
     authors: receiptRecords.reduce((max, record) => Math.max(max, record.confirmations), 0),
     latestDate: receiptRecords.reduce<string | null>(

@@ -320,7 +320,7 @@ test('CORS, размер тела, content-type, геокодер и лимит�
 test('анализ ЖКХ: площадь, комнаты, разбивка и число записей', async (t) => {
   const h = await start(t);
   const address = 'улица Анализ, 7';
-  const base = { ...validUtilities, address, areaM2: 62.4, rooms: 3 };
+  const base = { ...validUtilities, address, areaM2: 62.4, rooms: 3, residents: 3 };
   const lines = [
     ['utilities_total', 6000, 62.4],
     ['heating', 2400, 1.2],
@@ -342,6 +342,7 @@ test('анализ ЖКХ: площадь, комнаты, разбивка и �
   const total = r.body.records.find((record) => record.subtype === 'utilities_total');
   assert.equal(total.areaM2, 62.4);
   assert.equal(total.rooms, 3);
+  assert.equal(total.residents, 3);
   assert.equal(total.receiptCount, 3);
   assert.equal(total.receiptSum, 18000);
   assert.equal(total.confirmations, 3);
@@ -350,6 +351,7 @@ test('анализ ЖКХ: площадь, комнаты, разбивка и �
   const heating = r.body.records.find((record) => record.subtype === 'heating');
   assert.equal(heating.areaM2, 62.4);
   assert.equal(heating.rooms, 3);
+  assert.equal(heating.residents, 3);
   assert.equal(heating.receiptCount, 3);
   assert.equal(heating.amount, 2400);
 });

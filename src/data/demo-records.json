@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T08:05:39.871Z",
+  "generatedAt": "2026-12-29T09:19:20.529Z",
   "records": [
     {
       "id": "g_989884bf995a6ddceb87e7fc",
@@ -28,6 +28,7 @@
       "receiptSum": 15076.45,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 177.37,
       "range": [
         177.37,
@@ -63,6 +64,7 @@
       "receiptSum": 8775.4,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 103.24,
       "range": [
         103.24,
@@ -98,6 +100,7 @@
       "receiptSum": 12756.8,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 150.08,
       "range": [
         150.08,
@@ -133,6 +136,7 @@
       "receiptSum": 11182.6,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 131.56,
       "range": [
         131.56,
@@ -168,6 +172,7 @@
       "receiptSum": 9435.85,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 111.01,
       "range": [
         111.01,
@@ -203,6 +208,7 @@
       "receiptSum": 8920.75,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 104.95,
       "range": [
         104.95,
@@ -238,6 +244,7 @@
       "receiptSum": 10667.5,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 125.5,
       "range": [
         125.5,
@@ -273,6 +280,7 @@
       "receiptSum": 10711.7,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 126.02,
       "range": [
         126.02,
@@ -308,6 +316,7 @@
       "receiptSum": 12396.4,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 145.84,
       "range": [
         145.84,
@@ -343,6 +352,7 @@
       "receiptSum": 9938.2,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 116.92,
       "range": [
         116.92,
@@ -378,6 +388,7 @@
       "receiptSum": 19547.45,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 229.97,
       "range": [
         229.97,
@@ -413,6 +424,7 @@
       "receiptSum": 13091.7,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 154.02,
       "range": [
         154.02,
@@ -448,6 +460,7 @@
       "receiptSum": 74.6,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 74.6,
       "range": [
         74.6,
@@ -483,6 +496,7 @@
       "receiptSum": 75.8,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 75.8,
       "range": [
         75.8,
@@ -518,6 +532,7 @@
       "receiptSum": 74.33,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 74.33,
       "range": [
         74.33,
@@ -553,6 +568,7 @@
       "receiptSum": 71.61,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 71.61,
       "range": [
         71.61,
@@ -588,6 +604,7 @@
       "receiptSum": 71.55,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 71.55,
       "range": [
         71.55,
@@ -623,6 +640,7 @@
       "receiptSum": 76.1,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 76.1,
       "range": [
         76.1,
@@ -658,6 +676,7 @@
       "receiptSum": 84.8,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 84.8,
       "range": [
         84.8,
@@ -693,6 +712,7 @@
       "receiptSum": 79.9,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 79.9,
       "range": [
         79.9,
@@ -728,6 +748,7 @@
       "receiptSum": 9429.05,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 110.93,
       "range": [
         110.93,
@@ -763,6 +784,7 @@
       "receiptSum": 18244.4,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 214.64,
       "range": [
         214.64,
@@ -798,6 +820,7 @@
       "receiptSum": 3311.6,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 38.96,
       "range": [
         38.96,
@@ -833,6 +856,7 @@
       "receiptSum": 18964.35,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 223.11,
       "range": [
         223.11,
@@ -868,6 +892,7 @@
       "receiptSum": 195.25,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 195.25,
       "range": [
         195.25,
@@ -903,6 +928,7 @@
       "receiptSum": 164.59,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 164.59,
       "range": [
         164.59,
@@ -938,6 +964,7 @@
       "receiptSum": 16973.65,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 199.69,
       "range": [
         199.69,
@@ -973,6 +1000,7 @@
       "receiptSum": 7671.25,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 90.25,
       "range": [
         90.25,
@@ -1008,6 +1036,7 @@
       "receiptSum": 29279.95,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 344.47,
       "range": [
         344.47,
@@ -1043,6 +1072,7 @@
       "receiptSum": 22734.1,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 267.46,
       "range": [
         267.46,
@@ -1078,6 +1108,7 @@
       "receiptSum": 4974.2,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 58.52,
       "range": [
         58.52,
@@ -1113,6 +1144,7 @@
       "receiptSum": 5952.55,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 70.03,
       "range": [
         70.03,
@@ -1148,6 +1180,7 @@
       "receiptSum": 27160.9,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 319.54,
       "range": [
         319.54,
@@ -1183,6 +1216,7 @@
       "receiptSum": 20572.55,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 242.03,
       "range": [
         242.03,
@@ -1218,6 +1252,7 @@
       "receiptSum": 8823.85,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 103.81,
       "range": [
         103.81,
@@ -1253,6 +1288,7 @@
       "receiptSum": 15598.35,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 183.51,
       "range": [
         183.51,
@@ -1288,6 +1324,7 @@
       "receiptSum": 7149.35,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 84.11,
       "range": [
         84.11,
@@ -1323,6 +1360,7 @@
       "receiptSum": 7341.45,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 86.37,
       "range": [
         86.37,
@@ -1358,6 +1396,7 @@
       "receiptSum": 22349.05,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 262.93,
       "range": [
         262.93,
@@ -1393,6 +1432,7 @@
       "receiptSum": 29481.4,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 346.84,
       "range": [
         346.84,
@@ -1428,6 +1468,7 @@
       "receiptSum": 16705.05,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 196.53,
       "range": [
         196.53,
@@ -1463,6 +1504,7 @@
       "receiptSum": 21147.15,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 248.79,
       "range": [
         248.79,
@@ -1498,6 +1540,7 @@
       "receiptSum": 7727.35,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 90.91,
       "range": [
         90.91,
@@ -1533,6 +1576,7 @@
       "receiptSum": 10812.85,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 127.21,
       "range": [
         127.21,
@@ -1568,6 +1612,7 @@
       "receiptSum": 5085.55,
       "areaM2": null,
       "rooms": null,
+      "residents": null,
       "price": 59.83,
       "range": [
         59.83,

@@ -115,3 +115,17 @@ test('парсер ЦБ читает дату и курсы из официал�
   assert.equal(parsed.rates.USD, 81.904);
   assert.equal(parsed.rates.TRY, 1.59158);
 });
+
+test('число проживающих принимается только для ЖКХ и только целое 1–20', () => {
+  const utility = { ...base, category: 'utilities', subtype: 'utilities_total', amount: 6400, quantity: 54 };
+  const ok = validateObservation({ ...utility, residents: 3 }, { today: TODAY });
+  assert.equal(ok.ok, true);
+  assert.equal(ok.value.residents, 3);
+  for (const residents of [0, 1.5, 21, '3']) {
+    assert.equal(
+      validateObservation({ ...utility, residents }, { today: TODAY }).code,
+      'INVALID_RESIDENTS',
+    );
+  }
+  assert.equal(validateObservation({ ...base, residents: 3 }, { today: TODAY }).code, 'INVALID_FIELDS');
+});

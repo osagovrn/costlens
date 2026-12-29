@@ -411,5 +411,9 @@
   "analysis.totalSumNote": "This is the sum of all uploaded receipt totals for the house, not a standard or an average: it includes different flats and months.",
   "analysis.missingTitle": "Missing for a complete picture",
   "analysis.addPrompt": "If your bill includes these services, add them as separate lines:",
-  "review.notes.combined": "Several services were found in the receipt — “monthly total” was selected. You can add the breakdown as separate lines (electricity, water, gas…) or upload individual receipts."
+  "review.notes.combined": "Several services were found in the receipt — “monthly total” was selected. You can add the breakdown as separate lines (electricity, water, gas…) or upload individual receipts.",
+  "analysis.residents": "Residents",
+  "review.residents": "Number of residents (optional)",
+  "review.residentsPlaceholder": "e.g. 3",
+  "review.error.residents": "Enter the number of residents: a whole number from 1 to 20."
 }

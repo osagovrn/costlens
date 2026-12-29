@@ -411,5 +411,9 @@
   "analysis.totalSumNote": "这是该楼栋所有已上传账单合计的总和，不是标准或平均值：其中包含不同公寓和月份。",
   "analysis.missingTitle": "完整分析还缺少",
   "analysis.addPrompt": "如果您的账单包含这些服务，请分别添加：",
-  "review.notes.combined": "账单中发现了多项服务——已选择“每月合计”。可以把明细作为单独行添加（电、水、燃气…），或分别上传各张账单。"
+  "review.notes.combined": "账单中发现了多项服务——已选择“每月合计”。可以把明细作为单独行添加（电、水、燃气…），或分别上传各张账单。",
+  "analysis.residents": "居住人数",
+  "review.residents": "居住人数（可选）",
+  "review.residentsPlaceholder": "例如 3",
+  "review.error.residents": "请输入居住人数：1–20 的整数。"
 }

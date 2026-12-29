@@ -21,6 +21,7 @@ const MIGRATION = `
     quantity REAL NOT NULL,
     area_m2 REAL,
     rooms INTEGER,
+    residents INTEGER,
     unit TEXT NOT NULL,
     observed_on TEXT NOT NULL,
     contributor_hash TEXT NOT NULL,
@@ -70,6 +71,7 @@ export function openDatabase(dbPath) {
     ['source_scope', 'TEXT'],
     ['area_m2', 'REAL'],
     ['rooms', 'INTEGER'],
+    ['residents', 'INTEGER'],
   ]) {
     if (!columns.has(name)) db.exec(`ALTER TABLE observations ADD COLUMN ${name} ${type}`);
   }
@@ -103,8 +105,8 @@ function createRepository(db, options) {
   const stmtInsert = db.prepare(`
     INSERT INTO observations
       (id, city_id, address, address_key, lat, lng, category, subtype,
-       amount, quantity, area_m2, rooms, unit, observed_on, contributor_hash, fingerprint, demo, created_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       amount, quantity, area_m2, rooms, residents, unit, observed_on, contributor_hash, fingerprint, demo, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
   function groupKey(row) {
@@ -150,6 +152,7 @@ function createRepository(db, options) {
           dates: [],
           areas: [],
           rooms: [],
+          residents: [],
           count: 0,
           contributors: new Set(),
         };
@@ -163,6 +166,7 @@ function createRepository(db, options) {
       bucket.dates.push(row.observed_on);
       if (typeof row.area_m2 === 'number') bucket.areas.push(row.area_m2);
       if (typeof row.rooms === 'number') bucket.rooms.push(row.rooms);
+      if (typeof row.residents === 'number') bucket.residents.push(row.residents);
       bucket.count += 1;
       bucket.contributors.add(row.contributor_hash);
     }
@@ -211,6 +215,7 @@ function createRepository(db, options) {
         receiptSum: round(bucket.amounts.reduce((sum, amount) => sum + amount, 0), 2),
         areaM2: bucket.areas.length ? round(median(bucket.areas), 1) : null,
         rooms: bucket.rooms.length ? Math.round(median(bucket.rooms)) : null,
+        residents: bucket.residents.length ? Math.round(median(bucket.residents)) : null,
       };
       if (restricted) {
         group.price = null;
@@ -278,6 +283,7 @@ function createRepository(db, options) {
         value.quantity,
         value.areaM2 ?? null,
         value.rooms ?? null,
+        value.residents ?? null,
         value.unit,
         value.date,
         hash,

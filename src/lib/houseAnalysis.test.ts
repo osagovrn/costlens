@@ -32,7 +32,7 @@ describe('анализ квитанций ЖКХ', () => {
   const flatB = 'улица Мира, 12';
 
   const records: RecordItem[] = [
-    rec({ subtype: 'utilities_total', address: flatA, areaM2: 50, rooms: 2, amount: 8000, quantity: 50, receiptCount: 3, receiptSum: 16000 }),
+    rec({ subtype: 'utilities_total', address: flatA, areaM2: 50, rooms: 2, residents: 3, amount: 8000, quantity: 50, receiptCount: 3, receiptSum: 16000 }),
     rec({ subtype: 'heating', address: flatA, areaM2: 50, rooms: 2, amount: 2400, receiptCount: 3 }),
     rec({ subtype: 'hot_water', address: flatA, areaM2: 50, rooms: 2, amount: 700, receiptCount: 2, confirmations: 2 }),
     rec({ subtype: 'cold_water', address: flatA, areaM2: 50, rooms: 2, amount: 300, receiptCount: 2, confirmations: 2 }),
@@ -53,6 +53,7 @@ describe('анализ квитанций ЖКХ', () => {
     expect(a.address).toBe(flatA);
     expect(a.areaM2).toBe(50);
     expect(a.rooms).toBe(2);
+    expect(a.residents).toBe(3);
     expect(a.total?.amount).toBe(8000);
     expect(a.lines.map((line) => line.subtype)).toEqual(['heating', 'hot_water', 'cold_water', 'electricity']);
     expect(a.lines.map((line) => line.record.amount)).toEqual([2400, 700, 300, 900]);

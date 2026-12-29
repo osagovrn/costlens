@@ -400,6 +400,7 @@ export function Scanner({ inputRef, countryId, cityId, onRecordAdded, onViewOnMa
     }
     let areaM2: number | undefined;
     let rooms: number | undefined;
+    let residents: number | undefined;
     if (category === 'utilities') {
       if (draft.areaM2.trim()) {
         const parsedArea = parseDecimal(draft.areaM2);
@@ -417,6 +418,19 @@ export function Scanner({ inputRef, countryId, cityId, onRecordAdded, onViewOnMa
         }
         rooms = parsedRooms;
       }
+      if (draft.residents.trim()) {
+        const parsedResidents = parseDecimal(draft.residents);
+        if (
+          parsedResidents == null ||
+          !Number.isInteger(parsedResidents) ||
+          parsedResidents < 1 ||
+          parsedResidents > 20
+        ) {
+          setFormError(t('review.error.residents'));
+          return;
+        }
+        residents = parsedResidents;
+      }
     }
     setPublishing(true);
     try {
@@ -431,6 +445,7 @@ export function Scanner({ inputRef, countryId, cityId, onRecordAdded, onViewOnMa
         quantity,
         areaM2,
         rooms,
+        residents,
         date: draft.date,
         consent: true,
       });
@@ -905,6 +920,18 @@ export function Scanner({ inputRef, countryId, cityId, onRecordAdded, onViewOnMa
                     aria-label={t('review.rooms')}
                   />
                   <small>{t('review.roomsHint')}</small>
+                </label>
+                <label className="field">
+                  <span>{t('review.residents')}</span>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    value={draft.residents}
+                    onChange={(event) => updateDraft({ residents: event.target.value })}
+                    placeholder={t('review.residentsPlaceholder')}
+                    autoComplete="off"
+                    aria-label={t('review.residents')}
+                  />
                 </label>
               </div>
             )}

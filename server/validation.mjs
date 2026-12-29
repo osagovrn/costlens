@@ -11,6 +11,7 @@ const ALLOWED_FIELDS = new Set([
   'quantity',
   'areaM2',
   'rooms',
+  'residents',
   'date',
   'consent',
 ]);
@@ -196,6 +197,7 @@ export function validateObservation(input, options = {}) {
   // не принимаем: поле areaM2 — площадь, rooms — число комнат (0 = студия).
   let areaM2 = null;
   let rooms = null;
+  let residents = null;
   if (spec.category === 'utilities') {
     if (input.areaM2 !== undefined && input.areaM2 !== null) {
       if (typeof input.areaM2 !== 'number' || !Number.isFinite(input.areaM2)) {
@@ -210,11 +212,28 @@ export function validateObservation(input, options = {}) {
       }
       rooms = input.rooms;
     }
+    if (input.residents !== undefined && input.residents !== null) {
+      if (!Number.isInteger(input.residents) || input.residents < 1 || input.residents > 20) {
+        return fail('INVALID_RESIDENTS', 'residents');
+      }
+      residents = input.residents;
+    }
     // У «итога за месяц» количество — это площадь квартиры в м².
     // Для такого чека площадь можно не вводить дважды.
     if (areaM2 === null && subtype === 'utilities_total') areaM2 = roundedQuantity;
-  } else if (areaM2 !== null || rooms !== null) {
-    return fail('INVALID_FIELDS', areaM2 !== null ? 'areaM2' : 'rooms');
+  } else if (
+    (input.areaM2 !== undefined && input.areaM2 !== null) ||
+    (input.rooms !== undefined && input.rooms !== null) ||
+    (input.residents !== undefined && input.residents !== null)
+  ) {
+    return fail(
+      'INVALID_FIELDS',
+      input.areaM2 !== undefined && input.areaM2 !== null
+        ? 'areaM2'
+        : input.rooms !== undefined && input.rooms !== null
+          ? 'rooms'
+          : 'residents',
+    );
   }
 
   if (typeof date !== 'string' || Number.isNaN(dayNumber(date))) {
@@ -240,6 +259,7 @@ export function validateObservation(input, options = {}) {
       date,
       areaM2,
       rooms,
+      residents,
     },
   };
 }

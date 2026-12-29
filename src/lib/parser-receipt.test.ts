@@ -21,6 +21,7 @@ describe('объединённая квитанция из публичного 
     expect(p.subtype).toBe('utilities_total');
     expect(p.amount).toBe(10240.16);
     expect(p.quantity).toBe(54);
+    expect(p.residents).toBe(3);
     expect(p.date).toBe('2024-12-31');
     expect(p.dateRecognized).toBe(true);
     expect(p.notes).toContain('combined');
