@@ -217,7 +217,7 @@
   "review.suggestions": "Address suggestions",
   "review.geocodeUnavailable": "Address search is unavailable. Pick a point on the map.",
   "review.geocodeEmpty": "Address not found. Refine the query or pick a point on the map.",
-  "review.consent": "I checked the data against the receipt. This contains only a building or station address, no flat or personal data.",
+  "review.consent": "I checked the data against the receipt. This contains only a building or station address, no flat or personal data. This is my receipt or I have permission to publish this data.",
   "review.submit": "Publish anonymously",
   "review.submitting": "Publishing…",
   "review.cancel": "Choose another receipt",
@@ -434,5 +434,7 @@
   "demo.minutes": "min",
   "demo.seconds": "sec",
   "demo.launched": "The shared map is live",
-  "demo.cta": "Open scanner"
+  "demo.cta": "Open scanner",
+  "privacy.scamTitle": "Watch out: utility bills and QR codes",
+  "privacy.scamText": "CostLens never asks for your name, flat number, account number, phone, card details, SMS code or Gosuslugi password. Do not scan QR codes from bills on third-party websites and do not pay via links from messengers. Pay only in your bank’s official app, Gosuslugi Dom / GIS ZhKH or your management company. If in doubt, call the management company using the number on its official website. Do not send receipt photos to questionable chats or bots."
 }

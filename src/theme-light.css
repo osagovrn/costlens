@@ -2462,6 +2462,42 @@ body {
   white-space: nowrap;
 }
 
+.privacy-scam {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 15px 0 0;
+  padding: 11px 13px;
+  border: 1px solid rgba(161, 83, 36, 0.28);
+  border-radius: 12px;
+  background: #fbf1e6;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.privacy-scam-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(161, 83, 36, 0.12);
+  color: #8e4a1c;
+}
+
+.privacy-scam strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.privacy-scam p {
+  margin: 0;
+}
+
 @media (max-width: 800px) {
   .demo-banner-inner {
     gap: 10px 14px;

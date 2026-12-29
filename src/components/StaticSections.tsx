@@ -7,6 +7,7 @@ import {
   MapPin,
   ReceiptText,
   ShieldCheck,
+  TriangleAlert,
   UploadCloud,
 } from 'lucide-react';
 import { useI18n } from '../i18n';
@@ -114,6 +115,16 @@ export function PrivacySection() {
               ))}
             </ul>
           </article>
+        </div>
+
+        <div className="privacy-scam" role="note">
+          <span className="privacy-scam-icon">
+            <TriangleAlert size={16} aria-hidden="true" />
+          </span>
+          <div>
+            <strong>{t('privacy.scamTitle')}</strong>
+            <p>{t('privacy.scamText')}</p>
+          </div>
         </div>
 
         <div className="privacy-foot">

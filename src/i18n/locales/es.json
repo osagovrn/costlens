@@ -217,7 +217,7 @@
   "review.suggestions": "Sugerencias de dirección",
   "review.geocodeUnavailable": "La búsqueda de direcciones no está disponible. Marca un punto en el mapa.",
   "review.geocodeEmpty": "Dirección no encontrada. Afina la búsqueda o marca un punto en el mapa.",
-  "review.consent": "He comprobado los datos con el recibo. Aquí solo va la dirección del edificio o gasolinera, sin piso ni datos personales.",
+  "review.consent": "He comprobado los datos con el recibo. Aquí solo va la dirección del edificio o gasolinera, sin piso ni datos personales. Este es mi recibo o tengo permiso para publicar estos datos.",
   "review.submit": "Publicar anónimamente",
   "review.submitting": "Publicando…",
   "review.cancel": "Elegir otro recibo",
@@ -434,5 +434,7 @@
   "demo.minutes": "min",
   "demo.seconds": "s",
   "demo.launched": "El mapa compartido ya está activo",
-  "demo.cta": "Abrir escáner"
+  "demo.cta": "Abrir escáner",
+  "privacy.scamTitle": "Cuidado: recibos y códigos QR",
+  "privacy.scamText": "CostLens nunca pide su nombre, número de piso, cuenta, teléfono, datos de tarjeta, código SMS ni contraseña de Gosuslugi. No escanee códigos QR de recibos en sitios externos ni pague mediante enlaces de mensajería. Pague solo en la app oficial de su banco, Gosuslugi Dom / GIS ZhKH o su empresa de gestión. Si tiene dudas, llame a la empresa de gestión al número de su web oficial. No envíe fotos de recibos a chats o bots sospechosos."
 }

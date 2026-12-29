@@ -217,7 +217,7 @@
   "review.suggestions": "Adressvorschläge",
   "review.geocodeUnavailable": "Adresssuche nicht verfügbar. Setzen Sie einen Punkt auf der Karte.",
   "review.geocodeEmpty": "Adresse nicht gefunden. Suche präzisieren oder Punkt auf der Karte setzen.",
-  "review.consent": "Ich habe die Daten mit dem Beleg abgeglichen. Hier steht nur die Adresse von Haus oder Tankstelle, ohne Wohnung und persönliche Daten.",
+  "review.consent": "Ich habe die Daten mit dem Beleg abgeglichen. Hier steht nur die Adresse von Haus oder Tankstelle, ohne Wohnung und persönliche Daten. Das ist mein Beleg oder ich habe die Erlaubnis, diese Daten zu veröffentlichen.",
   "review.submit": "Anonym veröffentlichen",
   "review.submitting": "Wird veröffentlicht…",
   "review.cancel": "Anderen Beleg wählen",
@@ -434,5 +434,7 @@
   "demo.minutes": "Min.",
   "demo.seconds": "Sek.",
   "demo.launched": "Die gemeinsame Karte ist online",
-  "demo.cta": "Scanner öffnen"
+  "demo.cta": "Scanner öffnen",
+  "privacy.scamTitle": "Achtung: Belege und QR-Codes",
+  "privacy.scamText": "CostLens fragt niemals nach Namen, Wohnungsnummer, Kontonummer, Telefon, Kartendaten, SMS-Code oder Gosuslugi-Passwort. Scannen Sie QR-Codes aus Belegen nicht auf fremden Websites und zahlen Sie nicht über Links aus Messengern. Zahlen Sie nur in der offiziellen Bank-App, bei Gosuslugi Dom / GIS SchKH oder bei Ihrer Verwaltung. Bei Zweifeln rufen Sie die Verwaltung unter der Nummer auf ihrer offiziellen Website an. Senden Sie Belegfotos nicht an zweifelhafte Chats oder Bots."
 }

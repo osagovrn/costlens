@@ -217,7 +217,7 @@
   "review.suggestions": "Suggestions d'adresses",
   "review.geocodeUnavailable": "Recherche d'adresse indisponible. Indiquez un point sur la carte.",
   "review.geocodeEmpty": "Adresse introuvable. Précisez la recherche ou indiquez un point sur la carte.",
-  "review.consent": "J'ai comparé les données avec le reçu. Il n'y a ici que l'adresse de l'immeuble ou de la station, sans appartement ni données personnelles.",
+  "review.consent": "J'ai comparé les données avec le reçu. Il n'y a ici que l'adresse de l'immeuble ou de la station, sans appartement ni données personnelles. Ce reçu est le mien ou j’ai l’autorisation de publier ces données.",
   "review.submit": "Publier anonymement",
   "review.submitting": "Publication…",
   "review.cancel": "Choisir un autre reçu",
@@ -434,5 +434,7 @@
   "demo.minutes": "min",
   "demo.seconds": "s",
   "demo.launched": "La carte partagée est ouverte",
-  "demo.cta": "Ouvrir le scanner"
+  "demo.cta": "Ouvrir le scanner",
+  "privacy.scamTitle": "Attention : factures et codes QR",
+  "privacy.scamText": "CostLens ne demande jamais votre nom, numéro d’appartement, compte, téléphone, données de carte, code SMS ou mot de passe Gosuslugi. Ne scannez pas les QR des factures sur des sites tiers et ne payez pas via des liens de messagerie. Payez uniquement dans l’application officielle de votre banque, Gosuslugi Dom / GIS JKH ou auprès de votre société de gestion. En cas de doute, appelez votre société de gestion au numéro de son site officiel. N’envoyez pas de photos de factures à des chats ou bots douteux."
 }

@@ -217,7 +217,7 @@
   "review.suggestions": "地址建议",
   "review.geocodeUnavailable": "地址搜索不可用。请在地图上选点。",
   "review.geocodeEmpty": "未找到地址。请细化搜索或在地图上选点。",
-  "review.consent": "我已与小票核对。这里只有楼栋或加油站地址，没有公寓号和个人数据。",
+  "review.consent": "我已与小票核对。这里只有楼栋或加油站地址，没有公寓号和个人数据。 这是我的账单，或我已获准发布这些数据。",
   "review.submit": "匿名发布",
   "review.submitting": "发布中…",
   "review.cancel": "换一张小票",
@@ -434,5 +434,7 @@
   "demo.minutes": "分",
   "demo.seconds": "秒",
   "demo.launched": "共享地图已上线",
-  "demo.cta": "打开扫描器"
+  "demo.cta": "打开扫描器",
+  "privacy.scamTitle": "注意：账单与二维码",
+  "privacy.scamText": "CostLens 绝不会索要姓名、房号、账户号码、电话、银行卡信息、短信验证码或 Госуслуги 密码。不要在第三方网站上扫描账单二维码，也不要通过聊天软件中的链接付款。请仅通过银行官方应用、Госуслуги Дом / ГИС ЖКХ 或您的物业公司付款。如有疑问，请拨打物业公司官网上的电话。不要把账单照片发给可疑聊天群或机器人。"
 }
