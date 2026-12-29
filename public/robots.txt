@@ -38,4 +38,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://yvwvy.ru/costlens/sitemap.xml
+Sitemap: https://cost-lens.ru/sitemap.xml

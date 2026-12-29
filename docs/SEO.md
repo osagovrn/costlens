@@ -1,6 +1,6 @@
 # SEO и представление для ИИ
 
-Канонический адрес: **https://yvwvy.ru/costlens/**
+Канонический адрес: **https://cost-lens.ru/**
 
 ## Что уже есть
 
@@ -8,7 +8,7 @@
 - JSON-LD (`@graph`): `WebSite`, `Person` (оператор), `WebApplication`, `FAQPage` с 8 вопросами из русской локали.
 - `public/sitemap.xml`: главная и `privacy.html`, дата последнего изменения 26.12.2026.
 - `public/robots.txt`: разрешение индексации и отдельные группы для `GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`; ссылка на sitemap.
-- `public/site.webmanifest`: имя, описание, цвета, иконка, `start_url=/costlens/`.
+- `public/site.webmanifest`: имя, описание, цвета, иконка, `start_url=/`.
 - `public/llms.txt`: краткая карточка сайта для ИИ-агентов (что есть, что скрыто, как цитировать, ограничения).
 - `public/llms-full.txt`: развёрнутый FAQ для ИИ-агентов.
 - `public/privacy.html`: локальная политика обработки данных; ссылка на неё есть в интерфейсе и в `llms.txt`.
@@ -22,7 +22,7 @@
 
 ## Что нужно сделать вне репозитория
 
-- На основном домене `yvwvy.ru` файл `/robots.txt` должен содержать `Sitemap: https://yvwvy.ru/costlens/sitemap.xml` (файл внутри `/costlens/robots.txt` на project-pages читается не всегда).
+- Домен `cost-lens.ru` привязан к GitHub Pages; `https://cost-lens.ru/robots.txt` содержит `Sitemap: https://cost-lens.ru/sitemap.xml`. Сайт открывается из корня, `VITE_BASE=/`.
 - Добавить сайт в Яндекс.Вебмастер и Google Search Console, отправить sitemap и проверить отображение страницы.
 - Для полноценного социального превью нужна PNG-обложка 1200×630 (`og:image`). Сейчас указаны title/description/url/type без картинки — чтобы не ставить случайное изображение.
 - Языковые версии доступны через `?lang=ru|en|de|es|fr|zh`; отдельные URL с hreflang не заведены, канонический адрес один.

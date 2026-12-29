@@ -26,7 +26,7 @@ jobs:
       - name: Build static site
         run: npm run build
         env:
-          VITE_BASE: ${{ vars.VITE_BASE || '/costlens/' }}
+          VITE_BASE: ${{ vars.VITE_BASE || '/' }}
           VITE_API_URL: ${{ vars.VITE_API_URL }}
           VITE_DEMO_ONLY: ${{ vars.VITE_API_URL && '0' || '1' }}
           VITE_REPO_URL: ${{ vars.VITE_REPO_URL || 'https://github.com/osagovrn/costlens' }}

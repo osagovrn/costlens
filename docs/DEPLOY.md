@@ -74,8 +74,8 @@ openssl rand -hex 24   # IP_SALT
 
 ```dotenv
 NODE_ENV=production
-DOMAIN=costlens.ru,www.costlens.ru
-ALLOWED_ORIGINS=https://costlens.ru,https://www.costlens.ru
+DOMAIN=cost-lens.ru,www.cost-lens.ru
+ALLOWED_ORIGINS=https://cost-lens.ru,https://www.cost-lens.ru
 HMAC_SECRET=<результат openssl rand -hex 32>
 ADMIN_TOKEN=<результат openssl rand -hex 24>
 IP_SALT=<результат openssl rand -hex 24>
@@ -160,27 +160,27 @@ curl -X POST -H "Authorization: Bearer $ADMIN_TOKEN" https://ВАШ_ДОМЕН/a
 1. На Beget VPS поднимите `compose.yaml`, но в `.env` укажите:
 
    ```dotenv
-   DOMAIN=api.costlens.ru
-   ALLOWED_ORIGINS=https://osagovrn.github.io,https://costlens.ru,https://www.costlens.ru
+   DOMAIN=api.cost-lens.ru
+   ALLOWED_ORIGINS=https://cost-lens.ru,https://www.cost-lens.ru
    ```
 
-   DNS: `api` → A → IP VPS. Caddy выпустит сертификат для `api.costlens.ru`.
+   DNS: `api` → A → IP VPS. Caddy выпустит сертификат для `api.cost-lens.ru`.
 
 2. В GitHub: **Settings → Secrets and variables → Actions → Variables** создайте:
 
-   - `VITE_API_URL=https://api.costlens.ru/api` (workflow сам выставит `VITE_DEMO_ONLY=0`)
-   - `VITE_BASE=/costlens/` (или `/`, если добавлен custom domain)
+   - `VITE_API_URL=https://api.cost-lens.ru/api` (workflow сам выставит `VITE_DEMO_ONLY=0`)
+   - `VITE_BASE=/` — сайт открывается в корне `https://cost-lens.ru/`
 
 3. Перезапустите сборку Pages обычным push в `main` (не `workflow_dispatch`). В интерфейсе исчезнет плашка демо-режима, публикация заработает.
 
-Пока `VITE_API_URL` не задан, workflow собирает статическое превью (`VITE_DEMO_ONLY=1`): карта загружает тайлы OSM напрямую (при трёх ошибках без единого загруженного тайла автоматически переключается на OSM Germany). Это работает для всех городов и позволяет увеличивать и двигать карту без пустых областей; интернет для тайлов всё же нужен, зато браузер кэширует загруженные тайлы. Автоопределение города в статическом превью работает по приближению к поддерживаемому городу; полноценный reverse-геокодер `/api/locate` доступен только с API. Текущее превью: <https://yvwvy.ru/costlens/>; `osagovrn.github.io/costlens/` перенаправляет на него, потому что у аккаунта настроен общий custom domain.
+Пока `VITE_API_URL` не задан, workflow собирает статическое превью (`VITE_DEMO_ONLY=1`): карта загружает тайлы OSM напрямую (при трёх ошибках без единого загруженного тайла автоматически переключается на OSM Germany). Это работает для всех городов и позволяет увеличивать и двигать карту без пустых областей; интернет для тайлов всё же нужен, зато браузер кэширует загруженные тайлы. Автоопределение города в статическом превью работает по приближению к поддерживаемому городу; полноценный reverse-геокодер `/api/locate` доступен только с API. Текущее превью: <https://cost-lens.ru/> (custom domain в GitHub Pages, DNS в Beget).
 
 Для собственного домена на GitHub Pages:
 
 1. **Сначала** добавьте домен в GitHub: Settings → Pages → Custom domain → Save.
 2. В DNS Beget для apex-домена добавьте A-записи `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; для `www` — CNAME на `osagovrn.github.io`. Не используйте wildcard.
 3. Дождитесь проверки DNS и включите **Enforce HTTPS**. Официальная инструкция: [Managing a custom domain for your GitHub Pages site](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
-4. Установите `VITE_BASE=/` в переменных Actions.
+4. `VITE_BASE=/` уже задан по умолчанию в workflow; отдельная переменная не нужна.
 
 ## Проверка после деплоя
 
