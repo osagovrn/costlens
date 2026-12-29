@@ -31,3 +31,13 @@
 
 - `src/`, `dist/`-исходники, `.env`, база и тестовые данные. Ссылок на репозиторий в интерфейсе нет.
 - Скрытые разделы (аренда, продажа квартир, продукты) не выводятся в интерфейсе и не описываются как доступные данные.
+
+
+## Обновление 29.12.2026
+
+- Title/description и WebApplication обновлены: анализ квитанций ЖКХ по дому, объём × тариф, проживающие, цена бензина за литр. Open Graph и Twitter обновлены тем же текстом.
+- JSON-LD дополнен WebPage (dateModified 2026-12-29) и HowTo «Как сравнить свою квитанцию ЖКХ с данными по дому»; FAQPage сохранён.
+- robots.txt: добавлены группы Yandex, YandexBot, Googlebot, Googlebot-Image, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User; сохранены GPTBot, ClaudeBot, PerplexityBot, Google-Extended; карта сайта остаётся.
+- sitemap.xml: lastmod 2026-12-29. site.webmanifest: описание обновлено.
+- llms.txt и llms-full.txt описывают анализ по дому, порог трёх подтверждений, подписи на карте и правила сравнения.
+- Вне репозитория: добавить домен в Яндекс.Вебмастер и Google Search Console, отправить sitemap и проверить robots на основном домене.

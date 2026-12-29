@@ -233,7 +233,7 @@
   "review.error.number": "Revisa el total, el volumen y la fecha.",
   "review.error.location": "Elige un punto en el mapa.",
   "review.error.pii": "La dirección aún contiene datos personales: quita el piso, el nombre, el teléfono o la cuenta.",
-  "review.error.range": "El importe está fuera del rango válido. Revisa unidades y cifras.",
+  "review.error.range": "El importe, el volumen o el precio unitario parecen implausibles. Compruebe si sobra un cero y si las unidades son correctas.",
   "review.error.duplicate": "Este recibo ya se contó. Enviarlo otra vez no suma confirmaciones.",
   "review.error.offline": "El servidor de recogida no está conectado: el mapa está en desarrollo. El OCR funciona, publicar no.",
   "review.error.rate": "Demasiados intentos. Prueba más tarde.",
@@ -421,5 +421,8 @@
   "analysis.guide1": "Compare la línea «Devengado» del mismo mes y tarifa, no «A pagar»: esta puede incluir deuda, adelanto, recargos y ajustes.",
   "analysis.guide2": "Agua, luz, gas, alcantarillado: volumen × tarifa = importe. En la web son medianas del edificio; su volumen puede diferir por contador o norma.",
   "analysis.guide3": "La calefacción depende del cálculo: contador de Gcal, norma o 1/12. Compare el precio por Gcal o por m². Para superficies y personas distintas, mire también el precio por m² y por persona.",
-  "analysis.guide4": "No introduzca nombres, número de piso, cuenta, números o lecturas de contadores, datos bancarios, códigos QR ni recargos: no son necesarios. En el análisis solo se usan dirección del edificio, superficie, habitaciones, residentes, servicios, volumen, tarifa, importe y fecha."
+  "analysis.guide4": "No introduzca nombres, número de piso, cuenta, números o lecturas de contadores, datos bancarios, códigos QR ni recargos: no son necesarios. En el análisis solo se usan dirección del edificio, superficie, habitaciones, residentes, servicios, volumen, tarifa, importe y fecha.",
+  "review.error.oldDate": "Esta fecha tiene más de 540 días. Ya no comparamos recibos tan antiguos: use uno reciente.",
+  "review.error.futureDate": "La fecha está en el futuro. Revise el año y el mes del recibo.",
+  "review.editHint": "Cualquier campo se puede editar manualmente antes de publicar."
 }

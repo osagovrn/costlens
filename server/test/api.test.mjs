@@ -378,3 +378,31 @@ test('сумма квитанций скрыта, пока записей мен
   assert.equal(total.receiptCount, 1);
   assert.equal(total.needed, 2);
 });
+
+test('экстремальные и ошибочные значения не попадают на карту', async (t) => {
+  const h = await start(t);
+  const address = 'улица Чрезмерная, 11';
+  const cases = [
+    [{ amount: 50000001 }, 'INVALID_AMOUNT'],
+    [{ amount: 500000, quantity: 54 }, 'OUT_OF_RANGE'],
+    [{ quantity: 10000 }, 'INVALID_QUANTITY'],
+    [{ areaM2: 600 }, 'INVALID_AREA'],
+    [{ rooms: 30 }, 'INVALID_ROOMS'],
+    [{ residents: 50 }, 'INVALID_RESIDENTS'],
+    [{ address: 'улица Чрезмерная, 11, кв. 5' }, 'PII_IN_ADDRESS', 422],
+    [{ date: '2020-01-01' }, 'TOO_OLD'],
+  ];
+  for (const [patch, code, status = 400] of cases) {
+    const r = await h.postJson(
+      '/api/records',
+      { ...validUtilities, address, ...patch },
+      'contributor-h001',
+    );
+    assert.equal(r.response.status, status, JSON.stringify(patch));
+    assert.equal(r.body.error.code, code, JSON.stringify(patch));
+  }
+  const list = await h.getJson(
+    '/api/records?city=voronezh&category=utilities&q=' + encodeURIComponent(address),
+  );
+  assert.equal(list.body.records.length, 0);
+});

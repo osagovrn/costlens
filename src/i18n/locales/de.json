@@ -233,7 +233,7 @@
   "review.error.number": "Summe, Menge und Datum prüfen.",
   "review.error.location": "Einen Punkt auf der Karte wählen.",
   "review.error.pii": "Die Adresse enthält noch persönliche Daten: Wohnung, Namen, Telefon oder Kontonummer entfernen.",
-  "review.error.range": "Der Betrag liegt außerhalb des zulässigen Bereichs. Einheiten und Ziffern prüfen.",
+  "review.error.range": "Betrag, Menge oder Stückpreis wirken unrealistisch. Prüfen Sie auf eine zusätzliche Null und die richtigen Einheiten.",
   "review.error.duplicate": "Dieser Beleg wurde bereits gezählt. Eine erneute Angabe erhöht die Bestätigungen nicht.",
   "review.error.offline": "Der Sammelserver ist nicht verbunden: Die Karte ist in Arbeit. OCR funktioniert, Veröffentlichen nicht.",
   "review.error.rate": "Zu viele Versuche. Bitte später erneut versuchen.",
@@ -421,5 +421,8 @@
   "analysis.guide1": "Vergleichen Sie die Zeile „Berechnet“ für denselben Monat und Tarif, nicht „Zu zahlen“: Dort können Schulden, Vorauszahlung, Mahngebühren und Neuberechnungen stecken.",
   "analysis.guide2": "Wasser, Strom, Gas, Abwasser: Menge × Tarif = Betrag. Auf der Website stehen Medianwerte fürs Haus; Ihre Menge kann wegen Zähler oder Norm abweichen.",
   "analysis.guide3": "Die Heizung hängt von der Berechnung ab: Gcal-Zähler, Norm oder 1/12. Vergleichen Sie den Preis pro Gcal oder pro m². Bei unterschiedlicher Fläche und Personenzahl beachten Sie auch den Preis pro m² und pro Person.",
-  "analysis.guide4": "Geben Sie keine Namen, Wohnungsnummern, Kontonummern, Zählerstände oder Zählernummern, Bankdaten, QR-Codes oder Mahngebühren ein — für den Vergleich sind sie nicht nötig. In die Analyse kommen nur Hausadresse, Fläche, Zimmer, Bewohnerzahl, Leistungen, Menge, Tarif, Betrag und Datum."
+  "analysis.guide4": "Geben Sie keine Namen, Wohnungsnummern, Kontonummern, Zählerstände oder Zählernummern, Bankdaten, QR-Codes oder Mahngebühren ein — für den Vergleich sind sie nicht nötig. In die Analyse kommen nur Hausadresse, Fläche, Zimmer, Bewohnerzahl, Leistungen, Menge, Tarif, Betrag und Datum.",
+  "review.error.oldDate": "Dieses Datum ist älter als 540 Tage. Solche Belege vergleichen wir nicht mehr – bitte einen aktuellen verwenden.",
+  "review.error.futureDate": "Das Datum liegt in der Zukunft. Prüfen Sie Jahr und Monat auf dem Beleg.",
+  "review.editHint": "Jedes Feld kann vor der Veröffentlichung manuell geändert werden."
 }

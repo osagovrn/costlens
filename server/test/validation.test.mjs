@@ -129,3 +129,14 @@ test('число проживающих принимается только дл
   }
   assert.equal(validateObservation({ ...base, residents: 3 }, { today: TODAY }).code, 'INVALID_FIELDS');
 });
+
+test('экстремальные значения отклоняются понятными кодами', () => {
+  const utility = { ...base, category: 'utilities', subtype: 'utilities_total', amount: 6400, quantity: 54 };
+  assert.equal(validateObservation({ ...utility, amount: 50000001 }, { today: TODAY }).code, 'INVALID_AMOUNT');
+  assert.equal(validateObservation({ ...utility, amount: 500000, quantity: 54 }, { today: TODAY }).code, 'OUT_OF_RANGE');
+  assert.equal(validateObservation({ ...utility, quantity: 10000 }, { today: TODAY }).code, 'INVALID_QUANTITY');
+  assert.equal(validateObservation({ ...utility, areaM2: 600 }, { today: TODAY }).code, 'INVALID_AREA');
+  assert.equal(validateObservation({ ...utility, rooms: 30 }, { today: TODAY }).code, 'INVALID_ROOMS');
+  assert.equal(validateObservation({ ...utility, residents: 50 }, { today: TODAY }).code, 'INVALID_RESIDENTS');
+  assert.equal(validateObservation({ ...utility, date: '2020-01-01' }, { today: TODAY }).code, 'TOO_OLD');
+});

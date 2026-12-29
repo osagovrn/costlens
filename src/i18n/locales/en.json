@@ -233,7 +233,7 @@
   "review.error.number": "Check the total, volume and date.",
   "review.error.location": "Pick a point on the map.",
   "review.error.pii": "The address still contains personal data: remove the flat, name, phone or account number.",
-  "review.error.range": "The amount is outside the valid range. Check units and digits.",
+  "review.error.range": "The amount, volume or unit price looks implausible. Check for an extra zero and the correct units.",
   "review.error.duplicate": "This receipt has already been counted. Submitting it again will not add a confirmation.",
   "review.error.offline": "The collection server is not connected: the map is in progress. OCR works, publishing is unavailable.",
   "review.error.rate": "Too many attempts. Try again later.",
@@ -421,5 +421,8 @@
   "analysis.guide1": "Compare the “Accrued” line for the same month and tariff, not “Amount due”: the latter may include debt, advance, penalties and adjustments.",
   "analysis.guide2": "Water, electricity, gas, wastewater: volume × tariff = amount. On the site these are medians for the house; your volume may differ because of a meter or a standard.",
   "analysis.guide3": "Heating depends on the calculation method: a Gcal meter, a standard or 1/12. Compare the price per Gcal or per m². For different areas and household sizes also look at price per m² and per person.",
-  "analysis.guide4": "Do not enter names, flat numbers, account numbers, meter numbers or readings, bank details, QR codes or penalties — they are not needed for comparison. Only the building address, area, rooms, number of residents, services, volume, tariff, amount and date are used."
+  "analysis.guide4": "Do not enter names, flat numbers, account numbers, meter numbers or readings, bank details, QR codes or penalties — they are not needed for comparison. Only the building address, area, rooms, number of residents, services, volume, tariff, amount and date are used.",
+  "review.error.oldDate": "This date is older than 540 days. We no longer compare such a receipt — please use a recent one.",
+  "review.error.futureDate": "The date is in the future. Check the year and month on the receipt.",
+  "review.editHint": "Any field can be edited manually before publishing."
 }

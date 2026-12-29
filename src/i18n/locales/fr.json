@@ -233,7 +233,7 @@
   "review.error.number": "Vérifiez le total, le volume et la date.",
   "review.error.location": "Indiquez un point sur la carte.",
   "review.error.pii": "L'adresse contient encore des données personnelles : retirez l'appartement, le nom, le téléphone ou le numéro de compte.",
-  "review.error.range": "Le montant est hors de la plage autorisée. Vérifiez unités et chiffres.",
+  "review.error.range": "Le montant, le volume ou le prix unitaire paraissent invraisemblables. Vérifiez s’il y a un zéro en trop et les bonnes unités.",
   "review.error.duplicate": "Ce reçu a déjà été compté. Le renvoyer n'ajoutera pas de confirmation.",
   "review.error.offline": "Le serveur de collecte n'est pas connecté : la carte est en cours. L'OCR fonctionne, pas la publication.",
   "review.error.rate": "Trop de tentatives. Réessayez plus tard.",
@@ -421,5 +421,8 @@
   "analysis.guide1": "Comparez la ligne « Facturé » du même mois et du même tarif, pas « À payer » : celle-ci peut inclure dette, avance, pénalités et régularisation.",
   "analysis.guide2": "Eau, électricité, gaz, assainissement : volume × tarif = montant. Sur le site, ce sont des médianes pour l’immeuble ; votre volume peut différer selon le compteur ou la norme.",
   "analysis.guide3": "Le chauffage dépend du mode de calcul : compteur Gcal, norme ou 1/12. Comparez le prix par Gcal ou par m². Pour des surfaces et des foyers différents, regardez aussi le prix par m² et par personne.",
-  "analysis.guide4": "N’indiquez pas de noms, numéros d’appartement, de compte, de compteur ou de relevés, de coordonnées bancaires, de QR ni de pénalités : ils ne sont pas nécessaires. Seuls l’adresse de l’immeuble, la surface, les pièces, le nombre d’habitants, les services, le volume, le tarif, le montant et la date sont utilisés."
+  "analysis.guide4": "N’indiquez pas de noms, numéros d’appartement, de compte, de compteur ou de relevés, de coordonnées bancaires, de QR ni de pénalités : ils ne sont pas nécessaires. Seuls l’adresse de l’immeuble, la surface, les pièces, le nombre d’habitants, les services, le volume, le tarif, le montant et la date sont utilisés.",
+  "review.error.oldDate": "Cette date a plus de 540 jours. Nous ne comparons plus ces reçus — utilisez-en un récent.",
+  "review.error.futureDate": "La date est dans le futur. Vérifiez l’année et le mois sur le reçu.",
+  "review.editHint": "Chaque champ peut être modifié manuellement avant la publication."
 }

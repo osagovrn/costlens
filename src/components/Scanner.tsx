@@ -111,7 +111,11 @@ function submitErrorKey(code: string): string {
   if (code === 'PII_IN_ADDRESS' || code === 'PII_FIELD') return 'review.error.pii';
   if (code === 'OUT_OF_RANGE' || code === 'INVALID_AMOUNT' || code === 'INVALID_QUANTITY') return 'review.error.range';
   if (code === 'OUTSIDE_CITY' || code === 'INVALID_COORDS' || code === 'INVALID_CITY') return 'review.error.location';
-  if (code === 'INVALID_DATE' || code === 'FUTURE_DATE' || code === 'TOO_OLD' || code === 'INVALID_SUBTYPE') {
+  if (code === 'INVALID_AREA' || code === 'INVALID_ROOMS') return 'review.error.areaRooms';
+  if (code === 'INVALID_RESIDENTS') return 'review.error.residents';
+  if (code === 'TOO_OLD') return 'review.error.oldDate';
+  if (code === 'FUTURE_DATE') return 'review.error.futureDate';
+  if (code === 'INVALID_DATE' || code === 'INVALID_SUBTYPE') {
     return 'review.error.number';
   }
   return 'review.error.generic';
@@ -219,6 +223,7 @@ export function Scanner({ inputRef, countryId, cityId, onRecordAdded, onViewOnMa
   }
 
   function updateDraft(patch: Partial<ReceiptDraft>) {
+    setFormError('');
     setDraft((prev) => (prev ? { ...prev, ...patch } : prev));
   }
 
@@ -686,6 +691,7 @@ export function Scanner({ inputRef, countryId, cityId, onRecordAdded, onViewOnMa
             <span className="eyebrow">{t('review.eyebrow')}</span>
             <h3>{t('review.title')}</h3>
             <p>{t('review.subtitle')}</p>
+            <p className="review-edit-hint">{t('review.editHint')}</p>
           </div>
 
           {draft.fromOcr && (
@@ -870,6 +876,7 @@ export function Scanner({ inputRef, countryId, cityId, onRecordAdded, onViewOnMa
                   value={draft.amount}
                   onChange={(event) => updateDraft({ amount: event.target.value })}
                   placeholder="0,00"
+                  maxLength={15}
                   autoComplete="off"
                   aria-label={t('review.amount')}
                 />
@@ -889,6 +896,7 @@ export function Scanner({ inputRef, countryId, cityId, onRecordAdded, onViewOnMa
                 value={draft.quantity}
                 onChange={(event) => updateDraft({ quantity: event.target.value })}
                 placeholder="0"
+                maxLength={12}
                 autoComplete="off"
                 aria-label={t('review.quantity')}
               />
@@ -904,6 +912,7 @@ export function Scanner({ inputRef, countryId, cityId, onRecordAdded, onViewOnMa
                     value={draft.areaM2}
                     onChange={(event) => updateDraft({ areaM2: event.target.value })}
                     placeholder={t('review.areaPlaceholder')}
+                    maxLength={6}
                     autoComplete="off"
                     aria-label={t('review.areaM2')}
                   />
@@ -916,6 +925,7 @@ export function Scanner({ inputRef, countryId, cityId, onRecordAdded, onViewOnMa
                     value={draft.rooms}
                     onChange={(event) => updateDraft({ rooms: event.target.value })}
                     placeholder={t('review.roomsPlaceholder')}
+                    maxLength={3}
                     autoComplete="off"
                     aria-label={t('review.rooms')}
                   />
@@ -929,6 +939,7 @@ export function Scanner({ inputRef, countryId, cityId, onRecordAdded, onViewOnMa
                     value={draft.residents}
                     onChange={(event) => updateDraft({ residents: event.target.value })}
                     placeholder={t('review.residentsPlaceholder')}
+                    maxLength={3}
                     autoComplete="off"
                     aria-label={t('review.residents')}
                   />

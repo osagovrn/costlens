@@ -37,6 +37,11 @@ const PIN_SVG: Record<CategoryId, string> = {
     '<path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-8h6v8"/>',
 };
 
+function compactDate(iso: string | null | undefined): string | null {
+  const match = iso?.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return match ? `${match[3]}.${match[2]}.${match[1].slice(2)}` : null;
+}
+
 interface MapPanelProps {
   records: RecordItem[];
   countryId: string;
@@ -201,6 +206,7 @@ export function MapPanel({
           first
         : first;
       const mapAmount = houseMapAmount(house);
+      const badgeDate = compactDate(house?.latestDate ?? record.latestDate ?? record.source?.date);
       const badge =
         mapAmount != null
           ? formatMoney(mapAmount, 0)
@@ -236,12 +242,13 @@ export function MapPanel({
         ids: group.map((item) => item.id),
         priceLine,
         badge,
+        badgeDate,
         stationName,
         streetAddress,
         breakdown,
         subtypeLine,
         categoryLine: t(`cat.${record.category}`),
-        aria: `${stationName ? `${stationName}. ` : ''}${priceLine}. ${subtypeLine}, ${streetAddress}${
+        aria: `${stationName ? `${stationName}. ` : ''}${priceLine}${badgeDate ? `, ${badgeDate}` : ''}. ${subtypeLine}, ${streetAddress}${
           record.source
             ? `. ${t('record.source')}: ${record.source.name}${record.source.date ? `, ${formatDate(record.source.date)}` : ''}`
             : ''
@@ -254,7 +261,7 @@ export function MapPanel({
     const group = markersRef.current;
     if (!group) return;
     group.clearLayers();
-    for (const { record, ids, priceLine, badge, stationName, streetAddress, breakdown, subtypeLine, categoryLine, aria } of markerData) {
+    for (const { record, ids, priceLine, badge, badgeDate, stationName, streetAddress, breakdown, subtypeLine, categoryLine, aria } of markerData) {
       const isActive = activeId != null && ids.includes(activeId);
       // Значок компактный, сумма над ним — отдельная подпись; подробности в hover/focus.
       const button = document.createElement('button');
@@ -271,7 +278,16 @@ export function MapPanel({
         const badgeEl = document.createElement('span');
         badgeEl.className = 'pin-badge';
         badgeEl.setAttribute('aria-hidden', 'true');
-        badgeEl.textContent = badge;
+        const valueEl = document.createElement('span');
+        valueEl.className = 'pin-badge-value';
+        valueEl.textContent = badge;
+        badgeEl.append(valueEl);
+        if (badgeDate) {
+          const dateEl = document.createElement('span');
+          dateEl.className = 'pin-badge-date';
+          dateEl.textContent = badgeDate;
+          badgeEl.append(dateEl);
+        }
         button.append(badgeEl);
       }
 
@@ -339,7 +355,7 @@ export function MapPanel({
       });
       marker.bindTooltip(tip, {
         direction: 'top',
-        offset: [0, badge ? -56 : -22],
+        offset: [0, badge ? (badgeDate ? -76 : -56) : -22],
         opacity: 1,
         className: 'costlens-tooltip',
         interactive: false,
