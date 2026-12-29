@@ -12,7 +12,7 @@ import {
   Search,
 } from 'lucide-react';
 import { useI18n } from '../i18n';
-import { buildHouseAnalysis, houseKey } from '../lib/houseAnalysis';
+import { buildHouseAnalysis, houseKey, houseMapAmount } from '../lib/houseAnalysis';
 import {
   VISIBLE_CATEGORIES,
   COUNTRIES,
@@ -169,57 +169,97 @@ export function MapPanel({
     };
   }, [fullscreen]);
 
-  const markerData = useMemo(
-    () =>
-      records.map((record) => {
-        const priceLine = record.restricted
-          ? t('map.hiddenUtilities')
-          : record.category === 'utilities' && record.amount != null
-            ? formatMoney(record.amount, 0)
-            : formatUnitPrice(record.price ?? 0, record.unit);
-        const house =
-          record.category === 'utilities' && !record.source
-            ? buildHouseAnalysis(records, record.cityId, houseKey(record))
+  const markerData = useMemo(() => {
+    // ЖКХ одного дома — один маркер: на карте не должно быть стопки одинаковых
+    // значков с разными суммами. Подпись — общая сумма загруженных итогов.
+    const groups: RecordItem[][] = [];
+    const utilityGroups = new Map<string, RecordItem[]>();
+    for (const record of records) {
+      if (record.category === 'utilities') {
+        const key = houseKey(record);
+        let group = utilityGroups.get(key);
+        if (!group) {
+          group = [];
+          utilityGroups.set(key, group);
+          groups.push(group);
+        }
+        group.push(record);
+      } else {
+        groups.push([record]);
+      }
+    }
+    return groups.map((group) => {
+      const first = group[0];
+      const house =
+        first.category === 'utilities'
+          ? buildHouseAnalysis(records, first.cityId, houseKey(first))
+          : null;
+      const record = house
+        ? group.find((item) => item.subtype === 'utilities_total' && !item.source) ??
+          group.find((item) => item.subtype === 'utilities_total') ??
+          group.find((item) => !item.source) ??
+          first
+        : first;
+      const mapAmount = houseMapAmount(house);
+      const badge =
+        mapAmount != null
+          ? formatMoney(mapAmount, 0)
+          : record.category === 'fuel' && !record.restricted && record.price != null
+            ? formatUnitPrice(record.price, record.unit)
             : null;
-        const breakdown =
-          house?.lines
-            .filter(({ record: line }) => !line.restricted && line.amount != null)
-            .map(({ subtype, record: line }) => ({
-              label: t(`sub.${subtype}`),
-              value: formatMoney(line.amount ?? 0, 0),
-            })) ?? [];
-        const stationParts =
-          record.source?.scope === 'station' ? record.address.split(', г. ') : null;
-        const stationName = stationParts && stationParts.length > 1 ? stationParts[0] : null;
-        const streetAddress =
-          stationParts && stationParts.length > 1 ? `г. ${stationParts[1]}` : record.address;
-        return {
-          record,
-          priceLine,
-          stationName,
-          streetAddress,
-          breakdown,
-          subtypeLine: t(`sub.${record.subtype}`),
-          categoryLine: t(`cat.${record.category}`),
-          aria: `${stationName ? `${stationName}. ` : ''}${priceLine}. ${t(`sub.${record.subtype}`)}, ${streetAddress}${
-            record.source
-              ? `. ${t('record.source')}: ${record.source.name}${record.source.date ? `, ${formatDate(record.source.date)}` : ''}`
-              : ''
-          }`,
-        };
-      }),
-    [records, t, formatUnitPrice, formatMoney, formatDate],
-  );
+      const priceLine = record.restricted
+        ? t('map.hiddenUtilities')
+        : badge ??
+          (house
+            ? record.amount != null
+              ? formatMoney(record.amount, 0)
+              : formatUnitPrice(record.price ?? 0, record.unit)
+            : formatUnitPrice(record.price ?? 0, record.unit));
+      const breakdown =
+        house?.lines
+          .filter(({ record: line }) => !line.restricted && line.amount != null)
+          .map(({ subtype, record: line }) => ({
+            label: t(`sub.${subtype}`),
+            value: formatMoney(line.amount ?? 0, 0),
+          })) ?? [];
+      const stationParts =
+        record.source?.scope === 'station' ? record.address.split(', г. ') : null;
+      const stationName = stationParts && stationParts.length > 1 ? stationParts[0] : null;
+      const streetAddress =
+        stationParts && stationParts.length > 1 ? `г. ${stationParts[1]}` : record.address;
+      const subtypeLine =
+        house && house.receiptRecords.length > 0 && house.totalReceiptSum != null
+          ? t('analysis.totalSum')
+          : t(`sub.${record.subtype}`);
+      return {
+        record,
+        ids: group.map((item) => item.id),
+        priceLine,
+        badge,
+        stationName,
+        streetAddress,
+        breakdown,
+        subtypeLine,
+        categoryLine: t(`cat.${record.category}`),
+        aria: `${stationName ? `${stationName}. ` : ''}${priceLine}. ${subtypeLine}, ${streetAddress}${
+          record.source
+            ? `. ${t('record.source')}: ${record.source.name}${record.source.date ? `, ${formatDate(record.source.date)}` : ''}`
+            : ''
+        }`,
+      };
+    });
+  }, [records, t, formatUnitPrice, formatMoney, formatDate]);
 
   useEffect(() => {
     const group = markersRef.current;
     if (!group) return;
     group.clearLayers();
-    for (const { record, priceLine, stationName, streetAddress, breakdown, subtypeLine, categoryLine, aria } of markerData) {
-      // Маркер — только иконка. Подробности появляются в hover/focus-подсказке.
+    for (const { record, ids, priceLine, badge, stationName, streetAddress, breakdown, subtypeLine, categoryLine, aria } of markerData) {
+      const isActive = activeId != null && ids.includes(activeId);
+      // Значок компактный, сумма над ним — отдельная подпись; подробности в hover/focus.
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = `map-pin cat-${record.category}${record.demo && !record.source ? ' is-demo' : ''}${record.source ? ' is-market' : ''}${record.restricted ? ' is-restricted' : ''}${record.id === activeId ? ' is-active' : ''}`;
+      button.className = `map-pin cat-${record.category}${record.demo && !record.source ? ' is-demo' : ''}${record.source ? ' is-market' : ''}${record.restricted ? ' is-restricted' : ''}${isActive ? ' is-active' : ''}`;
       button.setAttribute('aria-label', aria);
 
       const icon = document.createElement('span');
@@ -227,6 +267,13 @@ export function MapPanel({
       icon.setAttribute('aria-hidden', 'true');
       icon.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${PIN_SVG[record.category]}</svg>`;
       button.append(icon);
+      if (badge) {
+        const badgeEl = document.createElement('span');
+        badgeEl.className = 'pin-badge';
+        badgeEl.setAttribute('aria-hidden', 'true');
+        badgeEl.textContent = badge;
+        button.append(badgeEl);
+      }
 
       const tip = document.createElement('div');
       tip.className = 'map-tooltip-card';
@@ -288,11 +335,11 @@ export function MapPanel({
         }),
         keyboard: true,
         riseOnHover: true,
-        zIndexOffset: record.id === activeId ? 800 : 0,
+        zIndexOffset: isActive ? 800 : 0,
       });
       marker.bindTooltip(tip, {
         direction: 'top',
-        offset: [0, -22],
+        offset: [0, badge ? -56 : -22],
         opacity: 1,
         className: 'costlens-tooltip',
         interactive: false,

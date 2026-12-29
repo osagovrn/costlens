@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildHouseAnalysis, houseKey, utilityHouses } from './houseAnalysis';
+import { buildHouseAnalysis, houseKey, houseMapAmount, utilityHouses } from './houseAnalysis';
 import type { RecordItem, SubtypeId } from '../types';
 
 function rec(partial: Partial<RecordItem> & { subtype: SubtypeId; address: string }): RecordItem {
@@ -32,7 +32,7 @@ describe('анализ квитанций ЖКХ', () => {
   const flatB = 'улица Мира, 12';
 
   const records: RecordItem[] = [
-    rec({ subtype: 'utilities_total', address: flatA, areaM2: 50, rooms: 2, amount: 8000, quantity: 50, receiptCount: 3 }),
+    rec({ subtype: 'utilities_total', address: flatA, areaM2: 50, rooms: 2, amount: 8000, quantity: 50, receiptCount: 3, receiptSum: 16000 }),
     rec({ subtype: 'heating', address: flatA, areaM2: 50, rooms: 2, amount: 2400, receiptCount: 3 }),
     rec({ subtype: 'hot_water', address: flatA, areaM2: 50, rooms: 2, amount: 700, receiptCount: 2, confirmations: 2 }),
     rec({ subtype: 'cold_water', address: flatA, areaM2: 50, rooms: 2, amount: 300, receiptCount: 2, confirmations: 2 }),
@@ -59,6 +59,8 @@ describe('анализ квитанций ЖКХ', () => {
     expect(a.receipts).toBe(13);
     expect(a.authors).toBe(3);
     expect(a.sourceRecord).toBeNull();
+    expect(a.totalReceiptSum).toBe(16000);
+    expect(houseMapAmount(a)).toBe(16000);
   });
 
   it('не выдаёт Numbeo за квитанцию дома и не смешивает соседние дома', () => {
@@ -66,6 +68,16 @@ describe('анализ квитанций ЖКХ', () => {
     expect(b.address).toBe(flatB);
     expect(b.receiptRecords).toHaveLength(0);
     expect(b.sourceRecord?.source?.name).toBe('Numbeo');
+    expect(houseMapAmount(b)).toBe(8775);
+  });
+
+  it('не показывает сумму для дома без итога квитанции', () => {
+    const withoutTotal = records.filter(
+      (record) => record.subtype !== 'utilities_total' || record.address === flatB,
+    );
+    const a = buildHouseAnalysis(withoutTotal, 'voronezh', houseKey(records[0]))!;
+    expect(a.totalReceiptSum).toBeNull();
+    expect(houseMapAmount(a)).toBeNull();
   });
 
   it('без выбора выбирает дом с квитанциями, а не городской ориентир', () => {

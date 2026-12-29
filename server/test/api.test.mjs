@@ -343,6 +343,7 @@ test('анализ ЖКХ: площадь, комнаты, разбивка и �
   assert.equal(total.areaM2, 62.4);
   assert.equal(total.rooms, 3);
   assert.equal(total.receiptCount, 3);
+  assert.equal(total.receiptSum, 18000);
   assert.equal(total.confirmations, 3);
   assert.equal(total.restricted, false);
   assert.equal(total.kind, 'receipts');
@@ -351,4 +352,24 @@ test('анализ ЖКХ: площадь, комнаты, разбивка и �
   assert.equal(heating.rooms, 3);
   assert.equal(heating.receiptCount, 3);
   assert.equal(heating.amount, 2400);
+});
+
+test('сумма квитанций скрыта, пока записей меньше порога подтверждений', async (t) => {
+  const h = await start(t);
+  const r = await h.postJson(
+    '/api/records',
+    { ...validUtilities, address: 'улица Скрытая, 5', amount: 7000, quantity: 50 },
+    'contributor-g001',
+  );
+  assert.equal(r.response.status, 201);
+  const list = await h.getJson(
+    '/api/records?city=voronezh&category=utilities&q=' + encodeURIComponent('улица Скрытая, 5'),
+  );
+  assert.equal(list.response.status, 200);
+  const total = list.body.records.find((record) => record.subtype === 'utilities_total');
+  assert.equal(total.restricted, true);
+  assert.equal(total.amount, null);
+  assert.equal(total.receiptSum, null);
+  assert.equal(total.receiptCount, 1);
+  assert.equal(total.needed, 2);
 });

@@ -142,3 +142,14 @@ export function buildHouseAnalysis(
         : null,
   };
 }
+
+/**
+ * Сумма для подписи на карте.
+ * Для дома с квитанциями — сумма всех загруженных итогов (receiptSum),
+ * если итог не загружен — сумма не выдумывается. Для ориентира Numbeo — его сумма.
+ */
+export function houseMapAmount(house: HouseAnalysis | null): number | null {
+  if (!house) return null;
+  if (!house.receiptRecords.length) return house.sourceRecord?.amount ?? null;
+  return house.totalReceiptSum ?? house.total?.amount ?? null;
+}

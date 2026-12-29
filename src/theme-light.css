@@ -2204,3 +2204,47 @@ body {
   font-size: 10.5px;
   line-height: 1.4;
 }
+
+/* Сумма над значком ЖКХ или цена за литр над АЗС. */
+.map-pin .pin-badge {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  display: block;
+  width: max-content;
+  max-width: 170px;
+  padding: 3px 8px 4px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  background: #6e4c20;
+  color: #fff8e8;
+  box-shadow: 0 4px 12px rgba(47, 34, 16, 0.28), 0 0 0 2px rgba(255, 253, 249, 0.7);
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.map-pin.cat-fuel .pin-badge {
+  background: #285149;
+  color: #f4fff9;
+}
+
+.map-pin.is-market .pin-badge {
+  border-style: dashed;
+}
+
+.map-pin.is-active .pin-badge {
+  box-shadow: 0 0 0 2px var(--gold), 0 4px 14px rgba(47, 34, 16, 0.3);
+}
+
+@media (max-width: 700px) {
+  .map-pin .pin-badge {
+    max-width: 140px;
+    padding: 2px 7px 3px;
+    font-size: 10.5px;
+  }
+}
