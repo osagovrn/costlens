@@ -424,5 +424,15 @@
   "analysis.guide4": "请不要填写姓名、房号、账户号码、表号或读数、银行信息、二维码和滞纳金——对比并不需要它们。分析只使用楼栋地址、面积、房间数、居住人数、服务、用量、费率、金额和日期。",
   "review.error.oldDate": "此日期超过 540 天。我们不再比较这么旧的账单——请用较新的。",
   "review.error.futureDate": "日期在未来。请检查账单上的年份和月份。",
-  "review.editHint": "发布前可手动修改任何字段。"
+  "review.editHint": "发布前可手动修改任何字段。",
+  "demo.kicker": "演示模式",
+  "demo.title": "网站目前为演示模式：正在测试和改进中",
+  "demo.subtitle": "现在已可以将账单上传到扫描器并查看解析。共享地图将在正式启动后开放发布。",
+  "demo.countdown": "距离共享地图上线",
+  "demo.days": "天",
+  "demo.hours": "时",
+  "demo.minutes": "分",
+  "demo.seconds": "秒",
+  "demo.launched": "共享地图已上线",
+  "demo.cta": "打开扫描器"
 }

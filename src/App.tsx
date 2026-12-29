@@ -12,6 +12,7 @@ import {
 } from './lib/location';
 import type { CategoryId, DataMode, LocationStatus, RecordItem } from './types';
 import { Header } from './components/Header';
+import { DemoBanner } from './components/DemoBanner';
 import { MapPanel } from './components/MapPanel';
 import { Scanner } from './components/Scanner';
 import { CompareSection } from './components/CompareSection';
@@ -247,6 +248,7 @@ export default function App() {
         onAddRent={() => setRentOpen(true)}
         autoCurrency={country.currency}
       />
+      <DemoBanner onUpload={openUpload} />
 
       <main>
         <section className="hero-section" id="map" aria-label={t('map.aria')}>

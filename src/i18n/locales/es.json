@@ -424,5 +424,15 @@
   "analysis.guide4": "No introduzca nombres, número de piso, cuenta, números o lecturas de contadores, datos bancarios, códigos QR ni recargos: no son necesarios. En el análisis solo se usan dirección del edificio, superficie, habitaciones, residentes, servicios, volumen, tarifa, importe y fecha.",
   "review.error.oldDate": "Esta fecha tiene más de 540 días. Ya no comparamos recibos tan antiguos: use uno reciente.",
   "review.error.futureDate": "La fecha está en el futuro. Revise el año y el mes del recibo.",
-  "review.editHint": "Cualquier campo se puede editar manualmente antes de publicar."
+  "review.editHint": "Cualquier campo se puede editar manualmente antes de publicar.",
+  "demo.kicker": "Modo demo",
+  "demo.title": "La web está en modo demo: se está probando y mejorando",
+  "demo.subtitle": "Ya puede subir recibos al escáner y ver el análisis. La publicación en el mapa compartido se abrirá al lanzamiento.",
+  "demo.countdown": "Hasta el lanzamiento del mapa compartido",
+  "demo.days": "días",
+  "demo.hours": "h",
+  "demo.minutes": "min",
+  "demo.seconds": "s",
+  "demo.launched": "El mapa compartido ya está activo",
+  "demo.cta": "Abrir escáner"
 }

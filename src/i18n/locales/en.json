@@ -424,5 +424,15 @@
   "analysis.guide4": "Do not enter names, flat numbers, account numbers, meter numbers or readings, bank details, QR codes or penalties — they are not needed for comparison. Only the building address, area, rooms, number of residents, services, volume, tariff, amount and date are used.",
   "review.error.oldDate": "This date is older than 540 days. We no longer compare such a receipt — please use a recent one.",
   "review.error.futureDate": "The date is in the future. Check the year and month on the receipt.",
-  "review.editHint": "Any field can be edited manually before publishing."
+  "review.editHint": "Any field can be edited manually before publishing.",
+  "demo.kicker": "Demo mode",
+  "demo.title": "The site is still in demo mode: it is being tested and improved",
+  "demo.subtitle": "You can already upload receipts to the scanner and view the analysis. Publishing to the shared map will open at launch.",
+  "demo.countdown": "Until the shared map launches",
+  "demo.days": "days",
+  "demo.hours": "hrs",
+  "demo.minutes": "min",
+  "demo.seconds": "sec",
+  "demo.launched": "The shared map is live",
+  "demo.cta": "Open scanner"
 }

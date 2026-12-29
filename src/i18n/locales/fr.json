@@ -424,5 +424,15 @@
   "analysis.guide4": "N’indiquez pas de noms, numéros d’appartement, de compte, de compteur ou de relevés, de coordonnées bancaires, de QR ni de pénalités : ils ne sont pas nécessaires. Seuls l’adresse de l’immeuble, la surface, les pièces, le nombre d’habitants, les services, le volume, le tarif, le montant et la date sont utilisés.",
   "review.error.oldDate": "Cette date a plus de 540 jours. Nous ne comparons plus ces reçus — utilisez-en un récent.",
   "review.error.futureDate": "La date est dans le futur. Vérifiez l’année et le mois sur le reçu.",
-  "review.editHint": "Chaque champ peut être modifié manuellement avant la publication."
+  "review.editHint": "Chaque champ peut être modifié manuellement avant la publication.",
+  "demo.kicker": "Mode démo",
+  "demo.title": "Le site est en mode démo : il est testé et amélioré",
+  "demo.subtitle": "Vous pouvez déjà envoyer des reçus au scanner et voir l’analyse. La publication sur la carte partagée ouvrira au lancement.",
+  "demo.countdown": "Avant le lancement de la carte partagée",
+  "demo.days": "jours",
+  "demo.hours": "h",
+  "demo.minutes": "min",
+  "demo.seconds": "s",
+  "demo.launched": "La carte partagée est ouverte",
+  "demo.cta": "Ouvrir le scanner"
 }

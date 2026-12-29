@@ -424,5 +424,15 @@
   "analysis.guide4": "Geben Sie keine Namen, Wohnungsnummern, Kontonummern, Zählerstände oder Zählernummern, Bankdaten, QR-Codes oder Mahngebühren ein — für den Vergleich sind sie nicht nötig. In die Analyse kommen nur Hausadresse, Fläche, Zimmer, Bewohnerzahl, Leistungen, Menge, Tarif, Betrag und Datum.",
   "review.error.oldDate": "Dieses Datum ist älter als 540 Tage. Solche Belege vergleichen wir nicht mehr – bitte einen aktuellen verwenden.",
   "review.error.futureDate": "Das Datum liegt in der Zukunft. Prüfen Sie Jahr und Monat auf dem Beleg.",
-  "review.editHint": "Jedes Feld kann vor der Veröffentlichung manuell geändert werden."
+  "review.editHint": "Jedes Feld kann vor der Veröffentlichung manuell geändert werden.",
+  "demo.kicker": "Demo-Modus",
+  "demo.title": "Die Website läuft im Demo-Modus: Sie wird getestet und weiterentwickelt",
+  "demo.subtitle": "Sie können bereits Belege in den Scanner hochladen und die Auswertung ansehen. Die Veröffentlichung auf der gemeinsamen Karte wird zum Start freigeschaltet.",
+  "demo.countdown": "Bis zum Start der gemeinsamen Karte",
+  "demo.days": "Tage",
+  "demo.hours": "Std.",
+  "demo.minutes": "Min.",
+  "demo.seconds": "Sek.",
+  "demo.launched": "Die gemeinsame Karte ist online",
+  "demo.cta": "Scanner öffnen"
 }
